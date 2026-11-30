@@ -471,7 +471,8 @@ test('dominios de la empresa: /tools lleva al subdominio en su idioma', async ()
         ['elysiumdr.pt', '/tools', `${ORIGIN}/pt/`],
         ['elysiumdr.com', '/tools/', `${ORIGIN}/`],
         ['elysiumdr.com', '/es/tools/', `${ORIGIN}/es/`],
-        ['elysiumdr.com', '/cr/tools/', `${ORIGIN}/es/`],
+        // Costa Rica vive en `.cr` desde el 23/11/2026: primero se va allí, con la ruta.
+        ['elysiumdr.com', '/cr/tools/', 'https://elysiumdr.cr/tools/'],
         ['www.elysiumdr.eu', '/tools/', 'https://elysiumdr.eu/tools/']
     ];
     for (const [host, path, location] of cases) {

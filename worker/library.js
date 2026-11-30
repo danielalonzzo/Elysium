@@ -1854,8 +1854,11 @@ export async function handleLibrary(request, env, url, ctx) {
     if (url.pathname.startsWith(apiPrefix)) return handleApi(request, env, url, url.pathname.slice(apiPrefix.length), ctx);
 
     // Una sola forma de escribir cada página: en minúsculas (los slugs lo son),
-    // sin `.html`, sin barra final y sin `index`.
-    const lower = url.pathname.toLowerCase();
+    // sin `.html`, sin barra final y sin `index`. Solo las letras: un escape
+    // `%C3` pasado a `%c3` es la misma URL, el rastreador lo devuelve en
+    // mayúsculas y la redirección no acababa nunca («Error de redirección» en
+    // Search Console con los PDF que enlaza un libro). Los escapes, en mayúsculas.
+    const lower = url.pathname.replace(/%[0-9a-f]{2}|[^%]+/gi, part => part[0] === '%' ? part.toUpperCase() : part.toLowerCase());
     if (lower !== url.pathname) return permanentRedirect(url, lower);
     if (['/library.html', '/library/', '/library/index', '/library/index.html'].includes(url.pathname)) {
         return permanentRedirect(url, LIBRARY_PREFIX);

@@ -138,13 +138,40 @@ test('el español lleva la bandera de su región: España en .eu y .es, Costa Ri
     assert.match(read('JS/profiles.js'), /\(isGlobalDomain \|\| currentRegion === 'CR'\)\s*\?\s*\{ src: '\/Images\/Optimized\/flag-cr-64\.webp'/);
 });
 
-test('canonical, hreflang y og:url de cada árbol apuntan a su propia ruta pública', () => {
+const regionalSeo = await import(`file://${join(ROOT, 'worker', 'regional-seo.js')}`);
+const SEO_SITE = { 'eu-en': 'eu', 'eu-es': 'eu/es', 'eu-pt': 'eu/pt', es: 'es', pt: 'pt', cr: 'cr', 'com-en': 'com', 'com-es': 'com/es', 'com-pt': 'com/pt' };
+
+test('las páginas compartidas declaran como canónica la copia del dominio de su idioma, con el mismo grupo hreflang', () => {
+    for (const [key, dir] of TREES) {
+        for (const page of regionalSeo.SHARED_PAGES) {
+            const html = read(treeFile(dir, page));
+            const where = `${key}/${page || 'index'}`;
+            const canonical = /<link\s+rel="canonical"\s+href="([^"]+)"/.exec(html)?.[1];
+            assert.equal(canonical, regionalSeo.canonicalFor(SEO_SITE[key], page), where);
+            const ogUrl = /property="og:url"\s+content="([^"]+)"/.exec(html)?.[1];
+            if (ogUrl) assert.equal(ogUrl, canonical, `${where} og:url`);
+            const alternates = [...html.matchAll(/<link\s+rel="alternate"\s+hreflang="([^"]+)"\s+href="([^"]+)"/g)]
+                .map(m => ({ hreflang: m[1], href: m[2] }));
+            assert.deepEqual(alternates, regionalSeo.regionalAlternates(page), where);
+        }
+    }
+    // Cada idioma tiene un solo dueño: inglés .eu, español de España .es,
+    // español del resto del mundo .cr, portugués .pt.
+    assert.equal(regionalSeo.canonicalFor('eu/es', 'services'), 'https://elysiumdr.es/services');
+    assert.equal(regionalSeo.canonicalFor('com/pt', ''), 'https://elysiumdr.pt/');
+    assert.equal(regionalSeo.canonicalFor('com/es', 'about'), 'https://elysiumdr.cr/about');
+    assert.equal(regionalSeo.canonicalFor('com', 'research'), 'https://elysiumdr.eu/research');
+    // Las legales son de cada región.
+    assert.equal(regionalSeo.canonicalFor('eu/es', 'privacy'), 'https://elysiumdr.eu/es/privacy');
+});
+
+test('canonical, hreflang y og:url de las páginas propias de cada árbol apuntan a su propia ruta pública', () => {
     const origin = { 'eu-en': 'https://elysiumdr.eu', 'eu-es': 'https://elysiumdr.eu', 'eu-pt': 'https://elysiumdr.eu',
         es: 'https://elysiumdr.es', pt: 'https://elysiumdr.pt', cr: 'https://elysiumdr.cr',
         'com-en': 'https://elysiumdr.com', 'com-es': 'https://elysiumdr.com', 'com-pt': 'https://elysiumdr.com' };
     const prefix = { 'eu-en': '', 'eu-es': '/es', 'eu-pt': '/pt', es: '', pt: '', cr: '', 'com-en': '', 'com-es': '/es', 'com-pt': '/pt' };
     for (const [key, dir] of TREES) {
-        for (const page of PAGES) {
+        for (const page of PAGES.filter(page => !regionalSeo.SHARED_PAGES.includes(page))) {
             const html = read(treeFile(dir, page));
             const where = `${key}/${page || 'index'}`;
             const canonical = /<link\s+rel="canonical"\s+href="([^"]+)"/.exec(html)?.[1];
@@ -408,19 +435,17 @@ test('.com — Elysium Patrimonio vive solo en .eu, pero la biblioteca se sirve 
     assert.equal(library.location, null);
 });
 
-test('.com — su sitemap incluye las tres carpetas globales, sin /cr/ (ya es elysiumdr.cr) ni páginas noindex', async () => {
+test('.com — su sitemap solo publica lo que .com debe indexar: sus páginas legales, en las tres carpetas', async () => {
     const r = await call(`${COM}/sitemap.xml`);
     assert.equal(r.status, 200);
     assert.equal(r.asset, null);
     const locations = [...r.body.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
-    assert.ok(locations.includes(`${COM}/`) && locations.includes(`${COM}/es/`) && locations.includes(`${COM}/pt/`));
-    assert.ok(!locations.some(location => location.startsWith(`${COM}/cr/`)), 'Costa Rica se publica en el sitemap de elysiumdr.cr');
-    assert.ok(locations.includes(`${COM}/es/about`) && locations.includes(`${COM}/pt/research/ontology-research`));
-    assert.ok(locations.every(location => location.startsWith(`${COM}/`)));
-    assert.doesNotMatch(r.body, /elysiumdr\.eu|\.txt<|onboarding|thank-you|_national|infraestructura-digital-pymes-costa-rica/);
+    // El resto de páginas declara como canónica la de .eu, .cr o .pt (`regional-seo.js`).
+    assert.deepEqual(locations.sort(), ['', 'es/', 'pt/'].flatMap(folder => [`${COM}/${folder}privacy`, `${COM}/${folder}terms`]).sort());
+    assert.doesNotMatch(r.body, /elysiumdr\.eu|\.txt<|onboarding|thank-you|_national|\/cr\//);
     assert.match(r.body, /xmlns:xhtml="http:\/\/www\.w3\.org\/1999\/xhtml"/);
-    assert.match(r.body, /<xhtml:link rel="alternate" hreflang="es-CR" href="https:\/\/elysiumdr\.com\/es\/about"\/>/);
-    assert.match(r.body, /<xhtml:link rel="alternate" hreflang="x-default" href="https:\/\/elysiumdr\.com\/about"\/>/);
+    assert.match(r.body, /<xhtml:link rel="alternate" hreflang="es-CR" href="https:\/\/elysiumdr\.com\/es\/privacy"\/>/);
+    assert.match(r.body, /<xhtml:link rel="alternate" hreflang="x-default" href="https:\/\/elysiumdr\.com\/privacy"\/>/);
 });
 
 test('.eu — sus aterrizajes de Costa Rica, España y Portugal ya no se sirven: cada uno va a su región', async () => {
@@ -444,4 +469,44 @@ test('el idioma se resuelve en el cliente, sin variar el HTML del Worker por Acc
     const response = await worker.fetch(request, env);
     assert.equal(response.status, 200);
     assert.equal(response.headers.get('X-Asset'), '/');
+});
+
+test('los europass viven en .eu: los otros dominios redirigen, .eu los sirve', async () => {
+    for (const origin of ['https://elysiumdr.es', 'https://elysiumdr.pt', 'https://elysiumdr.cr', COM]) {
+        const cv = await call(`${origin}/CV/PT%20europass.pdf`);
+        assert.equal(cv.status, 301, origin);
+        assert.equal(cv.location, 'https://elysiumdr.eu/CV/PT%20europass.pdf', origin);
+    }
+    assert.notEqual((await call('https://elysiumdr.eu/CV/PT%20europass.pdf')).status, 301);
+});
+
+test('las etiquetas de las páginas y el sitemap de .eu coinciden con worker/regional-seo.js', async () => {
+    const { execFileSync } = await import('node:child_process');
+    // `--check` falla (y la prueba con él) si alguien edita una canónica a mano.
+    execFileSync(process.execPath, [join(ROOT, 'scripts', 'build-regional-seo.mjs'), '--check'], { stdio: 'pipe' });
+    const sitemap = read('sitemap.xml');
+    const locations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
+    assert.ok(locations.every(location => location.startsWith('https://elysiumdr.eu/')));
+    // Lo compartido en inglés; de /es/ y /pt/ solo lo legal, que es de .eu.
+    assert.ok(locations.every(location => !/\/(?:es|pt)\//.test(location) || /\/(?:privacy|terms)$/.test(location)), locations.join('\n'));
+    assert.doesNotMatch(sitemap, /\.txt</);
+});
+
+test('robots.txt no bloquea páginas con noindex: Google tiene que poder leerlo', () => {
+    assert.doesNotMatch(read('robots.txt'), /^Disallow:\s*\/(?:Demo-arbol|profiles|admin)/m);
+});
+
+test('VALTRIX (prototipo) y /mcp no se indexan en ningún dominio', async () => {
+    for (const url of [
+        'https://elysiumdr.eu/VALTRIX/precios',
+        'https://elysiumdr.es/VALTRIX%20Engineering/',
+        'https://elysiumdr.pt/VALTRIX%20Engineering/contacto',
+        `${COM}/VALTRIX%20Engineering/metodologia`,
+        'https://elysiumdr.eu/mcp'
+    ]) {
+        const response = await worker.fetch(new Request(url), env);
+        assert.equal(response.headers.get('X-Robots-Tag'), 'noindex, nofollow', url);
+    }
+    const page = await worker.fetch(new Request('https://elysiumdr.eu/services'), env);
+    assert.equal(page.headers.get('X-Robots-Tag'), null);
 });

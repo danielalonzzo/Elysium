@@ -223,6 +223,25 @@ test('una sola URL: mayúsculas, .html, barra final e index redirigen a /library
     assert.equal(book.headers.get('Location'), 'https://elysiumdr.eu/library/manual');
 });
 
+test('los escapes %XX no entran en bucle: la minúscula es solo para las letras', async () => {
+    const env = makeEnv();
+    // Un PDF que enlaza un libro y no existe: un 404 a la primera, con escapes en
+    // cualquier caja. Antes `%C3` → `%c3` → (el rastreador lo devuelve como `%C3`)…
+    for (const escape of ['%C3%A3', '%c3%a3']) {
+        const response = await call(env, `https://elysiumdr.eu/library/manual/a%20quest${escape}o.pdf`);
+        if (escape === '%C3%A3') {
+            assert.equal(response.status, 404);
+        } else {
+            assert.equal(response.status, 301);
+            assert.equal(response.headers.get('Location'), 'https://elysiumdr.eu/library/manual/a%20quest%C3%A3o.pdf');
+        }
+    }
+    const mixed = await call(env, 'https://elysiumdr.eu/library/manual/1.Lourenco_A%20Europa.pdf');
+    assert.equal(mixed.status, 301);
+    assert.equal(mixed.headers.get('Location'), 'https://elysiumdr.eu/library/manual/1.lourenco_a%20europa.pdf');
+    assert.equal((await call(env, mixed.headers.get('Location'))).status, 404);
+});
+
 test('la biblioteca se sirve en .es, .pt y .com como espejo noindex de .eu: la región no se pierde', async () => {
     const env = makeEnv();
     await publish(env, 'manual');
@@ -769,7 +788,7 @@ function pageLanguage(path) {
 
 /** Las páginas del portafolio: la raíz, las traducciones y las bases nacionales. */
 function portfolioPages() {
-    const skip = /^(?:Prototipos|Demo-arbol|Vet-Dr-Valladares|VALTRIX Engineering|Dr-Johnny-Piedra|proyecto|Gestor-Patrimonios|CV|Titulos|node_modules|backend|\.)/;
+    const skip = /^(?:Prototipos|Estandares|Demo-arbol|Vet-Dr-Valladares|VALTRIX Engineering|Dr-Johnny-Piedra|proyecto|Gestor-Patrimonios|CV|Titulos|node_modules|backend|\.)/;
     return readdirSync(ROOT, { recursive: true })
         .map(String)
         .filter(path => path.endsWith('.html') && !skip.test(path) && !/(?:^|\/)(?:node_modules|_comercial|[^/]+\.nosync)\//.test(path));

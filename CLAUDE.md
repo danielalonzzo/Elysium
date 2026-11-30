@@ -81,6 +81,20 @@ Lo que tiene que cumplirse siempre (lo vigila `scripts/regions.test.mjs`, y
    N.º 7472 (derecho de retracto de 8 días hábiles, MEIC/CNC) de Costa Rica.
    `.es` y `.pt` citan las suyas.
 
+**Qué copia indexa Google (decisión del 30/11/2026: cada país, su dominio).**
+Las cinco regiones repiten casi el mismo texto en el mismo idioma (95 a 100 %),
+y sin canónicas entre dominios Google elegía él y Search Console se llenaba de
+«duplicada». Ahora las 16 páginas que existen en las nueve copias declaran como
+canónica la del dueño de su idioma: inglés → `.eu`, español de España → `.es`,
+español del resto del mundo (`es`) → `.cr`, portugués → `.pt`; `.eu/es/`,
+`.eu/pt/` y `.com` siguen sirviéndose igual, pero no se indexan. Las legales
+(`privacy`, `terms`) no entran: cada región cita su ley y conservan su canónica.
+La regla vive en `worker/regional-seo.js`; las etiquetas de cada página y el
+`sitemap.xml` de `.eu` los escribe `node scripts/build-regional-seo.mjs`
+(`--check` lo comprueba, y `regions.test.mjs` lo ejecuta), y los sitemaps de
+`.es`, `.pt`, `.cr` y `.com` los genera el Worker con la misma regla. Una
+canónica editada a mano en una de esas páginas hace fallar la prueba.
+
 Cosas que no se ven abriendo el sitio:
 
 - **`_national/com/` y `_national/cr/` no son URLs públicas.** Como `_national/es`

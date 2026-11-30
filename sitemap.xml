@@ -1,187 +1,175 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- Generado por scripts/build-regional-seo.mjs: no se edita a mano. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
-
-  <!-- Core English pages -->
   <url>
     <loc>https://elysiumdr.eu/</loc>
-    <lastmod>2026-07-19</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://elysiumdr.eu/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://elysiumdr.eu/es/"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://elysiumdr.eu/pt/"/>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://elysiumdr.eu/services</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://elysiumdr.eu/services"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://elysiumdr.eu/es/services"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://elysiumdr.eu/pt/services"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://elysiumdr.eu/portfolio</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://elysiumdr.eu/portfolio"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://elysiumdr.eu/es/portfolio"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://elysiumdr.eu/pt/portfolio"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://elysiumdr.eu/research</loc>
-    <lastmod>2026-07-19</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://elysiumdr.eu/research"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://elysiumdr.eu/es/research"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://elysiumdr.eu/pt/research"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://elysiumdr.es/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://elysiumdr.cr/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://elysiumdr.pt/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://elysiumdr.eu/"/>
   </url>
   <url>
     <loc>https://elysiumdr.eu/about</loc>
-    <lastmod>2026-07-19</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://elysiumdr.eu/about"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://elysiumdr.eu/es/about"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://elysiumdr.eu/pt/about"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://elysiumdr.eu/contact</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://elysiumdr.eu/contact"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://elysiumdr.eu/es/contact"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://elysiumdr.eu/pt/contact"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://elysiumdr.eu/danielalonzzo</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://elysiumdr.eu/danielalonzzo"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://elysiumdr.eu/es/danielalonzzo"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://elysiumdr.eu/pt/danielalonzzo"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <!-- Legal pages -->
-  <url>
-    <loc>https://elysiumdr.eu/terms</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://elysiumdr.eu/terms"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://elysiumdr.eu/es/terms"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://elysiumdr.eu/pt/terms"/>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
-  </url>
-  <url>
-    <loc>https://elysiumdr.eu/privacy</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://elysiumdr.eu/privacy"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://elysiumdr.eu/es/privacy"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://elysiumdr.eu/pt/privacy"/>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
-  </url>
-
-  <!-- Portfolio Cases -->
-  <url>
-    <loc>https://elysiumdr.eu/case-pmorais</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://elysiumdr.eu/case-pmorais"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://elysiumdr.eu/es/case-pmorais"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://elysiumdr.eu/pt/case-pmorais"/>
-    <changefreq>yearly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://elysiumdr.eu/case-valtrix</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://elysiumdr.eu/case-valtrix"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://elysiumdr.eu/es/case-valtrix"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://elysiumdr.eu/pt/case-valtrix"/>
-    <changefreq>yearly</changefreq>
-    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://elysiumdr.es/about"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://elysiumdr.cr/about"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://elysiumdr.pt/about"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://elysiumdr.eu/about"/>
   </url>
   <url>
     <loc>https://elysiumdr.eu/case-moyra</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://elysiumdr.eu/case-moyra"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://elysiumdr.eu/es/case-moyra"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://elysiumdr.eu/pt/case-moyra"/>
-    <changefreq>yearly</changefreq>
-    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://elysiumdr.es/case-moyra"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://elysiumdr.cr/case-moyra"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://elysiumdr.pt/case-moyra"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://elysiumdr.eu/case-moyra"/>
   </url>
   <url>
-    <loc>https://elysiumdr.eu/review-pmorais</loc>
-    <lastmod>2026-07-18</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://elysiumdr.eu/review-pmorais"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://elysiumdr.eu/es/review-pmorais"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://elysiumdr.eu/pt/review-pmorais"/>
-    <changefreq>yearly</changefreq>
-    <priority>0.6</priority>
+    <loc>https://elysiumdr.eu/case-pmorais</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://elysiumdr.eu/case-pmorais"/>
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://elysiumdr.es/case-pmorais"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://elysiumdr.cr/case-pmorais"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://elysiumdr.pt/case-pmorais"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://elysiumdr.eu/case-pmorais"/>
   </url>
-
-  <!-- Research Papers -->
   <url>
-    <loc>https://elysiumdr.eu/research/ontology-research</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://elysiumdr.eu/research/ontology-research"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://elysiumdr.eu/es/research/ontology-research"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://elysiumdr.eu/pt/research/ontology-research"/>
-    <changefreq>yearly</changefreq>
-    <priority>0.6</priority>
+    <loc>https://elysiumdr.eu/case-valtrix</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://elysiumdr.eu/case-valtrix"/>
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://elysiumdr.es/case-valtrix"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://elysiumdr.cr/case-valtrix"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://elysiumdr.pt/case-valtrix"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://elysiumdr.eu/case-valtrix"/>
+  </url>
+  <url>
+    <loc>https://elysiumdr.eu/contact</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://elysiumdr.eu/contact"/>
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://elysiumdr.es/contact"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://elysiumdr.cr/contact"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://elysiumdr.pt/contact"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://elysiumdr.eu/contact"/>
+  </url>
+  <url>
+    <loc>https://elysiumdr.eu/danielalonzzo</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://elysiumdr.eu/danielalonzzo"/>
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://elysiumdr.es/danielalonzzo"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://elysiumdr.cr/danielalonzzo"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://elysiumdr.pt/danielalonzzo"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://elysiumdr.eu/danielalonzzo"/>
+  </url>
+  <url>
+    <loc>https://elysiumdr.eu/portfolio</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://elysiumdr.eu/portfolio"/>
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://elysiumdr.es/portfolio"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://elysiumdr.cr/portfolio"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://elysiumdr.pt/portfolio"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://elysiumdr.eu/portfolio"/>
+  </url>
+  <url>
+    <loc>https://elysiumdr.eu/prototype-moyra</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://elysiumdr.eu/prototype-moyra"/>
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://elysiumdr.es/prototype-moyra"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://elysiumdr.cr/prototype-moyra"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://elysiumdr.pt/prototype-moyra"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://elysiumdr.eu/prototype-moyra"/>
+  </url>
+  <url>
+    <loc>https://elysiumdr.eu/prototype-pmorais</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://elysiumdr.eu/prototype-pmorais"/>
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://elysiumdr.es/prototype-pmorais"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://elysiumdr.cr/prototype-pmorais"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://elysiumdr.pt/prototype-pmorais"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://elysiumdr.eu/prototype-pmorais"/>
+  </url>
+  <url>
+    <loc>https://elysiumdr.eu/prototype-valtrix</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://elysiumdr.eu/prototype-valtrix"/>
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://elysiumdr.es/prototype-valtrix"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://elysiumdr.cr/prototype-valtrix"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://elysiumdr.pt/prototype-valtrix"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://elysiumdr.eu/prototype-valtrix"/>
+  </url>
+  <url>
+    <loc>https://elysiumdr.eu/research</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://elysiumdr.eu/research"/>
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://elysiumdr.es/research"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://elysiumdr.cr/research"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://elysiumdr.pt/research"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://elysiumdr.eu/research"/>
   </url>
   <url>
     <loc>https://elysiumdr.eu/research/data-driven-sme-intelligence</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://elysiumdr.eu/research/data-driven-sme-intelligence"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://elysiumdr.eu/es/research/data-driven-sme-intelligence"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://elysiumdr.eu/pt/research/data-driven-sme-intelligence"/>
-    <changefreq>yearly</changefreq>
-    <priority>0.6</priority>
-  </url>
-
-  <!-- Spanish pages -->
-  <url><loc>https://elysiumdr.eu/es/</loc><lastmod>2026-07-19</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://elysiumdr.eu/es/services</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://elysiumdr.eu/es/portfolio</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://elysiumdr.eu/es/research</loc><lastmod>2026-07-19</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://elysiumdr.eu/es/about</loc><lastmod>2026-07-19</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://elysiumdr.eu/es/contact</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://elysiumdr.eu/es/danielalonzzo</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://elysiumdr.eu/es/terms</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://elysiumdr.eu/es/privacy</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://elysiumdr.eu/es/case-pmorais</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://elysiumdr.eu/es/case-valtrix</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://elysiumdr.eu/es/case-moyra</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://elysiumdr.eu/es/review-pmorais</loc><lastmod>2026-07-18</lastmod><changefreq>yearly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://elysiumdr.eu/es/research/ontology-research</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://elysiumdr.eu/es/research/data-driven-sme-intelligence</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
-
-  <!-- Costa Rica permanece dentro de la región europea en español. -->
-
-  <!-- Portuguese pages -->
-  <url><loc>https://elysiumdr.eu/pt/</loc><lastmod>2026-07-19</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://elysiumdr.eu/pt/services</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://elysiumdr.eu/pt/portfolio</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://elysiumdr.eu/pt/research</loc><lastmod>2026-07-19</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://elysiumdr.eu/pt/about</loc><lastmod>2026-07-19</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://elysiumdr.eu/pt/contact</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://elysiumdr.eu/pt/danielalonzzo</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://elysiumdr.eu/pt/terms</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://elysiumdr.eu/pt/privacy</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://elysiumdr.eu/pt/case-pmorais</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://elysiumdr.eu/pt/case-valtrix</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://elysiumdr.eu/pt/case-moyra</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://elysiumdr.eu/pt/review-pmorais</loc><lastmod>2026-07-18</lastmod><changefreq>yearly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://elysiumdr.eu/pt/research/ontology-research</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://elysiumdr.eu/pt/research/data-driven-sme-intelligence</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
-
-  <!-- AI/LLM Content Files -->
-  <url>
-    <loc>https://elysiumdr.eu/llms.txt</loc>
-    <lastmod>2026-08-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://elysiumdr.es/research/data-driven-sme-intelligence"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://elysiumdr.cr/research/data-driven-sme-intelligence"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://elysiumdr.pt/research/data-driven-sme-intelligence"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://elysiumdr.eu/research/data-driven-sme-intelligence"/>
   </url>
   <url>
-    <loc>https://elysiumdr.eu/llms-full.txt</loc>
-    <lastmod>2026-08-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://elysiumdr.eu/research/ontology-research</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://elysiumdr.eu/research/ontology-research"/>
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://elysiumdr.es/research/ontology-research"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://elysiumdr.cr/research/ontology-research"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://elysiumdr.pt/research/ontology-research"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://elysiumdr.eu/research/ontology-research"/>
   </url>
-
+  <url>
+    <loc>https://elysiumdr.eu/review-pmorais</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://elysiumdr.eu/review-pmorais"/>
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://elysiumdr.es/review-pmorais"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://elysiumdr.cr/review-pmorais"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://elysiumdr.pt/review-pmorais"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://elysiumdr.eu/review-pmorais"/>
+  </url>
+  <url>
+    <loc>https://elysiumdr.eu/services</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://elysiumdr.eu/services"/>
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://elysiumdr.es/services"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://elysiumdr.cr/services"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://elysiumdr.pt/services"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://elysiumdr.eu/services"/>
+  </url>
+  <url>
+    <loc>https://elysiumdr.eu/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://elysiumdr.eu/privacy"/>
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://elysiumdr.eu/es/privacy"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://elysiumdr.eu/pt/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://elysiumdr.eu/privacy"/>
+  </url>
+  <url>
+    <loc>https://elysiumdr.eu/es/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://elysiumdr.eu/privacy"/>
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://elysiumdr.eu/es/privacy"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://elysiumdr.eu/pt/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://elysiumdr.eu/privacy"/>
+  </url>
+  <url>
+    <loc>https://elysiumdr.eu/pt/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://elysiumdr.eu/privacy"/>
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://elysiumdr.eu/es/privacy"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://elysiumdr.eu/pt/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://elysiumdr.eu/privacy"/>
+  </url>
+  <url>
+    <loc>https://elysiumdr.eu/terms</loc>
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://elysiumdr.eu/terms"/>
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://elysiumdr.eu/es/terms"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://elysiumdr.eu/pt/terms"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://elysiumdr.eu/terms"/>
+  </url>
+  <url>
+    <loc>https://elysiumdr.eu/es/terms</loc>
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://elysiumdr.eu/terms"/>
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://elysiumdr.eu/es/terms"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://elysiumdr.eu/pt/terms"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://elysiumdr.eu/terms"/>
+  </url>
+  <url>
+    <loc>https://elysiumdr.eu/pt/terms</loc>
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://elysiumdr.eu/terms"/>
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://elysiumdr.eu/es/terms"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://elysiumdr.eu/pt/terms"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://elysiumdr.eu/terms"/>
+  </url>
 </urlset>

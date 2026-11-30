@@ -560,14 +560,18 @@ test('.es/.pt — sitemap solo contiene canónicas indexables del mismo dominio'
 
         const excludedByRegion = new Set();
         const expected = NATIONAL_PAGES.get(language)
+            // `llms.txt` no es una página: se anuncia en robots.txt, no en el sitemap.
+            .filter(page => !page.endsWith('.txt'))
             .filter(page => !nationalPageIsNoindex(language, page) && !excludedByRegion.has(page))
             .map(page => page ? `${origin}/${page}` : `${origin}/`);
         const locations = [...r.body.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
 
         assert.deepEqual(locations, expected, host);
-        assert.equal(locations.length, 20, host);
+        assert.equal(locations.length, 18, host);
         assert.equal(locations.every(location => location.startsWith(`${origin}/`)), true, host);
-        assert.doesNotMatch(r.body, /elysiumdr\.eu|\/_national\/|\/__i18n/, host);
+        // Los hreflang sí nombran los otros dominios: es el grupo de cada página.
+        assert.doesNotMatch(r.body, /<loc>https:\/\/elysiumdr\.eu|\/_national\/|\/__i18n/, host);
+        assert.match(r.body, new RegExp(`<loc>${origin}/services</loc><xhtml:link rel="alternate" hreflang="en" href="https://elysiumdr\\.eu/services"/>`), host);
         assert.doesNotMatch(r.body, /\/(?:es|pt)\//, host);
         assert.doesNotMatch(r.body, /\/(?:onboarding|thank-you)<\/loc>/, host);
     }

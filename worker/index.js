@@ -38,6 +38,7 @@ import { htmlToMarkdown, estimateTokens } from './html-to-markdown.js';
 import { handleLibrary, isLibraryPath, LIBRARY_ORIGIN, LIBRARY_PREFIX } from './library.js';
 import { handleToolsSite, toolsRedirectTarget, TOOLS_HOST } from './tools-site.js';
 import { REGION_PATH, regionForCountry, regionForUrl, regionalPage, regionalUrl } from './regions.js';
+import { isCanonicalCopy, regionalAlternates } from './regional-seo.js';
 
 const API_PREFIX = '/api/';
 const TOOLS_API_PREFIX = '/api/tools/';
@@ -386,6 +387,9 @@ function serveNationalSitemap(request, url, language) {
         const alternates = { '': 'en-GB', es: 'es-CR', pt: 'pt-PT' };
         const globalEntries = GLOBAL_FOLDERS.flatMap(folder => [...GLOBAL_PAGES.get(folder)]
             .filter(indexable)
+            // Solo las copias que Google debe indexar: las compartidas declaran
+            // como canónica la del dominio de su idioma (`regional-seo.js`).
+            .filter(page => isCanonicalCopy(folder ? `com/${folder}` : 'com', page))
             .map(page => {
                 const links = GLOBAL_FOLDERS
                     .filter(other => GLOBAL_PAGES.get(other).has(page))
@@ -400,14 +404,18 @@ function serveNationalSitemap(request, url, language) {
         entries = globalEntries;
     } else {
         entries = [...LOCALIZED_PAGES.get(language)]
-            .filter(page => !NATIONAL_NOINDEX_PAGES.has(page) && !excluded.has(page))
-            .map(page => `  <url><loc>${page ? `${origin}/${page}` : `${origin}/`}</loc></url>`);
+            // `llms.txt` no es una página: se anuncia en `robots.txt` y en `<link>`.
+            .filter(indexable)
+            .filter(page => isCanonicalCopy(language, page))
+            .map(page => {
+                const links = (regionalAlternates(page) || [])
+                    .map(({ hreflang, href }) => `<xhtml:link rel="alternate" hreflang="${hreflang}" href="${href}"/>`);
+                return `  <url><loc>${page ? `${origin}/${page}` : `${origin}/`}</loc>${links.join('')}</url>`;
+            });
     }
     const xml = [
         '<?xml version="1.0" encoding="UTF-8"?>',
-        language === 'com'
-            ? '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">'
-            : '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
         entries.join('\n'),
         '</urlset>',
         ''
@@ -767,7 +775,7 @@ const MCP_TOOLS = [
     {
         name: 'list_pages',
         title: 'List the pages of elysiumdr.eu',
-        description: 'Every canonical URL the site publishes, in English, Spanish and European Portuguese, taken from its sitemap. Use it to find the right page before fetching one.',
+        description: 'Every URL elysiumdr.eu asks search engines to index, taken from its sitemap: the English pages and the legal pages in English, Spanish and European Portuguese. The Spanish and Portuguese copies of the other pages still answer under /es/ and /pt/. Use it to find the right page before fetching one.',
         inputSchema: { type: 'object', properties: {}, additionalProperties: false }
     },
     {
@@ -1038,8 +1046,32 @@ async function serveGlobalPage(request, env, url) {
     });
 }
 
+/**
+ * Lo que existe pero no debe salir en Google, decidido por ruta en un solo
+ * sitio, para cualquier respuesta (asset, Worker o redirección interna):
+ *
+ * - VALTRIX es un prototipo de cliente, como Vet-Dr-Valladares: se enseña desde
+ *   el portafolio, pero se servía en los cinco dominios sin canónica y Search
+ *   Console lo daba por «Duplicada sin canónica» y por 404 en sus enlaces.
+ * - `/mcp` es un punto JSON-RPC: un GET responde un error JSON, no una página,
+ *   y aparecía como «Rastreada: actualmente sin indexar».
+ */
+const NOINDEX_PATHS = [/^\/VALTRIX(?:%20Engineering)?(?:\/|$)/i, /^\/VALTRIX Engineering(?:\/|$)/i, /^\/mcp\/?$/];
+
+function withRobotsPolicy(url, response) {
+    if (!NOINDEX_PATHS.some(pattern => pattern.test(url.pathname))) return response;
+    const headers = new Headers(response.headers);
+    headers.set('X-Robots-Tag', 'noindex, nofollow');
+    return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
+}
+
 export default {
     async fetch(request, env, ctx) {
+        return withRobotsPolicy(new URL(request.url), await routeRequest(request, env, ctx));
+    }
+};
+
+async function routeRequest(request, env, ctx) {
         const url = new URL(request.url);
         const host = url.hostname.toLowerCase();
 
@@ -1111,6 +1143,13 @@ export default {
         // y otra sesión de Firebase, y el dominio tendría que estar autorizado en
         // Auth. El fragmento (`#/metas`) lo conserva el navegador al redirigir.
         if (nationalLanguage && /^\/Gestor-Patrimonios(?:\/|$)/.test(url.pathname)) {
+            return redirect(`https://elysiumdr.eu${url.pathname}${url.search}`, 301);
+        }
+
+        // Los europass son los mismos PDF en los cinco dominios y un PDF no
+        // puede declarar su canónica: Search Console los daba por duplicados
+        // sin canónica. Viven en `.eu`.
+        if (nationalLanguage && /^\/CV\//.test(url.pathname)) {
             return redirect(`https://elysiumdr.eu${url.pathname}${url.search}`, 301);
         }
 
@@ -1363,5 +1402,4 @@ export default {
                 { status: 502, headers: { 'Cache-Control': 'no-store' } }
             );
         }
-    }
-};
+}
