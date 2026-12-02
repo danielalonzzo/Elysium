@@ -84,7 +84,7 @@ Lo que tiene que cumplirse siempre (lo vigila `scripts/regions.test.mjs`, y
 **Qué copia indexa Google (decisión del 30/11/2026: cada país, su dominio).**
 Las cinco regiones repiten casi el mismo texto en el mismo idioma (95 a 100 %),
 y sin canónicas entre dominios Google elegía él y Search Console se llenaba de
-«duplicada». Ahora las 16 páginas que existen en las nueve copias declaran como
+«duplicada». Ahora las 17 páginas que existen en las nueve copias declaran como
 canónica la del dueño de su idioma: inglés → `.eu`, español de España → `.es`,
 español del resto del mundo (`es`) → `.cr`, portugués → `.pt`; `.eu/es/`,
 `.eu/pt/` y `.com` siguen sirviéndose igual, pero no se indexan. Las legales
@@ -144,7 +144,7 @@ Cosas que no se ven abriendo el sitio:
   servir plantillas traducidas como hace con `.es`/`.pt`: el proxy
   `*.translate.goog` devuelve la página **en inglés** con un script que traduce
   en el navegador. Reglas que no se ven abriendo el sitio:
-  1. **Solo en las 60 páginas de marketing de `.eu`** (tres carpetas × veinte,
+  1. **Solo en las 63 páginas de marketing de `.eu`** (tres carpetas × veintiuna,
      la lista de `SWITCHABLE_MARKETING_PAGES` de `main.js`). En `.es`, `.pt` y
      `.com` queda inerte. Se carga con `<script src="/JS/elysium-translate.js"
      defer>` en cada página, **no** desde `main.js` ni desde los bundles

@@ -28,7 +28,7 @@ export const SHARED_PAGES = Object.freeze([
     '', 'about', 'case-moyra', 'case-pmorais', 'case-valtrix', 'contact',
     'danielalonzzo', 'portfolio', 'prototype-moyra', 'prototype-pmorais',
     'prototype-valtrix', 'research', 'research/data-driven-sme-intelligence',
-    'research/ontology-research', 'review-pmorais', 'services'
+    'research/ontology-research', 'review-pmorais', 'review-puravidapets', 'services'
 ]);
 
 /** Cada región tiene la suya: canónica propia. */

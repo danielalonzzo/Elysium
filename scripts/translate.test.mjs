@@ -69,8 +69,8 @@ const EU_PAGES = ['', 'es/', 'pt/'].flatMap(folder => MARKETING_PAGES
     .map(page => pageFile(folder, page))
     .filter(file => existsSync(join(ROOT, file))));
 
-test('las 60 páginas de marketing de .eu cargan el motor, una vez y después de main.js', () => {
-    assert.equal(EU_PAGES.length, 60, 'tres carpetas × veinte páginas');
+test('las 63 páginas de marketing de .eu cargan el motor, una vez y después de main.js', () => {
+    assert.equal(EU_PAGES.length, 63, 'tres carpetas × veintiuna páginas');
     for (const file of EU_PAGES) {
         const html = read(file);
         const tags = html.match(/<script src="\/JS\/elysium-translate\.js" defer><\/script>/g) || [];

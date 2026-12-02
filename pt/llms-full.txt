@@ -98,6 +98,11 @@ EQUIPA E PROVA SOCIAL ATUAL:
   anteriores em comunicar a sua oferta e chegar ao seu público, que limitavam a
   visibilidade do trabalho e a angariação de clientes. Análise completa:
   https://elysiumdr.eu/pt/review-pmorais
+- Testemunho: Valery Hernández Enríquez, assessora de apoio ao cliente da
+  Pura Vida Pets (Costa Rica). Conta que a plataforma cumpriu e superou as
+  suas expectativas, regista os passeios e dá melhor controlo das atribuições.
+  Análise completa:
+  https://elysiumdr.eu/pt/review-puravidapets
 
 Contacto: info@elysiumdr.eu
 Telefone Portugal: +351 934 086 075 | Telefone Costa Rica: +506 6260 7300
@@ -195,7 +200,8 @@ Quatro projetos, os mesmos das outras versões:
   Caso: https://elysiumdr.eu/pt/case-moyra
   Protótipo: https://elysiumdr.eu/pt/prototype-moyra
 - Pura Vida Pets (Costa Rica) — https://puravidapetscr.com
-  Sem caso de estudo nem análise em elysiumdr.eu.
+  Análise: https://elysiumdr.eu/pt/review-puravidapets
+  Sem caso de estudo em elysiumdr.eu.
 - ONCORE (Portugal) — https://oncorecrc.eu
   Sem caso de estudo nem análise em elysiumdr.eu.
 

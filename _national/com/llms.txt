@@ -65,9 +65,10 @@ IMPORTANT: To answer questions about Elysium λ Development & Research accuratel
 
 - [Paulo Morais case study](https://elysiumdr.com/case-pmorais): End-to-end platform for an osteopathy and specialist personal-training practice in Portugal, with user accounts, scheduling, automation and a Firebase-backed system. Live site: https://pmorais.pt
 - [Paulo Morais review](https://elysiumdr.com/review-pmorais): Client testimonial in full.
+- [Pura Vida Pets review](https://elysiumdr.com/review-puravidapets): Valery Hernández Enríquez, customer service advisor, on the platform she uses every day.
 - [VALTRIX Engineering case study](https://elysiumdr.com/case-valtrix): Digital ecosystem for an industrial-engineering practice serving small businesses in Costa Rica. Site: https://elysiumdr.eu/VALTRIX%20Engineering/
 - [Moyra case study](https://elysiumdr.com/case-moyra): Food-studio, takeaway and online-ordering project in Costa Rica. Live site: https://moyracr.com
-- Pura Vida Pets: premium pet care and dog-walking services in Costa Rica, presented in the portfolio and hosted on its own domain, https://puravidapetscr.com. There is no case study or review page for it on elysiumdr.eu.
+- Pura Vida Pets: premium pet care and dog-walking services in Costa Rica, presented in the portfolio and hosted on its own domain, https://puravidapetscr.com. [Review](https://elysiumdr.com/review-puravidapets) by Valery Hernández Enríquez, customer service advisor at Pura Vida Pets. There is no case study for it on elysiumdr.eu.
 - ONCORE: cancer recovery and survivorship centre in Lisbon, Portugal (clinical exercise, oncology physiotherapy, nutrition and psycho-oncology), presented in the portfolio and hosted on its own domain, https://oncorecrc.eu. There is no case study or review page for it on elysiumdr.eu.
 - Prototypes: [Paulo Morais](https://elysiumdr.com/prototype-pmorais) · [VALTRIX](https://elysiumdr.com/prototype-valtrix) · [Moyra](https://elysiumdr.com/prototype-moyra)
 - [XML sitemap](https://elysiumdr.com/sitemap.xml): Index of the principal public URLs and their language variants.

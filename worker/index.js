@@ -104,14 +104,14 @@ const LOCALIZED_PAGES = new Map([
         'danielalonzzo', 'llms-full.txt', 'llms.txt', 'onboarding', 'portfolio', 'privacy',
         'prototype-moyra', 'prototype-pmorais', 'prototype-valtrix', 'research',
         'research/data-driven-sme-intelligence', 'research/ontology-research',
-        'review-pmorais', 'services', 'terms', 'thank-you'
+        'review-pmorais', 'review-puravidapets', 'services', 'terms', 'thank-you'
     ])],
     ['cr', new Set([
         '', 'about', 'case-moyra', 'case-pmorais', 'case-valtrix', 'contact',
         'danielalonzzo', 'llms-full.txt', 'llms.txt', 'onboarding', 'portfolio', 'privacy',
         'prototype-moyra', 'prototype-pmorais', 'prototype-valtrix', 'research',
         'research/data-driven-sme-intelligence', 'research/ontology-research',
-        'review-pmorais', 'services', 'terms', 'thank-you'
+        'review-pmorais', 'review-puravidapets', 'services', 'terms', 'thank-you'
     ])],
     ['es', new Set([
         '', 'about', 'case-moyra', 'case-pmorais', 'case-valtrix', 'contact',
@@ -119,14 +119,14 @@ const LOCALIZED_PAGES = new Map([
         'onboarding', 'portfolio', 'privacy', 'prototype-moyra',
         'prototype-pmorais', 'prototype-valtrix', 'research',
         'research/data-driven-sme-intelligence', 'research/ontology-research',
-        'review-pmorais', 'services', 'terms', 'thank-you'
+        'review-pmorais', 'review-puravidapets', 'services', 'terms', 'thank-you'
     ])],
     ['pt', new Set([
         '', 'about', 'case-moyra', 'case-pmorais', 'case-valtrix', 'contact',
         'danielalonzzo', 'llms-full.txt', 'llms.txt', 'onboarding', 'portfolio', 'privacy',
         'prototype-moyra', 'prototype-pmorais', 'prototype-valtrix', 'research',
         'research/data-driven-sme-intelligence', 'research/ontology-research',
-        'review-pmorais', 'services', 'terms', 'thank-you'
+        'review-pmorais', 'review-puravidapets', 'services', 'terms', 'thank-you'
     ])]
 ]);
 

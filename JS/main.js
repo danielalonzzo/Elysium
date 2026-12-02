@@ -239,7 +239,7 @@ document.addEventListener('DOMContentLoaded', () => {
         'danielalonzzo', 'onboarding', 'portfolio', 'privacy',
         'prototype-moyra', 'prototype-pmorais', 'prototype-valtrix',
         'research', 'research/data-driven-sme-intelligence',
-        'research/ontology-research', 'review-pmorais', 'services', 'terms',
+        'research/ontology-research', 'review-pmorais', 'review-puravidapets', 'services', 'terms',
         'thank-you'
     ]);
 

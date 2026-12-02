@@ -123,6 +123,14 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://elysiumdr.eu/review-pmorais"/>
   </url>
   <url>
+    <loc>https://elysiumdr.eu/review-puravidapets</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://elysiumdr.eu/review-puravidapets"/>
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://elysiumdr.es/review-puravidapets"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://elysiumdr.cr/review-puravidapets"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://elysiumdr.pt/review-puravidapets"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://elysiumdr.eu/review-puravidapets"/>
+  </url>
+  <url>
     <loc>https://elysiumdr.eu/services</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://elysiumdr.eu/services"/>
     <xhtml:link rel="alternate" hreflang="es-ES" href="https://elysiumdr.es/services"/>

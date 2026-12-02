@@ -32,7 +32,7 @@ const PAGES = [
     '', 'about', 'case-moyra', 'case-pmorais', 'case-valtrix', 'contact', 'danielalonzzo',
     'onboarding', 'portfolio', 'privacy', 'prototype-moyra', 'prototype-pmorais',
     'prototype-valtrix', 'research', 'research/data-driven-sme-intelligence',
-    'research/ontology-research', 'review-pmorais', 'services', 'terms', 'thank-you'
+    'research/ontology-research', 'review-pmorais', 'review-puravidapets', 'services', 'terms', 'thank-you'
 ];
 const file = page => page === '' ? 'index.html' : `${page}.html`;
 

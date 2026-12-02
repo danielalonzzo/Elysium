@@ -186,14 +186,14 @@ const NATIONAL_PAGES = new Map([
         'onboarding', 'portfolio', 'privacy', 'prototype-moyra',
         'prototype-pmorais', 'prototype-valtrix', 'research',
         'research/data-driven-sme-intelligence', 'research/ontology-research',
-        'review-pmorais', 'services', 'terms', 'thank-you'
+        'review-pmorais', 'review-puravidapets', 'services', 'terms', 'thank-you'
     ]],
     ['pt', [
         '', 'about', 'case-moyra', 'case-pmorais', 'case-valtrix', 'contact',
         'danielalonzzo', 'llms-full.txt', 'llms.txt', 'onboarding', 'portfolio', 'privacy',
         'prototype-moyra', 'prototype-pmorais', 'prototype-valtrix', 'research',
         'research/data-driven-sme-intelligence', 'research/ontology-research',
-        'review-pmorais', 'services', 'terms', 'thank-you'
+        'review-pmorais', 'review-puravidapets', 'services', 'terms', 'thank-you'
     ]]
 ]);
 
@@ -567,7 +567,7 @@ test('.es/.pt — sitemap solo contiene canónicas indexables del mismo dominio'
         const locations = [...r.body.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
 
         assert.deepEqual(locations, expected, host);
-        assert.equal(locations.length, 18, host);
+        assert.equal(locations.length, 19, host);
         assert.equal(locations.every(location => location.startsWith(`${origin}/`)), true, host);
         // Los hreflang sí nombran los otros dominios: es el grupo de cada página.
         assert.doesNotMatch(r.body, /<loc>https:\/\/elysiumdr\.eu|\/_national\/|\/__i18n/, host);
