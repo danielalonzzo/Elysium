@@ -103,6 +103,11 @@ EQUIPA E PROVA SOCIAL ATUAL:
   suas expectativas, regista os passeios e dá melhor controlo das atribuições.
   Análise completa:
   https://elysiumdr.eu/pt/review-puravidapets
+- Testemunho: Adrián Arias Pochet, fundador da Pura Vida Pets (Costa Rica).
+  Conta que a Elysium não oferece só um site, mas alguém que quer que ele
+  cumpra o propósito que cada um tem como meta, e que a plataforma reúne os
+  processos de clientes e de administração. Análise completa:
+  https://elysiumdr.eu/pt/review-aarias
 
 Contacto: info@elysiumdr.eu
 Telefone Portugal: +351 934 086 075 | Telefone Costa Rica: +506 6260 7300
@@ -201,6 +206,7 @@ Quatro projetos, os mesmos das outras versões:
   Protótipo: https://elysiumdr.eu/pt/prototype-moyra
 - Pura Vida Pets (Costa Rica) — https://puravidapetscr.com
   Análise: https://elysiumdr.eu/pt/review-puravidapets
+  Análise do fundador: https://elysiumdr.eu/pt/review-aarias
   Sem caso de estudo em elysiumdr.eu.
 - ONCORE (Portugal) — https://oncorecrc.eu
   Sem caso de estudo nem análise em elysiumdr.eu.

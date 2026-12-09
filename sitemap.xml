@@ -115,6 +115,14 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://elysiumdr.eu/research/ontology-research"/>
   </url>
   <url>
+    <loc>https://elysiumdr.eu/review-aarias</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://elysiumdr.eu/review-aarias"/>
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://elysiumdr.es/review-aarias"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://elysiumdr.cr/review-aarias"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://elysiumdr.pt/review-aarias"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://elysiumdr.eu/review-aarias"/>
+  </url>
+  <url>
     <loc>https://elysiumdr.eu/review-pmorais</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://elysiumdr.eu/review-pmorais"/>
     <xhtml:link rel="alternate" hreflang="es-ES" href="https://elysiumdr.es/review-pmorais"/>
