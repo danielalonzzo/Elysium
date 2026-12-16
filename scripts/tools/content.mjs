@@ -51,7 +51,7 @@ export const PLATFORMS = [
 ];
 
 /** La fecha que se publica como `lastmod`. Se cambia al cambiar el contenido. */
-export const UPDATED = '2026-10-31';
+export const UPDATED = '2026-12-16';
 
 /** Nombre corto de cada página: menú, migas, pie y enlaces relacionados. */
 export const LABELS = {
@@ -297,7 +297,7 @@ export const PAGES = [
                     'Press Download. A progress bar shows each step and the file is saved to your device when it is ready.'
                 ],
                 sections: [
-                    ['Every resolution the video has', 'The downloader offers exactly the resolutions the platform publishes for that video — nothing is upscaled or invented. Up to 1080p the files use H.264 and AAC in MP4, which open everywhere: phones, QuickTime, Keynote, editors and the platforms themselves. Above 1080p some platforms only offer VP9 or AV1, and the downloader tells you before you choose.'],
+                    ['Every resolution the video has', 'The downloader offers exactly the resolutions the platform publishes for that video — nothing is upscaled or invented. The files use H.264 and AAC in MP4, which open everywhere: phones, QuickTime, Keynote, editors and the platforms themselves. When a platform only offers VP9 or AV1, as often happens above 1080p, the file is converted to MP4 with H.264 automatically.'],
                     ['Audio only: MP3 or M4A', 'Choose MP3 for maximum compatibility or M4A to keep the original audio without re-encoding. It is useful for interviews, podcasts in video form or your own clips.'],
                     ['Posts with several videos', 'When a link contains several videos — an Instagram carousel or a playlist — you see the list and choose which one to download.']
                 ],
@@ -318,7 +318,7 @@ export const PAGES = [
                     'Pulsa Descargar. Una barra de progreso muestra cada paso y el archivo se guarda en tu dispositivo cuando está listo.'
                 ],
                 sections: [
-                    ['Todas las resoluciones del video', 'El descargador ofrece exactamente las resoluciones que publica la plataforma para ese video: no se aumenta ni se inventa ninguna. Hasta 1080p los archivos van en MP4 con H.264 y AAC, que se abren en todas partes: teléfonos, QuickTime, Keynote, editores y las propias redes. Por encima de 1080p algunas plataformas solo ofrecen VP9 o AV1, y el descargador te lo avisa antes de elegir.'],
+                    ['Todas las resoluciones del video', 'El descargador ofrece exactamente las resoluciones que publica la plataforma para ese video: no se aumenta ni se inventa ninguna. Los archivos van en MP4 con H.264 y AAC, que se abren en todas partes: teléfonos, QuickTime, Keynote, editores y las propias redes. Cuando una plataforma solo ofrece VP9 o AV1, algo habitual por encima de 1080p, el archivo se convierte automáticamente a MP4 con H.264.'],
                     ['Solo el audio: MP3 o M4A', 'Elige MP3 para la máxima compatibilidad o M4A para conservar el audio original sin recodificarlo. Es útil para entrevistas, pódcast en video o tus propios clips.'],
                     ['Publicaciones con varios videos', 'Cuando un enlace contiene varios videos —un carrusel de Instagram o una lista—, verás la lista y elegirás cuál descargar.']
                 ],
@@ -339,7 +339,7 @@ export const PAGES = [
                     'Prima Transferir. Uma barra de progresso mostra cada passo e o ficheiro é guardado no seu dispositivo quando está pronto.'
                 ],
                 sections: [
-                    ['Todas as resoluções do vídeo', 'O descarregador oferece exatamente as resoluções que a plataforma publica para esse vídeo: nenhuma é aumentada ou inventada. Até 1080p os ficheiros vêm em MP4 com H.264 e AAC, que abrem em todo o lado: telemóveis, QuickTime, Keynote, editores e as próprias redes. Acima de 1080p algumas plataformas só oferecem VP9 ou AV1, e o descarregador avisa antes de escolher.'],
+                    ['Todas as resoluções do vídeo', 'O descarregador oferece exatamente as resoluções que a plataforma publica para esse vídeo: nenhuma é aumentada ou inventada. Os ficheiros vêm em MP4 com H.264 e AAC, que abrem em todo o lado: telemóveis, QuickTime, Keynote, editores e as próprias redes. Quando uma plataforma só oferece VP9 ou AV1, algo habitual acima de 1080p, o ficheiro é convertido automaticamente para MP4 com H.264.'],
                     ['Só o áudio: MP3 ou M4A', 'Escolha MP3 para a máxima compatibilidade ou M4A para manter o áudio original sem o recodificar. É útil para entrevistas, podcasts em vídeo ou os seus próprios clips.'],
                     ['Publicações com vários vídeos', 'Quando uma ligação contém vários vídeos — um carrossel do Instagram ou uma lista —, verá a lista e escolherá qual descarregar.']
                 ],
@@ -511,9 +511,11 @@ export const PAGES = [
                 ],
                 sections: [
                     ['Public videos only', 'The downloader works with videos anyone can watch without signing in: posts from public pages, public profiles and Facebook Watch. Videos shared only with friends or inside private groups are not available.'],
-                    ['Quality', 'Facebook often keeps separate versions in standard and high definition. You choose between the ones that exist for that video; when the image and sound come separately, they are joined into a single MP4.']
+                    ['Quality', 'Facebook often keeps separate versions in standard and high definition. You choose between the ones that exist for that video; when the image and sound come separately, they are joined into a single MP4.'],
+                    ['Live videos', 'When a live broadcast ends and stays published on the page, it downloads like any other video, even if it lasts for hours: a graduation, a concert or a conference. While it is still live it cannot be downloaded.']
                 ],
                 faq: [
+                    ['Can I download a Facebook live video?', 'Yes, once it has ended and stays published. Copy its link with Share → Copy link and paste it here. A long broadcast takes longer to prepare and can weigh several gigabytes in the highest quality; choose 720p or lower for a smaller file.'],
                     ['Can I download videos from private groups?', 'No. Only videos that are public on Facebook can be downloaded.'],
                     ['Why does a Facebook video fail?', 'It may be private, deleted, region-restricted or require signing in. Try another public link.'],
                     ['Is the downloaded video the original quality?', 'It is the best version Facebook makes available publicly for that video, without re-encoding when MP4 is possible.']
@@ -531,9 +533,11 @@ export const PAGES = [
                 ],
                 sections: [
                     ['Solo videos públicos', 'El descargador funciona con videos que cualquiera puede ver sin iniciar sesión: publicaciones de páginas públicas, perfiles públicos y Facebook Watch. Los videos compartidos solo con amigos o dentro de grupos privados no están disponibles.'],
-                    ['Calidad', 'Facebook suele guardar versiones separadas en definición estándar y alta. Eliges entre las que existen para ese video; cuando la imagen y el sonido vienen por separado, se unen en un solo MP4.']
+                    ['Calidad', 'Facebook suele guardar versiones separadas en definición estándar y alta. Eliges entre las que existen para ese video; cuando la imagen y el sonido vienen por separado, se unen en un solo MP4.'],
+                    ['Transmisiones en vivo', 'Cuando una transmisión en vivo termina y queda publicada en la página, se descarga como cualquier otro video, aunque dure horas: una graduación, un concierto o una conferencia. Mientras sigue en vivo no se puede descargar.']
                 ],
                 faq: [
+                    ['¿Puedo descargar un video en vivo de Facebook?', 'Sí, cuando ya terminó y quedó publicado. Copia su enlace con Compartir → Copiar enlace y pégalo aquí. Una transmisión larga tarda más en prepararse y puede pesar varios gigas en la calidad más alta; elige 720p o menos si prefieres un archivo más ligero.'],
                     ['¿Puedo descargar videos de grupos privados?', 'No. Solo se pueden descargar los videos que son públicos en Facebook.'],
                     ['¿Por qué falla un video de Facebook?', 'Puede ser privado, estar borrado, tener restricción regional o exigir iniciar sesión. Prueba con otro enlace público.'],
                     ['¿El video descargado tiene la calidad original?', 'Es la mejor versión que Facebook ofrece públicamente para ese video, sin recodificar cuando es posible el MP4.']
@@ -551,9 +555,11 @@ export const PAGES = [
                 ],
                 sections: [
                     ['Só vídeos públicos', 'O descarregador funciona com vídeos que qualquer pessoa pode ver sem iniciar sessão: publicações de páginas públicas, perfis públicos e Facebook Watch. Os vídeos partilhados só com amigos ou dentro de grupos privados não estão disponíveis.'],
-                    ['Qualidade', 'O Facebook costuma guardar versões separadas em definição normal e alta. Escolhe entre as que existem para esse vídeo; quando a imagem e o som vêm separados, são juntos num único MP4.']
+                    ['Qualidade', 'O Facebook costuma guardar versões separadas em definição normal e alta. Escolhe entre as que existem para esse vídeo; quando a imagem e o som vêm separados, são juntos num único MP4.'],
+                    ['Emissões em direto', 'Quando uma emissão em direto termina e fica publicada na página, descarrega-se como qualquer outro vídeo, mesmo que dure horas: uma graduação, um concerto ou uma conferência. Enquanto está em direto não pode ser descarregada.']
                 ],
                 faq: [
+                    ['Posso descarregar um vídeo em direto do Facebook?', 'Sim, depois de terminar e ficar publicado. Copie a ligação com Partilhar → Copiar ligação e cole-a aqui. Uma emissão longa demora mais a preparar e pode ocupar vários gigabytes na qualidade mais alta; escolha 720p ou menos se preferir um ficheiro mais leve.'],
                     ['Posso descarregar vídeos de grupos privados?', 'Não. Só é possível descarregar os vídeos que são públicos no Facebook.'],
                     ['Porque falha um vídeo do Facebook?', 'Pode ser privado, ter sido apagado, ter restrição regional ou exigir sessão iniciada. Experimente outra ligação pública.'],
                     ['O vídeo descarregado tem a qualidade original?', 'É a melhor versão que o Facebook disponibiliza publicamente para esse vídeo, sem recodificar quando o MP4 é possível.']

@@ -552,7 +552,7 @@ Worker. `_redirects` lleva con 301 `/ONCORE/*` a la misma ruta en
   servidos desde `JS/vendor/` y no desde un CDN: el worker de pdf.js tiene que
   ser del mismo origen, porque la CSP no admite workers `blob:`. El Worker le
   manda `/api/tools/*` por `ELYSIUM_TOOLS_ORIGIN`, y sin esa variable responde
-  503 `tools_not_configured`. Cuatro cosas que no se ven:
+  503 `tools_not_configured`. Seis cosas que no se ven:
   1. **Se despliega con `--max-instances 1`.** El fichero terminado (un video,
      un .docx) espera en el disco (= memoria) de la instancia hasta que el
      navegador lo recoge por `GET /api/tools/files/<token>`; con dos
@@ -579,6 +579,17 @@ Worker. `_redirects` lleva con 301 `/ONCORE/*` a la misma ruta en
      licencia y ofrece el código propio a quien lo pida. Si algún día se
      parchea PyMuPDF, hay que publicar ese código antes de desplegar (detalle en
      `backend/tools/README.md`).
+  5. **Facebook solo abre desde Google Cloud en `/watch/?v=ID`.** El enlace de
+     «Compartir» (`/share/v/…`) acaba allí en el inicio de sesión, aunque desde
+     una casa funcione: en local el fallo no se reproduce.
+     `backend/tools/facebook-links.js` lo traduce. Los directos se descargan
+     cuando terminan; uno en curso responde `live`, porque yt-dlp no lo avisa y
+     entregaría solo los últimos segundos.
+  6. **Todo video sale en MP4 con H.264, sin preguntar** (decisión del
+     16/12/2026). Lo que llega en VP9 o AV1 lo convierte
+     `backend/tools/video-convert.js` dentro de la misma petición, que Cloud Run
+     corta a la hora: si el ritmo no da, pasa solo a un ajuste más rápido, y si
+     ni así llega, entrega el original y lo dice.
 - `CV/` — los europass en EN/ES/PT.
 - `research/` — páginas de investigación propias.
 - `scripts/` — utilidades y el script de publicación.

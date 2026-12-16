@@ -15,6 +15,7 @@ const { createApp, isFirebaseAdmin } = require('./server');
 const { createMemoryStore, createYoutubeSessions } = require('./youtube-session');
 
 const FAKE_YT_DLP = path.join(__dirname, 'test-fixtures', 'fake-yt-dlp.js');
+const FAKE_FFMPEG = path.join(__dirname, 'test-fixtures', 'fake-ffmpeg.js');
 const FAKE_PDF2DOCX = path.join(__dirname, 'test-fixtures', 'fake-pdf2docx.js');
 const JPEG = Buffer.from([0xff, 0xd8, 0xff, 0xe0, 0, 16, 0x4a, 0x46, 0x49, 0x46, 0, 1, 0xff, 0xd9]);
 
@@ -25,7 +26,7 @@ const IDENTITIES = {
   unverified: { uid: 'u-new', email: 'daniel.morales@elysiumdr.eu', email_verified: false }
 };
 
-async function startServer(t, settings = {}, { lookup, youtube } = {}) {
+async function startServer(t, settings = {}, { lookup, youtube, linkFetch } = {}) {
   const workRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'elysium-tools-test-'));
   const thumbnails = [];
   const app = createApp({
@@ -38,6 +39,9 @@ async function startServer(t, settings = {}, { lookup, youtube } = {}) {
       command: process.execPath,
       commandArgs: [FAKE_YT_DLP],
       ffmpeg: process.execPath,
+      ffmpegArgs: [FAKE_FFMPEG],
+      ffprobe: process.execPath,
+      ffprobeArgs: [FAKE_FFMPEG],
       python: process.execPath,
       converterScript: FAKE_PDF2DOCX,
       workRoot,
@@ -48,6 +52,8 @@ async function startServer(t, settings = {}, { lookup, youtube } = {}) {
     },
     lookup: lookup || (async () => [{ address: '93.184.216.34', family: 4 }]),
     ...(youtube ? { youtube } : {}),
+    // Nunca a la red: sin un Facebook de mentira, los enlaces quedan como están.
+    linkFetch: linkFetch || (async () => new Response(null, { status: 200 })),
     fetchImpl: async url => {
       thumbnails.push(String(url));
       return new Response(JPEG, { headers: { 'Content-Type': 'image/jpeg' } });
@@ -214,6 +220,47 @@ test('traduce los fallos de la plataforma a códigos', async t => {
   }
 });
 
+// Un directo que quedó publicado en Facebook, pegado como lo da «Compartir».
+const FACEBOOK_SHARE = 'https://www.facebook.com/share/v/1CdUb7DUAY/?mibextid=wwXIfr';
+const facebookShare = id => async url => (url === FACEBOOK_SHARE
+  ? new Response(null, { status: 302, headers: { location: `https://www.facebook.com/story.php?story_fbid=${id}&id=100064736854459` } })
+  : new Response(null, { status: 200 }));
+
+test('Facebook: el enlace compartido de un directo terminado se analiza y se descarga', async t => {
+  const { base } = await startServer(t, {}, { linkFetch: facebookShare('1716196186797915') });
+  const calls = [
+    (pathname, body) => call(base, `/api/tools${pathname}`, { body }),
+    (pathname, body) => callPublic(base, pathname, { body })
+  ];
+  for (const post of calls) {
+    const inspected = await post('/video/inspect', { url: FACEBOOK_SHARE });
+    assert.equal(inspected.status, 200);
+    const media = await inspected.json();
+    assert.equal(media.url, 'https://www.facebook.com/watch/?v=1716196186797915');
+    assert.deepEqual(media.platform, { id: 'facebook', name: 'Facebook' });
+    assert.deepEqual(media.options.map(option => option.id), ['v1080', 'v720', 'audio-mp3', 'audio-m4a']);
+    // También con el enlace original, que es lo que manda quien no pasa por /inspect.
+    const events = await readEvents(await post('/video/download', { url: FACEBOOK_SHARE, option: 'v720' }));
+    assert.equal(events.at(-1).type, 'ready');
+  }
+});
+
+test('Facebook: un directo en curso se dice, no se recorta', async t => {
+  const { base } = await startServer(t, {}, { linkFetch: facebookShare('1045538027844563') });
+  const response = await call(base, '/api/tools/video/inspect', { body: { url: FACEBOOK_SHARE } });
+  assert.equal(response.status, 422);
+  const body = await response.json();
+  assert.equal(body.code, 'live');
+  assert.equal(body.platform, 'Facebook');
+});
+
+test('Facebook: lo que pide cuenta no se anuncia como sitio no compatible', async t => {
+  const { base } = await startServer(t);
+  const response = await call(base, '/api/tools/video/inspect', { body: { url: FACEBOOK_SHARE } });
+  assert.equal(response.status, 422);
+  assert.equal((await response.json()).code, 'login_required');
+});
+
 test('no sale hacia la red interna, ni por IP ni por nombre', async t => {
   const { base } = await startServer(t, {}, {
     lookup: async host => (host === 'trampa.example' ? [{ address: '169.254.169.254', family: 4 }] : [{ address: '93.184.216.34', family: 4 }])
@@ -269,6 +316,102 @@ test('descarga, cuenta el progreso y entrega el fichero una vez', async t => {
   const again = await fetch(`${base}${file.url}`, { headers: { Range: 'bytes=0-99' } });
   assert.equal(again.status, 206);
   assert.equal((await again.arrayBuffer()).byteLength, 100);
+});
+
+/* ── VP9 y AV1 → H.264 ───────────────────────────────────────────────────── */
+
+const vp9 = mode => ({ url: `https://www.tiktok.com/@elysium/video/vp9-${mode}`, option: 'v720' });
+
+test('lo que llega en VP9 se entrega en H.264 sin preguntar, en el CRM y en la vía pública', async t => {
+  const { base, workRoot } = await startServer(t);
+  for (const post of [body => call(base, '/api/tools/video/download', { body }), body => callPublic(base, '/video/download', { body })]) {
+    const events = await readEvents(await post(vp9('ok')));
+    const ready = events.at(-1);
+    assert.equal(ready.type, 'ready');
+    assert.equal(ready.convertedFrom, 'vp9');
+    assert.equal(ready.warning, undefined);
+    assert.match(ready.file.name, /\.mp4$/);
+    assert.equal(ready.file.type, 'video/mp4');
+    assert.match(await (await fetch(base + ready.file.url)).text(), /^h264 veryfast/);
+    const converting = events.findIndex(event => event.stage === 'converting');
+    const progress = events.slice(converting).filter(event => event.kind === 'convert');
+    assert.deepEqual(progress.map(event => event.percent), [25, 50, 99]);
+  }
+  // En cada carpeta queda solo el convertido.
+  for (const dir of jobDirs(workRoot)) assert.equal(fs.readdirSync(path.join(workRoot, dir)).length, 1);
+});
+
+test('lo que ya llega en H.264, y el audio suelto, no se tocan', async t => {
+  const { base } = await startServer(t);
+  for (const body of [{ ...vp9('ok'), option: 'audio-mp3' }, { url: 'https://www.tiktok.com/@elysium/video/1', option: 'v720' }]) {
+    const events = await readEvents(await call(base, '/api/tools/video/download', { body }));
+    assert.equal(events.at(-1).type, 'ready');
+    assert.equal(events.at(-1).convertedFrom, undefined);
+    assert.ok(!events.some(event => event.stage === 'converting'));
+  }
+});
+
+test('si el ritmo no da, la conversión pasa sola a un ajuste más rápido', async t => {
+  const { base } = await startServer(t, { convertJudgeMs: 60, requestBudgetMs: 20000 });
+  const ready = (await readEvents(await call(base, '/api/tools/video/download', { body: vp9('rushed') }))).at(-1);
+  assert.equal(ready.convertedFrom, 'vp9');
+  assert.match(await (await fetch(base + ready.file.url)).text(), /^h264 ultrafast/);
+});
+
+test('si no se puede convertir, se entrega el original y se dice', async t => {
+  const { base } = await startServer(t, { convertJudgeMs: 60, requestBudgetMs: 20000 });
+  for (const mode of ['hopeless', 'broken']) {
+    const ready = (await readEvents(await call(base, '/api/tools/video/download', { body: vp9(mode) }))).at(-1);
+    assert.equal(ready.type, 'ready', mode);
+    assert.deepEqual([ready.warning, ready.codec, ready.convertedFrom], ['not_converted', 'vp9', undefined], mode);
+    assert.match(await (await fetch(base + ready.file.url)).text(), /^\{"codec":"vp9"/);
+  }
+  // Y si el convertido no cabe, tampoco se pierde la descarga.
+  const small = await startServer(t, { convertMaxBytes: 300 });
+  assert.equal((await readEvents(await call(small.base, '/api/tools/video/download', { body: vp9('ok') }))).at(-1).warning, 'not_converted');
+});
+
+test('se convierte de uno en uno, sin frenar las demás descargas; cancelar lo corta', async t => {
+  const { base, workRoot } = await startServer(t, { maxActiveDownloads: 1, convertJudgeMs: 60000 });
+  const first = new AbortController();
+  const converting = readEvents(await call(base, '/api/tools/video/download', { body: vp9('hopeless'), signal: first.signal }), event => {
+    if (event.kind === 'convert') started();
+  }).catch(() => []);
+  let started;
+  await new Promise(resolve => { started = resolve; });
+
+  // La única plaza de descarga está libre aunque el primero siga convirtiéndose.
+  const other = await readEvents(await call(base, '/api/tools/video/download', { body: { url: 'https://www.tiktok.com/@elysium/video/1', option: 'v720' } }));
+  assert.equal(other.at(-1).type, 'ready');
+
+  // Otro VP9, por la otra puerta, espera su turno.
+  let queued = false;
+  const second = readEvents(await callPublic(base, '/video/download', { body: vp9('ok') }), event => {
+    if (event.type !== 'queued') return;
+    queued = true;
+    first.abort();
+  });
+  const events = await second;
+  await converting;
+  assert.equal(queued, true);
+  assert.equal(events.at(-1).convertedFrom, 'vp9');
+  await waitFor(() => jobDirs(workRoot).length === 2);
+});
+
+test('la cola de conversión no se come la hora de la petición', async t => {
+  const { base } = await startServer(t, { convertJudgeMs: 60000, requestBudgetMs: 3000 });
+  const first = new AbortController();
+  let started;
+  const running = new Promise(resolve => { started = resolve; });
+  const converting = readEvents(await call(base, '/api/tools/video/download', { body: vp9('hopeless'), signal: first.signal }), event => {
+    if (event.kind === 'convert') started();
+  }).catch(() => []);
+  await running;
+  const events = await readEvents(await call(base, '/api/tools/video/download', { body: vp9('ok') }));
+  assert.ok(events.some(event => event.type === 'queued'));
+  assert.deepEqual([events.at(-1).type, events.at(-1).warning], ['ready', 'not_converted']);
+  first.abort();
+  await converting;
 });
 
 test('el fichero caduca y su carpeta se borra', async t => {

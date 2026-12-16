@@ -6,8 +6,8 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "check": "node --check server.js && node --check workspace.js && node --check video.js && node --check video-routes.js && node --check pdf-routes.js && node --check server.test.js && node --check video.test.js && node --check pdf.test.js && node --check public-tools.js && node --check public-network.js && node --check public-network.test.js && node --check youtube-session.js && node --check youtube-session.test.js",
-    "test": "node --test server.test.js video.test.js pdf.test.js public-network.test.js youtube-session.test.js"
+    "check": "node --check server.js && node --check workspace.js && node --check video.js && node --check video-routes.js && node --check facebook-links.js && node --check facebook-links.test.js && node --check video-convert.js && node --check video-convert.test.js && node --check pdf-routes.js && node --check server.test.js && node --check video.test.js && node --check pdf.test.js && node --check public-tools.js && node --check public-network.js && node --check public-network.test.js && node --check youtube-session.js && node --check youtube-session.test.js",
+    "test": "node --test server.test.js video.test.js facebook-links.test.js video-convert.test.js pdf.test.js public-network.test.js youtube-session.test.js"
   },
   "engines": {
     "node": ">=22"

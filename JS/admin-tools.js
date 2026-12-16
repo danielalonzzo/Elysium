@@ -35,7 +35,7 @@ const INSPECT_TIMEOUT_MS = 90000;
 const SERVICE_RETRY_MS = 30000;
 const TAB_STORAGE_KEY = 'elysium_tools_tab';
 
-const CODEC_NAMES = { h264: 'H.264', hevc: 'HEVC', vp9: 'VP9', av1: 'AV1', mp3: 'MP3', aac: 'AAC' };
+const CODEC_NAMES = { h264: 'H.264', hevc: 'HEVC', vp8: 'VP8', vp9: 'VP9', av1: 'AV1', theora: 'Theora', mp3: 'MP3', aac: 'AAC' };
 
 const COPY = {
     en: {
@@ -57,7 +57,7 @@ const COPY = {
         recommended: 'Recommended',
         overLimit: size => `Over the ${size} limit`,
         approx: size => `≈ ${size}`,
-        codecNote: codec => `${codec} plays in Chrome and VLC, but not in QuickTime or Keynote. Choose 1080p or lower for H.264.`,
+        codecNote: codec => `At this quality the platform only offers ${codec}. It is converted to MP4 (H.264) automatically, so it takes longer to be ready.`,
         download: 'Download',
         openOriginal: 'Open original',
         playlistIntro: count => `This link has ${count} video${count === 1 ? '' : 's'}. Choose one:`,
@@ -79,10 +79,12 @@ const COPY = {
         downloadingVideo: 'Downloading video',
         downloadingAudio: 'Downloading audio',
         downloadingMedia: 'Downloading',
+        convertingVideo: 'Converting to MP4',
         partOf: (part, parts) => `part ${part} of ${parts}`,
         left: time => `${time} left`,
         perSecond: size => `${size}/s`,
         readyStatus: (size, time) => `Ready · ${size} · available until ${time}`,
+        notConverted: codec => `It stayed in ${codec}: the server could not convert it in time. Choose 1080p if you need H.264.`,
         expired: 'Expired. Download it again.',
         cancelled: 'Cancelled.',
         cancel: 'Cancel',
@@ -198,7 +200,7 @@ const COPY = {
         recommended: 'Recomendada',
         overLimit: size => `Supera el límite de ${size}`,
         approx: size => `≈ ${size}`,
-        codecNote: codec => `${codec} se reproduce en Chrome y VLC, pero no en QuickTime ni en Keynote. Elige 1080p o menos para obtener H.264.`,
+        codecNote: codec => `En esta calidad la plataforma solo ofrece ${codec}. Se convierte a MP4 (H.264) automáticamente, así que tarda más en estar listo.`,
         download: 'Descargar',
         openOriginal: 'Ver original',
         playlistIntro: count => `Este enlace tiene ${count} video${count === 1 ? '' : 's'}. Elige uno:`,
@@ -220,10 +222,12 @@ const COPY = {
         downloadingVideo: 'Descargando el video',
         downloadingAudio: 'Descargando el audio',
         downloadingMedia: 'Descargando',
+        convertingVideo: 'Convirtiendo a MP4',
         partOf: (part, parts) => `parte ${part} de ${parts}`,
         left: time => `faltan ${time}`,
         perSecond: size => `${size}/s`,
         readyStatus: (size, time) => `Listo · ${size} · disponible hasta las ${time}`,
+        notConverted: codec => `Quedó en ${codec}: el servidor no alcanzó a convertirlo. Elige 1080p si necesitas H.264.`,
         expired: 'Caducó. Vuelve a descargarlo.',
         cancelled: 'Cancelada.',
         cancel: 'Cancelar',
@@ -339,7 +343,7 @@ const COPY = {
         recommended: 'Recomendada',
         overLimit: size => `Ultrapassa o limite de ${size}`,
         approx: size => `≈ ${size}`,
-        codecNote: codec => `${codec} reproduz-se no Chrome e no VLC, mas não no QuickTime nem no Keynote. Escolha 1080p ou menos para obter H.264.`,
+        codecNote: codec => `Nesta qualidade a plataforma só oferece ${codec}. É convertido para MP4 (H.264) automaticamente, por isso demora mais a ficar pronto.`,
         download: 'Transferir',
         openOriginal: 'Ver original',
         playlistIntro: count => `Esta ligação tem ${count} vídeo${count === 1 ? '' : 's'}. Escolha um:`,
@@ -361,10 +365,12 @@ const COPY = {
         downloadingVideo: 'A transferir o vídeo',
         downloadingAudio: 'A transferir o áudio',
         downloadingMedia: 'A transferir',
+        convertingVideo: 'A converter para MP4',
         partOf: (part, parts) => `parte ${part} de ${parts}`,
         left: time => `faltam ${time}`,
         perSecond: size => `${size}/s`,
         readyStatus: (size, time) => `Pronto · ${size} · disponível até às ${time}`,
+        notConverted: codec => `Ficou em ${codec}: o servidor não conseguiu convertê-lo a tempo. Escolha 1080p se precisar de H.264.`,
         expired: 'Expirou. Volte a transferi-lo.',
         cancelled: 'Cancelada.',
         cancel: 'Cancelar',
@@ -837,12 +843,17 @@ function optionMarkup(option) {
     </label>`;
 }
 
+/** El servicio convierte a H.264 lo que llega en VP9 o AV1: se avisa de que tarda. */
+function codecNote(option) {
+    return option?.convertedFrom ? copy().codecNote(CODEC_NAMES[option.convertedFrom] || option.convertedFrom) : '';
+}
+
 function videoMarkup(media) {
     const text = copy();
     const video = media.options.filter(option => option.type === 'video');
     const audio = media.options.filter(option => option.type === 'audio');
     const selected = media.options.find(option => option.id === _selected);
-    const note = selected && ['vp9', 'av1'].includes(selected.codec) ? text.codecNote(CODEC_NAMES[selected.codec]) : '';
+    const note = codecNote(selected);
     return `<article class="tools-media">
         <div class="tools-media-visual">
             ${thumbnailMarkup(media, 'tools-media-thumb')}
@@ -910,9 +921,8 @@ function updateCodecNote() {
     const note = document.getElementById('tools-codec-note');
     const selected = _media?.options?.find(option => option.id === _selected);
     if (!note) return;
-    const codec = selected && ['vp9', 'av1'].includes(selected.codec) ? CODEC_NAMES[selected.codec] : '';
-    note.textContent = codec ? copy().codecNote(codec) : '';
-    note.hidden = !codec;
+    note.textContent = codecNote(selected);
+    note.hidden = !note.textContent;
 }
 
 /* ── Descargas ───────────────────────────────────────────────────────────── */
@@ -922,14 +932,18 @@ function jobStatus(job) {
     if (job.state === 'ready') {
         return job.expiresAt <= Date.now()
             ? text.expired
-            : text.readyStatus(formatBytes(job.file?.bytes), formatClock(job.expiresAt));
+            : [
+                text.readyStatus(formatBytes(job.file?.bytes), formatClock(job.expiresAt)),
+                job.notConverted ? text.notConverted(CODEC_NAMES[job.notConverted] || job.notConverted) : ''
+            ].filter(Boolean).join('. ');
     }
     if (job.state === 'error') return errorMessage(job.error);
     if (job.state === 'cancelled') return text.cancelled;
     if (job.stage === 'queued') return text.queued(job.position || 1);
     if (job.stage === 'downloading' && job.progress) {
         const progress = job.progress;
-        const label = progress.kind === 'video' ? text.downloadingVideo
+        const label = progress.kind === 'convert' ? text.convertingVideo
+            : progress.kind === 'video' ? text.downloadingVideo
             : progress.kind === 'audio' ? text.downloadingAudio : text.downloadingMedia;
         return [
             label,
@@ -1065,6 +1079,7 @@ function handleJobEvent(job, event) {
         case 'ready':
             job.state = 'ready';
             job.file = event.file;
+            job.notConverted = event.warning === 'not_converted' ? event.codec : null;
             job.expiresAt = Date.parse(event.expiresAt) || Date.now() + 15 * 60 * 1000;
             announce(copy().announceReady(job.media.title || copy().untitled));
             saveFile(job);
@@ -1094,7 +1109,7 @@ function updateUnloadGuard() {
 
 async function runJob(job) {
     job.controller = new AbortController();
-    Object.assign(job, { state: 'running', stage: 'accepted', progress: null, file: null, error: null, position: null });
+    Object.assign(job, { state: 'running', stage: 'accepted', progress: null, file: null, error: null, position: null, notConverted: null });
     schedulePaint(job);
     updateUnloadGuard();
     try {

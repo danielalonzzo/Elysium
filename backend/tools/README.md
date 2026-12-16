@@ -50,8 +50,8 @@ Mismo origen que el CRM: sin CORS y sin abrir hosts en la CSP. Sin
 El navegador nunca escribe argumentos de yt-dlp: elige una opción por su
 identificador y `video.js` la traduce. Los vídeos salen en MP4 con H.264 y AAC
 siempre que la plataforma los tenga —lo que abren QuickTime, Keynote, los
-editores y las propias redes—; por encima de 1080p YouTube solo ofrece VP9 o
-AV1, y el CRM lo avisa.
+editores y las propias redes—. Cuando solo hay VP9 o AV1, se convierten (ver
+«VP9 y AV1: conversión a H.264»).
 
 Para Word, `POST /api/tools/pdf/convert?name=<nombre>` con el PDF tal cual
 en el cuerpo (hasta 30 MB): `pdf_to_docx.py` lo convierte y cuenta el progreso
@@ -155,6 +155,7 @@ Todas opcionales.
 | `TOOLS_YOUTUBE_KEY` | Opcional: 32 bytes en base64 para cifrar las sesiones. Sin ella se derivan de `TOOLS_PUBLIC_GATEWAY_KEY`. Cambiar cualquiera de las dos deja ilegibles las sesiones guardadas (cada cuenta vuelve a conectar la suya). |
 | `YTDLP_PROXY` | Configuración de red opcional de yt-dlp para usos autorizados; no resuelve por sí sola un bloqueo de la plataforma. |
 | `YTDLP_JS_RUNTIMES` | Motor de JavaScript para YouTube. En la imagen, Deno; en local, `node`. |
+| `FFMPEG_BIN`, `FFPROBE_BIN` | Los de la imagen por defecto. |
 | `PDF_PYTHON` | El Python que tiene pdf2docx. En la imagen, `/opt/pdf/bin/python`. |
 | `TOOLS_MAX_PDF_MB` | Tamaño máximo de un PDF para convertir. 30 por defecto (Cloud Run no acepta cuerpos de más de 32 MiB). |
 | `TOOLS_PUBLIC_GATEWAY_KEY` | La clave que comparte con el Worker la vía pública. Sin ella, `/api/tools/public/*` responde 503. Va como secreto: `--set-secrets TOOLS_PUBLIC_GATEWAY_KEY=tools-public-gateway-key:latest`. |
@@ -198,10 +199,63 @@ recomienda una cuenta secundaria y exportar desde una ventana privada (si el
 navegador sigue usando esa sesión, la renueva y la exportada deja de valer).
 `login_required` y `age_restricted` de las demás plataformas no cambian.
 
+## Facebook: qué dirección abre desde aquí
+
+A una IP de Google Cloud, Facebook le enseña el mismo video público en unas
+direcciones y en otras le pide iniciar sesión (comprobado desde Cloud Run el
+16/12/2026 con un directo ya terminado):
+
+| Dirección | Respuesta |
+|---|---|
+| `/watch/?v=ID`, `/pagina/videos/ID`, `/reel/ID` | el video |
+| `/share/v/CODIGO` (lo que da «Compartir»), `/share/r/…`, `/share/…` | 302 a `story.php` y de ahí al inicio de sesión |
+| `/story.php?story_fbid=ID`, `/video.php?v=ID` | el inicio de sesión |
+
+yt-dlp seguía el enlace compartido hasta la página de inicio de sesión y
+contestaba «Unsupported URL»: parecía que Facebook no era compatible. Desde una
+casa el mismo enlace funciona, así que **en local no se reproduce**.
+`facebook-links.js` lee el identificador en la primera redirección y pide
+siempre `/watch/?v=ID`. Solo sigue redirecciones dentro de Facebook; si no saca
+un identificador, yt-dlp recibe el enlace original. Y si algo acaba aun así en
+un inicio de sesión, el código es `login_required`, no `unsupported`.
+
+**Los directos.** Uno terminado es un video normal, con MP4 completos hasta
+1080p: la prueba, de 1 h 23 min, pesó 3,4 GB y tardó 96 s en descargarse y
+unirse. Uno **en curso** no lo avisa yt-dlp (`is_live` llega vacío) y sus
+formatos son solo los últimos segundos, así que se habría entregado un recorte
+como si fuera el video entero. Lo delata la ruta `/live-dash/` de sus formatos
+(`isLiveNow` en `video.js`), y responde `live`. No se graba en directo.
+
+Facebook tampoco dice cuánto pesa cada calidad: se calcula con su bitrate y la
+duración (en aquella prueba, con un error menor del 0,1 %).
+
+## VP9 y AV1: conversión a H.264
+
+YouTube, por encima de 1080p, y los `.webm` de otros sitios llegan en VP9 o AV1,
+que QuickTime y Keynote no abren aunque vayan dentro de un `.mp4`.
+`video-convert.js` mira el fichero ya descargado con ffprobe y, si hace falta,
+lo pasa a H.264 sin preguntar. HEVC se queda como está: QuickTime sí lo abre.
+
+- **El límite es la hora de Cloud Run**, y la conversión ocurre dentro de la
+  petición: dispone de lo que quede de 55 minutos (`requestBudgetMs`). Un 4K a
+  60 cuadros va, con `veryfast`, a la velocidad del video en un procesador bueno
+  y a la mitad en uno malo, y Cloud Run no deja elegir. Por eso se empieza por
+  la mejor calidad, se mira el ritmo real a los 30 segundos y, si no llega, se
+  empieza otra vez con `superfast` y luego con `ultrafast`.
+- **Si ni así llega, o el resultado pasa de 10 GB** (comparte memoria con el
+  original), se entrega el original con `warning: not_converted` y la interfaz
+  lo dice. Nunca se pierde la descarga.
+- **De una en una** en todo el servicio: cada conversión ocupa todos los
+  procesadores. La plaza de descarga se suelta antes, así que las demás
+  descargas no esperan. En la cola se aguarda como mucho la mitad del tiempo
+  que queda; después se entrega el original.
+- **HDR:** se pide antes la versión SDR; si solo hay HDR, se adapta a SDR.
+- El evento `progress` lleva `kind: convert`, y `ready`, `convertedFrom`.
+
 ## Pruebas
 
 ```bash
-cd backend/tools && node --test
+cd backend/tools && npm test
 ```
 
 `server.test.js` recorre el flujo HTTP entero contra `test-fixtures/fake-yt-dlp.js`,

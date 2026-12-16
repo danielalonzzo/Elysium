@@ -36,6 +36,8 @@ const {
   postprocessStage,
   summarizeMedia
 } = require('./video');
+const { resolveFacebookUrl } = require('./facebook-links');
+const { convertToMp4 } = require('./video-convert');
 const { ONE_MB, createLimiter, log, openEventStream, runProcess } = require('./workspace');
 const { INVALID_SESSION } = require('./youtube-session');
 
@@ -51,6 +53,9 @@ const DEFAULT_SETTINGS = Object.freeze({
   command: 'yt-dlp',
   commandArgs: [],
   ffmpeg: 'ffmpeg',
+  ffmpegArgs: [],
+  ffprobe: 'ffprobe',
+  ffprobeArgs: [],
   jsRuntimes: '',
   cookiesFile: '',
   proxy: '',
@@ -59,6 +64,13 @@ const DEFAULT_SETTINGS = Object.freeze({
   maxActiveInspections: 3,
   inspectTimeoutMs: 75 * 1000,
   downloadTimeoutMs: 25 * 60 * 1000,
+  // Cloud Run corta la petición a los 60 minutos: la conversión a H.264 tiene
+  // lo que quede de 55, contados desde que empezó la descarga.
+  requestBudgetMs: 55 * 60 * 1000,
+  // Cuánto se mira el ritmo de la conversión antes de decidir si va a llegar.
+  convertJudgeMs: 30 * 1000,
+  // El convertido comparte memoria con el original y con lo que espera.
+  convertMaxBytes: 10000 * ONE_MB,
   heartbeatMs: 15 * 1000,
   progressIntervalMs: 250,
   thumbnailMaxBytes: 1.5 * 1024 * 1024,
@@ -75,6 +87,7 @@ function settingsFromEnv(environment = process.env) {
   const settings = {};
   if (environment.YTDLP_BIN) settings.command = environment.YTDLP_BIN;
   if (environment.FFMPEG_BIN) settings.ffmpeg = environment.FFMPEG_BIN;
+  if (environment.FFPROBE_BIN) settings.ffprobe = environment.FFPROBE_BIN;
   if (environment.YTDLP_JS_RUNTIMES) settings.jsRuntimes = environment.YTDLP_JS_RUNTIMES;
   if (environment.YTDLP_COOKIES_FILE) settings.cookiesFile = environment.YTDLP_COOKIES_FILE;
   if (environment.YTDLP_PROXY) settings.proxy = environment.YTDLP_PROXY;
@@ -99,7 +112,10 @@ function sendFailure(response, error) {
 /**
  * `youtube` son las sesiones de YouTube de cada cuenta (youtube-session.js) e
  * `identify(request)`, de quién es la petición: en el CRM, el uid del token;
- * en la vía pública, el que comprobó el Worker.
+ * en la vía pública, el que comprobó el Worker. `linkFetch` abre los enlaces
+ * compartidos de Facebook (facebook-links.js); va aparte de `fetchImpl`, el de
+ * las miniaturas, porque la vía pública no las pide. `conversions` es el turno
+ * para convertir a H.264, el mismo para el CRM y la vía pública.
  */
 function createVideoTools({
   requireAdmin,
@@ -107,6 +123,8 @@ function createVideoTools({
   settings: overrides = {},
   lookup = dns.lookup,
   fetchImpl = globalThis.fetch,
+  linkFetch = globalThis.fetch,
+  conversions = createLimiter(1),
   now = Date.now,
   youtube = null,
   identify = request => request.firebaseUser?.uid || null
@@ -241,7 +259,7 @@ function createVideoTools({
     probe ??= (async () => {
       const [ytDlp, ffmpeg] = await Promise.all([
         runProcess(settings.command, [...settings.commandArgs, '--version'], { collectStdout: true, timeoutMs: 20000 }),
-        runProcess(settings.ffmpeg, ['-hide_banner', '-version'], { collectStdout: true, timeoutMs: 20000 })
+        runProcess(settings.ffmpeg, [...settings.ffmpegArgs, '-hide_banner', '-version'], { collectStdout: true, timeoutMs: 20000 })
       ]);
       const found = {
         ytDlp: ytDlp.code === 0 ? ytDlp.stdout.trim().split('\n')[0] || null : null,
@@ -296,6 +314,7 @@ function createVideoTools({
     let result = null;
     try {
       release = await inspections.acquire({ signal });
+      url = await resolveFacebookUrl(url, { fetchImpl: linkFetch, signal });
       dir = await workspace.createWorkDir();
       cookies = await prepareCookies(dir, platform, request);
       result = await runProcess(
@@ -386,6 +405,7 @@ function createVideoTools({
       send({ type: 'accepted', platform: platform.name });
       release = await downloads.acquire({ signal, onPosition: position => send({ type: 'queued', position }) });
       send({ type: 'stage', stage: 'starting' });
+      url = await resolveFacebookUrl(url, { fetchImpl: linkFetch, signal });
       dir = await workspace.createWorkDir();
       cookies = await prepareCookies(dir, platform, request);
       const tracker = new ProgressTracker();
@@ -435,7 +455,7 @@ function createVideoTools({
         send({ type: 'error', code: 'engine_unavailable', error: 'The download engine is not available.' });
         return undefined;
       }
-      const file = result.code === 0 && !tooLarge ? await workspace.finishedFile(dir, tracker.filePath) : null;
+      let file = result.code === 0 && !tooLarge ? await workspace.finishedFile(dir, tracker.filePath) : null;
       await settleCookies(cookies, result, !file || file.size > settings.maxBytes);
       if (!file || file.size > settings.maxBytes) {
         const failure = tooLarge || file ? { code: 'too_large', detail: null }
@@ -446,10 +466,34 @@ function createVideoTools({
         return undefined;
       }
 
+      // La descarga ya terminó: que empiece la siguiente mientras esta se
+      // convierte, que puede tardar mucho más.
+      release();
+      let conversion = null;
+      if (!option.startsWith('audio-')) {
+        conversion = await convertToMp4(file, dir, {
+          settings,
+          signal: engine.signal,
+          deadline: started + settings.requestBudgetMs,
+          acquire: signal => conversions.acquire({ signal, onPosition: position => send({ type: 'queued', position }) }),
+          onStage: stage => send({ type: 'stage', stage }),
+          onProgress: send,
+          now
+        });
+        if (stream.clientSignal.aborted || shutdown.signal.aborted) return undefined;
+        if (conversion?.path) file = await workspace.finishedFile(dir, conversion.path);
+        if (!file) throw new Error('The converted file is missing.');
+      }
+
       const ready = await workspace.register(file, dir, mimeForFile(file.name));
       kept = true;
       log('INFO', 'video.downloaded', { platform: platform.id, option, bytes: file.size, ms: now() - started });
-      send({ type: 'ready', ...ready });
+      send({
+        type: 'ready',
+        ...ready,
+        ...(conversion?.path ? { convertedFrom: conversion.from } : {}),
+        ...(conversion?.failed ? { warning: 'not_converted', codec: conversion.from } : {})
+      });
       return undefined;
     } catch (error) {
       if (stream.clientSignal.aborted || shutdown.signal.aborted) return undefined;

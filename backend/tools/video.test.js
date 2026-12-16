@@ -112,7 +112,7 @@ test('solo admite las opciones que ofrece el servicio', () => {
 
 test('las calidades se traducen a formatos con MP4 compatible', () => {
   assert.deepEqual(formatArguments('v1080'), [
-    '--format', 'bv*+ba/b', '--format-sort', 'res:1080,vcodec:h264,acodec:aac', '--merge-output-format', 'mp4'
+    '--format', 'bv*+ba/b', '--format-sort', 'res:1080,hdr:sdr,vcodec:h264,acodec:aac', '--merge-output-format', 'mp4'
   ]);
   assert.deepEqual(formatArguments('best').slice(2, 4), ['--format-sort', 'vcodec:h264,acodec:aac']);
   assert.deepEqual(formatArguments('audio-mp3'), [
@@ -157,8 +157,10 @@ test('ofrece las resoluciones reales y recomienda 1080p', () => {
   // 1080p en H.264 (137) más el mejor AAC (140).
   assert.equal(byId.v1080.codec, 'h264');
   assert.equal(byId.v1080.bytes, 42000000);
-  // Por encima de 1080p YouTube solo tiene VP9.
-  assert.equal(byId.v2160.codec, 'vp9');
+  assert.equal(byId.v1080.convertedFrom, undefined);
+  // Por encima de 1080p YouTube solo tiene VP9: se entrega convertido.
+  assert.equal(byId.v2160.codec, 'h264');
+  assert.equal(byId.v2160.convertedFrom, 'vp9');
   assert.equal(byId.v2160.bytes, 152000000);
   assert.equal(byId['audio-m4a'].bytes, 2000000);
   assert.equal(byId['audio-mp3'].bytes, Math.round(125 * 245000 / 8));
@@ -179,6 +181,23 @@ test('sin dimensiones se ofrece «la mejor disponible»', () => {
   assert.deepEqual(options.map(option => option.id), ['best', 'audio-mp3', 'audio-m4a']);
   assert.equal(options[0].recommended, true);
   assert.deepEqual(videoOptions({ formats: [] }), []);
+});
+
+test('Facebook: el tamaño sale del bitrate, solo en ficheros enteros', () => {
+  const options = videoOptions(media.FACEBOOK_RECORDING);
+  assert.deepEqual(options.map(option => option.id), ['v1080', 'v720', 'audio-mp3', 'audio-m4a']);
+  // El fichero de verdad pesó 3.445.949.341 bytes: la cuenta acierta al 0,1 %.
+  const bytes = options[0].bytes;
+  assert.ok(Math.abs(bytes - 3445949341) / 3445949341 < 0.001, String(bytes));
+  assert.ok(options.at(-1).bytes > 0);
+  // Por fragmentos, el bitrate es el máximo: mejor no decir nada.
+  assert.equal(videoOptions(media.FACEBOOK_LIVE_NOW)[0].bytes, null);
+});
+
+test('Facebook: distingue un directo en curso de su grabación', () => {
+  assert.equal(summarizeMedia(media.FACEBOOK_LIVE_NOW, media.FACEBOOK_LIVE_NOW.webpage_url).isLive, true);
+  assert.equal(summarizeMedia(media.FACEBOOK_RECORDING, media.FACEBOOK_RECORDING.webpage_url).isLive, false);
+  assert.equal(summarizeMedia({ ...media.YOUTUBE_VIDEO, is_live: true }, 'https://youtu.be/abc123def45').isLive, true);
 });
 
 test('resume un vídeo, una lista y un carrusel', () => {
@@ -214,6 +233,11 @@ test('elige una miniatura mediana y segura', () => {
 test('clasifica los errores reales de yt-dlp', () => {
   const cases = [
     ['ERROR: Unsupported URL: https://example.com/', 'unsupported'],
+    // Acabar en una página de inicio de sesión no es «sitio no compatible».
+    ['ERROR: Unsupported URL: https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fstory.php%3Fstory_fbid%3D1', 'login_required'],
+    ['ERROR: Unsupported URL: https://www.instagram.com/accounts/login/?next=%2Fp%2Fabc%2F', 'login_required'],
+    ['ERROR: Unsupported URL: https://example.com/blog/loginless-video', 'unsupported'],
+    ['ERROR: Unsupported URL: https://www.facebook.com/share/v/noexiste00/?_fb_noscript=1', 'unavailable'],
     ['ERROR: [youtube] abc: Sign in to confirm you’re not a bot. Use --cookies-from-browser or --cookies for the authentication.', 'bot_check'],
     ['ERROR: [youtube] abc: Sign in to confirm your age. This video may be inappropriate for some users. Use --cookies…', 'age_restricted'],
     ["ERROR: [youtube] abc: Private video. Sign in if you've been granted access to this video. Use --cookies…", 'private'],

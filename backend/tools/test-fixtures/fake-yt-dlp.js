@@ -12,7 +12,11 @@
  *   …tiktok…                          un vídeo vertical
  *   …slow…                            descarga que no termina hasta que la cancelen
  *   …huge…                            más bytes de los que permite --max-filesize
+ *   …vp9-ok… / -rushed / -hopeless / -broken   llega en VP9 (ver fake-ffmpeg.js)
  *   …live…                            un directo: sale sin fichero, como con !is_live
+ *   facebook.com/watch/?v=…           la grabación de un directo, o (…1045538027844563)
+ *                                     uno en curso; cualquier otra dirección de
+ *                                     Facebook acaba en su inicio de sesión
  */
 const fs = require('node:fs');
 const path = require('node:path');
@@ -64,8 +68,15 @@ if (url.includes('ytgate')) {
   fs.writeFileSync(cookiesFile, jar.replace(/(\tYSC\t)[^\n]*/, '$1rotated-by-youtube'));
 }
 
+// Facebook, como contesta a Google Cloud: solo /watch/ enseña el video.
+if (url.includes('facebook.com') && !url.startsWith('https://www.facebook.com/watch/?v=')) {
+  fail(`Unsupported URL: https://www.facebook.com/login/?next=${encodeURIComponent(url)}`);
+}
+
 if (args.includes('--dump-single-json')) {
-  const info = url.includes('playlist') ? media.YOUTUBE_PLAYLIST
+  const info = url.includes(media.FACEBOOK_LIVE_NOW.id) ? media.FACEBOOK_LIVE_NOW
+    : url.includes(media.FACEBOOK_RECORDING.id) ? media.FACEBOOK_RECORDING
+    : url.includes('playlist') ? media.YOUTUBE_PLAYLIST
     : url.includes('carousel') ? media.INSTAGRAM_CAROUSEL
       : url.includes('tiktok') ? media.TIKTOK_VIDEO
         : media.YOUTUBE_VIDEO;
@@ -121,7 +132,8 @@ if (url.includes('slow')) {
   }
   err('@@ELYSIUM:PP {"status": "started", "postprocessor": "MoveFiles"}');
   const file = path.join(outputDir, `Clip de prueba.${extension}`);
-  fs.writeFileSync(file, Buffer.alloc(1500, 7));
+  const mode = url.match(/vp9-([a-z]+)/)?.[1];
+  fs.writeFileSync(file, mode ? `${json({ codec: 'vp9', mode })}\n${'7'.repeat(1400)}` : Buffer.alloc(1500, 7));
   err('@@ELYSIUM:PP {"status": "finished", "postprocessor": "MoveFiles"}');
   out(`@@ELYSIUM:FILE ${json(file)}`);
 }

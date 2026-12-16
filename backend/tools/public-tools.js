@@ -95,7 +95,7 @@ function publicUser(request) {
   return USER_ID.test(uid) ? uid : null;
 }
 
-function createPublicTools({ workspace, settings, lookup, now = Date.now,
+function createPublicTools({ workspace, settings, lookup, linkFetch, conversions, now = Date.now,
   gatewayKey = process.env.TOOLS_PUBLIC_GATEWAY_KEY || '', youtube = null } = {}) {
   const router = express.Router();
   const buckets = new Map();
@@ -123,6 +123,8 @@ function createPublicTools({ workspace, settings, lookup, now = Date.now,
       publicOnly: true
     },
     ...(lookup ? { lookup } : {}),
+    ...(linkFetch ? { linkFetch } : {}),
+    ...(conversions ? { conversions } : {}),
     now,
     fetchImpl: async () => new Response(null, { status: 204 })
   });

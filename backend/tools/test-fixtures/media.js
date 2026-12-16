@@ -58,6 +58,39 @@ const UNDESCRIBED_VIDEO = Object.freeze({
   formats: [{ format_id: '0', ext: 'mp4' }, { format_id: '1', ext: 'mp4' }]
 });
 
+// Un directo de Facebook ya terminado: MP4 enteros, con bitrate y sin tamaño.
+const FACEBOOK_RECORDING = Object.freeze({
+  id: '1716196186797915',
+  title: 'Graduación de prueba',
+  uploader: 'Universidad',
+  duration: 5027.191,
+  webpage_url: 'https://www.facebook.com/watch/?v=1716196186797915',
+  extractor_key: 'Facebook',
+  formats: [
+    { format_id: '1184810937629113a', ext: 'm4a', vcodec: 'none', acodec: 'mp4a.40.5', tbr: 65.198, protocol: 'https', url: 'https://video.fbcdn.net/o1/v/t29/a.mp4?x=1' },
+    { format_id: 'sd', ext: 'mp4', protocol: 'https', url: 'https://video.fbcdn.net/o1/v/t2/sd.mp4?x=1' },
+    { format_id: 'hd', ext: 'mp4', protocol: 'https', url: 'https://video.fbcdn.net/o1/v/t2/hd.mp4?x=1' },
+    { format_id: '1184811194295754v', ext: 'mp4', vcodec: 'avc1.64001F', acodec: 'none', width: 1280, height: 720, tbr: 1350.377, protocol: 'https', url: 'https://video.fbcdn.net/o1/v/t29/720.mp4?x=1' },
+    { format_id: '1184811910962349v', ext: 'mp4', vcodec: 'avc1.4D0028', acodec: 'none', width: 1920, height: 1080, tbr: 5417.595, protocol: 'https', url: 'https://video.fbcdn.net/o1/v/t29/1080.mp4?x=1' }
+  ]
+});
+
+// El mismo tipo de enlace mientras se emite. yt-dlp no avisa (`is_live` vacío):
+// solo cambian los formatos, que son los últimos segundos en fragmentos.
+const FACEBOOK_LIVE_NOW = Object.freeze({
+  id: '1045538027844563',
+  title: 'LIVE de prueba',
+  uploader: 'Noticias',
+  duration: 208.207,
+  is_live: null,
+  webpage_url: 'https://www.facebook.com/watch/?v=1045538027844563',
+  extractor_key: 'Facebook',
+  formats: [
+    { format_id: 'dash-lp-md-a-0', ext: 'm4a', vcodec: 'none', acodec: 'mp4a.40.2', tbr: 67.004, protocol: 'http_dash_segments', url: 'https://video.fbcdn.net/hvideo/live-dash/dash-abr-ibr-audio/1815475473961034.mpd?x=1' },
+    { format_id: 'dash-lp-hd1-v-0', ext: 'mp4', vcodec: 'avc1.4d401e', acodec: 'none', width: 1280, height: 720, tbr: 709.952, protocol: 'http_dash_segments', url: 'https://video.fbcdn.net/hvideo/live-dash/dash-abr-ibr-audio/1815475473961034.mpd?x=1' }
+  ]
+});
+
 const YOUTUBE_PLAYLIST = Object.freeze({
   _type: 'playlist',
   id: 'PLtest',
@@ -99,6 +132,8 @@ const INSTAGRAM_CAROUSEL = Object.freeze({
 });
 
 module.exports = {
+  FACEBOOK_LIVE_NOW,
+  FACEBOOK_RECORDING,
   INSTAGRAM_CAROUSEL,
   TIKTOK_VIDEO,
   UNDESCRIBED_VIDEO,

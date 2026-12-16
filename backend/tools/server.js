@@ -23,7 +23,7 @@
  * carpeta, y `server.test.js` comprueba que las dos siguen diciendo lo mismo.
  */
 const express = require('express');
-const { createWorkspace } = require('./workspace');
+const { createLimiter, createWorkspace } = require('./workspace');
 const video = require('./video-routes');
 const pdf = require('./pdf-routes');
 const { createPublicTools } = require('./public-tools');
@@ -61,6 +61,7 @@ function createApp({
   settings = {},
   lookup,
   fetchImpl,
+  linkFetch,
   publicGatewayKey = process.env.TOOLS_PUBLIC_GATEWAY_KEY || '',
   // Sin clave ni bucket, las sesiones de YouTube no se ofrecen (`ready: false`).
   youtube = createYoutubeSessions(),
@@ -93,17 +94,22 @@ function createApp({
   }
 
   const workspace = createWorkspace({ settings, now });
+  // Convertir a H.264 ocupa todos los procesadores: una a la vez en todo el
+  // servicio, vengan del CRM o de tools.elysiumdr.eu.
+  const conversions = createLimiter(1);
   const videoTools = video.createVideoTools({
     requireAdmin,
     workspace,
     settings,
     now,
     youtube,
+    conversions,
     ...(lookup ? { lookup } : {}),
-    ...(fetchImpl ? { fetchImpl } : {})
+    ...(fetchImpl ? { fetchImpl } : {}),
+    ...(linkFetch ? { linkFetch } : {})
   });
   const pdfTools = pdf.createPdfTools({ requireAdmin, workspace, settings, now });
-  const publicTools = createPublicTools({ workspace, settings, lookup, now, gatewayKey: publicGatewayKey, youtube });
+  const publicTools = createPublicTools({ workspace, settings, lookup, linkFetch, conversions, now, gatewayKey: publicGatewayKey, youtube });
   app.locals.workspace = workspace;
   app.locals.video = videoTools;
   app.locals.pdf = pdfTools;

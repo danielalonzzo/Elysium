@@ -5,7 +5,7 @@
 - Price: free. No advertising, no paid subscriptions. For Elysium clients: sign in with an existing Elysium account, with nothing to request. No analytics or advertising cookies.
 - Publisher: Elysium λ Development & Research (Bragança, Portugal), https://elysiumdr.eu/
 - Video downloader: public links from TikTok, Instagram, Facebook, Pinterest, Twitch, LinkedIn, Snapchat, Bluesky. YouTube: only with the user's own YouTube account connected in the tool (its session is stored encrypted and used only for that user's downloads). Private posts, content behind a login, age-restricted videos and live streams in progress cannot be downloaded.
-- Video quality: the resolutions the platform publishes for each video (up to 4K or 8K when they exist); nothing is upscaled. MP4 with H.264/AAC up to 1080p where the platform offers it, VP9 or AV1 above that on some platforms. Audio only as MP3 or M4A. Posts with several videos: the user chooses one.
+- Video quality: the resolutions the platform publishes for each video (up to 4K or 8K when they exist); nothing is upscaled. MP4 with H.264/AAC; when the platform only offers VP9 or AV1 (common above 1080p), the file is converted to H.264 automatically, and only a very long video may keep its original codec. Audio only as MP3 or M4A. Posts with several videos: the user chooses one.
 - Video limits: no size limit per file; the file is deleted 15 minutes after it is ready.
 - PDF editor: merge PDFs, reorder, rotate, delete and extract pages inside the browser (files are not uploaded for these tasks), up to 200 MB per file. PDF to Word (.docx) runs on the Elysium server: up to 30 MB and 500 pages; the PDF is deleted as soon as the .docx exists and the .docx after 15 minutes. The .docx opens in Microsoft Word, Apple Pages, Google Docs and LibreOffice. Scanned PDFs become page images (no OCR). Password-protected PDFs are not supported.
 - ID card to PDF: photos of the front and back of an identity card, residence permit or driving licence are detected, straightened and cut out from the background, and both sides are placed at real size (ID-1, 85.6 × 54 mm) or 1.5× on one A4 or Letter page, with an optional watermark. Everything runs in the browser: the photos are never uploaded.
@@ -50,7 +50,7 @@ Paste the link of a public video from TikTok, Instagram, Facebook, Pinterest, Tw
 
 ### Every resolution the video has
 
-The downloader offers exactly the resolutions the platform publishes for that video — nothing is upscaled or invented. Up to 1080p the files use H.264 and AAC in MP4, which open everywhere: phones, QuickTime, Keynote, editors and the platforms themselves. Above 1080p some platforms only offer VP9 or AV1, and the downloader tells you before you choose.
+The downloader offers exactly the resolutions the platform publishes for that video — nothing is upscaled or invented. The files use H.264 and AAC in MP4, which open everywhere: phones, QuickTime, Keynote, editors and the platforms themselves. When a platform only offers VP9 or AV1, as often happens above 1080p, the file is converted to MP4 with H.264 automatically.
 
 ### Audio only: MP3 or M4A
 
@@ -171,7 +171,14 @@ The downloader works with videos anyone can watch without signing in: posts from
 
 Facebook often keeps separate versions in standard and high definition. You choose between the ones that exist for that video; when the image and sound come separately, they are joined into a single MP4.
 
+### Live videos
+
+When a live broadcast ends and stays published on the page, it downloads like any other video, even if it lasts for hours: a graduation, a concert or a conference. While it is still live it cannot be downloaded.
+
 ### Frequently asked questions
+
+**Can I download a Facebook live video?**
+Yes, once it has ended and stays published. Copy its link with Share → Copy link and paste it here. A long broadcast takes longer to prepare and can weigh several gigabytes in the highest quality; choose 720p or lower for a smaller file.
 
 **Can I download videos from private groups?**
 No. Only videos that are public on Facebook can be downloaded.
@@ -667,7 +674,7 @@ Pega el enlace de un video público de TikTok, Instagram, Facebook, Pinterest, T
 
 ### Todas las resoluciones del video
 
-El descargador ofrece exactamente las resoluciones que publica la plataforma para ese video: no se aumenta ni se inventa ninguna. Hasta 1080p los archivos van en MP4 con H.264 y AAC, que se abren en todas partes: teléfonos, QuickTime, Keynote, editores y las propias redes. Por encima de 1080p algunas plataformas solo ofrecen VP9 o AV1, y el descargador te lo avisa antes de elegir.
+El descargador ofrece exactamente las resoluciones que publica la plataforma para ese video: no se aumenta ni se inventa ninguna. Los archivos van en MP4 con H.264 y AAC, que se abren en todas partes: teléfonos, QuickTime, Keynote, editores y las propias redes. Cuando una plataforma solo ofrece VP9 o AV1, algo habitual por encima de 1080p, el archivo se convierte automáticamente a MP4 con H.264.
 
 ### Solo el audio: MP3 o M4A
 
@@ -788,7 +795,14 @@ El descargador funciona con videos que cualquiera puede ver sin iniciar sesión:
 
 Facebook suele guardar versiones separadas en definición estándar y alta. Eliges entre las que existen para ese video; cuando la imagen y el sonido vienen por separado, se unen en un solo MP4.
 
+### Transmisiones en vivo
+
+Cuando una transmisión en vivo termina y queda publicada en la página, se descarga como cualquier otro video, aunque dure horas: una graduación, un concierto o una conferencia. Mientras sigue en vivo no se puede descargar.
+
 ### Preguntas frecuentes
+
+**¿Puedo descargar un video en vivo de Facebook?**
+Sí, cuando ya terminó y quedó publicado. Copia su enlace con Compartir → Copiar enlace y pégalo aquí. Una transmisión larga tarda más en prepararse y puede pesar varios gigas en la calidad más alta; elige 720p o menos si prefieres un archivo más ligero.
 
 **¿Puedo descargar videos de grupos privados?**
 No. Solo se pueden descargar los videos que son públicos en Facebook.
@@ -1284,7 +1298,7 @@ Cole a ligação de um vídeo público do TikTok, Instagram, Facebook, Pinterest
 
 ### Todas as resoluções do vídeo
 
-O descarregador oferece exatamente as resoluções que a plataforma publica para esse vídeo: nenhuma é aumentada ou inventada. Até 1080p os ficheiros vêm em MP4 com H.264 e AAC, que abrem em todo o lado: telemóveis, QuickTime, Keynote, editores e as próprias redes. Acima de 1080p algumas plataformas só oferecem VP9 ou AV1, e o descarregador avisa antes de escolher.
+O descarregador oferece exatamente as resoluções que a plataforma publica para esse vídeo: nenhuma é aumentada ou inventada. Os ficheiros vêm em MP4 com H.264 e AAC, que abrem em todo o lado: telemóveis, QuickTime, Keynote, editores e as próprias redes. Quando uma plataforma só oferece VP9 ou AV1, algo habitual acima de 1080p, o ficheiro é convertido automaticamente para MP4 com H.264.
 
 ### Só o áudio: MP3 ou M4A
 
@@ -1405,7 +1419,14 @@ O descarregador funciona com vídeos que qualquer pessoa pode ver sem iniciar se
 
 O Facebook costuma guardar versões separadas em definição normal e alta. Escolhe entre as que existem para esse vídeo; quando a imagem e o som vêm separados, são juntos num único MP4.
 
+### Emissões em direto
+
+Quando uma emissão em direto termina e fica publicada na página, descarrega-se como qualquer outro vídeo, mesmo que dure horas: uma graduação, um concerto ou uma conferência. Enquanto está em direto não pode ser descarregada.
+
 ### Perguntas frequentes
+
+**Posso descarregar um vídeo em direto do Facebook?**
+Sim, depois de terminar e ficar publicado. Copie a ligação com Partilhar → Copiar ligação e cole-a aqui. Uma emissão longa demora mais a preparar e pode ocupar vários gigabytes na qualidade mais alta; escolha 720p ou menos se preferir um ficheiro mais leve.
 
 **Posso descarregar vídeos de grupos privados?**
 Não. Só é possível descarregar os vídeos que são públicos no Facebook.

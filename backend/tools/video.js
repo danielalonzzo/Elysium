@@ -17,6 +17,7 @@
  *    ignora salvo los `ERROR:`, que deciden el código de fallo.
  */
 const net = require('node:net');
+const { CONVERTED_CODECS } = require('./video-convert');
 
 const MAX_URL_LENGTH = 2048;
 const MAX_PLAYLIST_ENTRIES = 50;
@@ -221,7 +222,9 @@ function buildInspectArguments(url, settings = {}, cookiesPath = null) {
  * Los vídeos salen en MP4 con H.264 y AAC siempre que la plataforma lo tenga:
  * es lo que abren QuickTime, Keynote, los editores y las propias redes al
  * volver a subirlo. Por encima de 1080p YouTube solo ofrece VP9 o AV1, y se
- * acepta: la resolución manda sobre el códec (`res` va antes que `vcodec`).
+ * acepta: la resolución manda sobre el códec (`res` va antes que `vcodec`) y
+ * `video-convert.js` lo pasa después a H.264. Por eso se pide antes la versión
+ * SDR que la HDR: en H.264 de 8 bits, el HDR no se conserva.
  */
 function formatArguments(option) {
   if (option === 'audio-mp3') {
@@ -230,7 +233,7 @@ function formatArguments(option) {
   if (option === 'audio-m4a') {
     return ['--format', 'ba[acodec^=mp4a]/ba/b', '--extract-audio', '--audio-format', 'm4a'];
   }
-  const sort = option === 'best' ? 'vcodec:h264,acodec:aac' : `res:${option.slice(1)},vcodec:h264,acodec:aac`;
+  const sort = option === 'best' ? 'vcodec:h264,acodec:aac' : `res:${option.slice(1)},hdr:sdr,vcodec:h264,acodec:aac`;
   return ['--format', 'bv*+ba/b', '--format-sort', sort, '--merge-output-format', 'mp4'];
 }
 
@@ -300,12 +303,25 @@ function formatBytes(format) {
   return finiteNumber(format.filesize) || finiteNumber(format.filesize_approx) || 0;
 }
 
+/**
+ * Facebook no dice cuánto pesa cada versión, pero sí su bitrate, y yt-dlp no
+ * hace la cuenta si el formato viene de un manifiesto. Solo para ficheros
+ * enteros: en uno por fragmentos (HLS, DASH) ese bitrate es el máximo, no la
+ * media, y el tamaño saldría inflado.
+ */
+function withEstimatedSize(format, duration) {
+  const kilobits = finiteNumber(format.tbr);
+  if (formatBytes(format) || !duration || !kilobits || !/^https?$/.test(String(format.protocol || ''))) return format;
+  return { ...format, filesize_approx: Math.round((duration * kilobits * 1000) / 8) };
+}
+
 function codecFamily(vcodec) {
   const codec = String(vcodec || '').toLowerCase();
   if (/^(avc|h264)/.test(codec)) return 'h264';
   if (/^(hev|hvc|h265|bytevc1)/.test(codec)) return 'hevc';
   if (/^av0?1/.test(codec)) return 'av1';
   if (/^vp0?9/.test(codec)) return 'vp9';
+  if (/^vp0?8/.test(codec)) return 'vp8';
   return null;
 }
 
@@ -342,7 +358,9 @@ function estimateVideoBytes(formats, side) {
  * ofrece «la mejor disponible» y que yt-dlp decida.
  */
 function videoOptions(info) {
-  const formats = (Array.isArray(info.formats) ? info.formats : []).filter(format => format && typeof format === 'object');
+  const formats = (Array.isArray(info.formats) ? info.formats : [])
+    .filter(format => format && typeof format === 'object')
+    .map(format => withEstimatedSize(format, finiteNumber(info.duration)));
   const direct = !formats.length && Boolean(httpUrl(info.url));
   const sides = [...new Set(formats.filter(hasVideo).map(shortSide))]
     .filter(side => Number.isInteger(side) && side >= 64 && side <= 4320)
@@ -353,11 +371,16 @@ function videoOptions(info) {
     const offered = sides;
     const recommended = offered.find(side => side <= 1080) ?? offered[offered.length - 1];
     for (const side of offered) {
+      const codec = codecFamily(chooseVideo(formats, side)?.vcodec);
+      const converts = CONVERTED_CODECS.has(codec);
       options.push({
         id: `v${side}`,
         type: 'video',
         height: side,
-        codec: codecFamily(chooseVideo(formats, side)?.vcodec),
+        // Lo que se entrega, no lo que publica la plataforma: en VP9 o AV1 se
+        // convierte solo (video-convert.js), y la interfaz lo dice.
+        codec: converts ? 'h264' : codec,
+        ...(converts ? { convertedFrom: codec } : {}),
         bytes: estimateVideoBytes(formats, side),
         recommended: side === recommended
       });
@@ -400,6 +423,19 @@ function pickThumbnailUrl(info) {
   }
   if (/^https:\/\//i.test(String(info.thumbnail || ''))) return info.thumbnail;
   return thumbnails.length ? thumbnails[thumbnails.length - 1].url : null;
+}
+
+/**
+ * ¿Sigue en emisión? yt-dlp lo dice en casi todas las plataformas, pero no en
+ * Facebook: ahí un directo en curso parece un video normal y lo que se bajaría
+ * son sus últimos segundos. Lo delata la ruta de sus formatos, que al terminar
+ * la emisión pasan a ser ficheros MP4 completos.
+ */
+function isLiveNow(info, platformId) {
+  if (info.is_live === true) return true;
+  if (platformId !== 'facebook') return false;
+  return (Array.isArray(info.formats) ? info.formats : [])
+    .some(format => /\/live-(?:dash|hls)\//.test(String(format?.url || '').split('?')[0]));
 }
 
 function summarizeEntry(entry, index) {
@@ -449,7 +485,7 @@ function summarizeMedia(info, requestedUrl) {
     id: plainText(info.id, 160),
     duration: finiteNumber(info.duration),
     uploadDate,
-    isLive: info.is_live === true,
+    isLive: isLiveNow(info, platform.id),
     options: videoOptions(info)
   };
 }
@@ -460,7 +496,12 @@ function summarizeMedia(info, requestedUrl) {
 // también piden cookies, y no son el mismo problema que una cuenta privada.
 // Instagram junta «rate-limit reached or login required» en un solo mensaje:
 // lo que se puede arreglar es la sesión, por eso va antes que el límite.
+// Y hay dos «Unsupported URL» en los que el sitio sí es compatible: una página
+// de inicio de sesión (la publicación pide cuenta) y un enlace compartido de
+// Facebook que no redirige a nada (la publicación ya no está).
 const FAILURES = Object.freeze([
+  ['login_required', /Unsupported URL: https?:\/\/[^/\s]+\/(?:[^?\s]*\/)?login\b/i],
+  ['unavailable', /Unsupported URL: https?:\/\/(?:(?:[\w-]+\.)?facebook\.com\/share|(?:www\.)?fb\.watch)\//i],
   ['unsupported', /Unsupported URL/i],
   ['bot_check', /confirm you(?:['’]| a)re not a bot|not a bot/i],
   ['age_restricted', /confirm your age|age[- ]restricted|inappropriate for some users/i],
