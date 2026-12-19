@@ -485,10 +485,14 @@ EDUCATION & TRAINING (in the order shown on the page):
 
 3. Universidad Latinoamericana de Ciencia y Tecnología (ULACIT) — Bachelor's
    Degree in Computer Science Engineering
-   Jan 2020 – Dec 2026 | San José, Costa Rica | EQF level 6 | Grade 73.91/100
-   Documented: Certification of completion of the study plan, issued by the
-   ULACIT Registry Department on 20 February 2026.
-   Status: degree certificate pending — graduation paperwork in progress.
+   Jan 2020 – Nov 2026 | San José, Costa Rica | EQF level 6 | Grade 73.91/100
+   Documented: degree certificate (SINAES-accredited programme) conferred by
+   ULACIT in San José on 30 November 2026; certificate of the Advanced Course in
+   Humanistic Studies (15 university credits), issued by ULACIT on the same day;
+   certification of completion of the study plan and academic transcript
+   (GPA 73.91/100), both issued by the ULACIT Registry Department on
+   20 February 2026.
+   Status: COMPLETED; degree conferred.
 
 4. Universidad Nacional de Costa Rica (UNA) — Bachelor's Degree in Business
    Administration and Management
@@ -499,11 +503,15 @@ EDUCATION & TRAINING (in the order shown on the page):
 
 5. Centro Educativo Santa Inés — Costa Rican Upper Secondary Education Diploma
    Feb 2014 – Dec 2018 | Heredia, Costa Rica | Grade 87/100
-   Documented: official diploma and academic transcript with national exam
-   grades (GPA 83.7/100) issued by the Ministry of Public Education of Costa Rica.
+   Documented: official diploma (first issued on 13 December 2018 and reissued
+   on 19 August 2026) and academic transcript with national exam grades
+   (GPA 83.7/100) issued by the Ministry of Public Education of Costa Rica.
 
-6. Instituto de Enseñanza General Básica San Francisco de Asís — Primary education
+6. Instituto de Enseñanza General Básica San Francisco de Asís — General Basic
+   Education (first and second cycles)
    Feb 2008 – Dec 2013 | Heredia, Costa Rica | Grade 85/100
+   Documented: certificate of completion of the second cycle of General Basic
+   Education, issued on 11 December 2013 under the holder's former surname.
 
 LICENCES & CERTIFICATIONS:
 - Google Data Analytics Professional Certificate — Google / Coursera.
@@ -1015,9 +1023,9 @@ GitHub: https://github.com/danielalonzzo
 El contenido íntegro de la ficha —experiencia, formación, certificaciones,
 idiomas y competencias— es el mismo que figura en la versión inglesa de esta
 página. Ver "DANIEL MORALES PAGE" en la Parte 1. Puntos que conviene no
-tergiversar: el título de Ingeniería Informática de ULACIT está en trámite (lo
-acreditado es la certificación de plan de estudios completo, de 20 de febrero de
-2026); la carrera de Administración de Empresas de la UNA está incompleta
+tergiversar: el Bachillerato en Ingeniería Informática de ULACIT está concluido
+(título conferido el 30 de noviembre de 2026, junto con el Curso Superior de
+Estudios Humanísticos); la carrera de Administración de Empresas de la UNA está incompleta
 (acreditado el comprobante de admisión y promedio); y los niveles de idiomas son autoevaluados según
 el MCER, con producción e interacción oral en B1 tanto en inglés como en
 portugués.
@@ -1408,8 +1416,8 @@ GitHub: https://github.com/danielalonzzo
 O conteúdo integral da ficha — experiência, formação, certificações, idiomas e
 competências — é o mesmo da versão inglesa desta página. Ver "DANIEL MORALES
 PAGE" na Parte 1. Pontos a não deturpar: o grau em Engenharia Informática da
-ULACIT está em processo de emissão (o que está documentado é a certificação de
-conclusão do plano de estudos, de 20 de fevereiro de 2026); o curso de
+ULACIT está concluído (diploma conferido a 30 de novembro de 2026, juntamente
+com o Curso Superior de Estudos Humanísticos); o curso de
 Administração de Empresas da UNA está incompleto (documentado o comprovativo de
 admissão e média); e os níveis de idiomas são autoavaliados segundo o QECR, com produção e interação
 oral em B1 tanto em inglês como em português.
