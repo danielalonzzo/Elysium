@@ -1,0 +1,24 @@
+/* ==========================================================================
+   IDENTIDADE VISUAL: VETCANTARIAS – CLÍNICA VETERINÁRIA (DGAV PT10248CL)
+   Índigo Santa Apolónia (#3b2d6b) + Esmeralda Clínico (#0f8a65) + Lavanda
+   ========================================================================== */
+
+:root {
+  --teal: #3b2d6b;
+  --green: #0f8a65;
+  --sage-glow: #6ee7b7;
+  --crm-accent: #3b2d6b;
+  --crm-accent-fill: #2c2054;
+  --crm-accent-text: #3b2d6b;
+  --crm-sidebar: #19142b;
+}
+
+.novavet-hero {
+  background: radial-gradient(circle at 84% 16%, rgba(15, 138, 101, 0.14), transparent 46%),
+              linear-gradient(180deg, #f8f7fc 0%, #eeeaf8 100%);
+}
+
+[data-theme="dark"] .novavet-hero {
+  background: radial-gradient(circle at 84% 16%, rgba(110, 231, 183, 0.14), transparent 46%),
+              linear-gradient(180deg, #131021 0%, #0b0914 100%);
+}

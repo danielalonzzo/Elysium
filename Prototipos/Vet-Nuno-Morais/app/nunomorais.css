@@ -1,0 +1,51 @@
+/* ==========================================================================
+   IDENTIDADE VISUAL: CENTRO VETERINÁRIO DR. NUNO MORAIS (MACEDO) & ALFAVET
+   Verde Floresta Serra de Bornes (#174d38) + Cobre Transmontano (#b36a2e)
+   ========================================================================== */
+
+:root {
+  --teal: #174d38;
+  --green: #123c2b;
+  --sage-glow: #e8a86b;
+  --crm-accent: #174d38;
+  --crm-accent-fill: #123c2b;
+  --crm-accent-text: #174d38;
+  --crm-sidebar: #10241b;
+}
+
+.novavet-hero {
+  background: radial-gradient(circle at 80% 20%, rgba(179, 106, 46, 0.14), transparent 46%),
+              linear-gradient(180deg, #f5f8f6 0%, #ebf1ed 100%);
+}
+
+[data-theme="dark"] .novavet-hero {
+  background: radial-gradient(circle at 80% 20%, rgba(232, 168, 107, 0.15), transparent 46%),
+              linear-gradient(180deg, #101714 0%, #0b100e 100%);
+}
+
+.clinic-switcher-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(23, 77, 56, 0.1);
+  border: 1px solid rgba(23, 77, 56, 0.2);
+}
+
+.clinic-switcher-btn {
+  border: 0;
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  background: transparent;
+  color: inherit;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.clinic-switcher-btn.active {
+  background: #174d38;
+  color: #ffffff;
+}

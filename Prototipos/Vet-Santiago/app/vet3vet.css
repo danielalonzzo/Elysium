@@ -1,0 +1,24 @@
+/* ==========================================================================
+   IDENTIDADE VISUAL: VETSANTIAGO – CLÍNICA VETERINÁRIA (DR. DUARTE DIZ LOPES)
+   Noir & Ouro Editorial (#142822) + Dourado Santiago (#c59428) + Salva Cat-Friendly
+   ========================================================================== */
+
+:root {
+  --teal: #142822;
+  --green: #0d1c17;
+  --sage-glow: #e0b84a;
+  --crm-accent: #1e5245;
+  --crm-accent-fill: #142822;
+  --crm-accent-text: #1e5245;
+  --crm-sidebar: #0e1915;
+}
+
+.novavet-hero {
+  background: radial-gradient(circle at 84% 16%, rgba(197, 148, 40, 0.16), transparent 46%),
+              linear-gradient(180deg, #faf8f3 0%, #f0ece1 100%);
+}
+
+[data-theme="dark"] .novavet-hero {
+  background: radial-gradient(circle at 84% 16%, rgba(224, 184, 74, 0.16), transparent 46%),
+              linear-gradient(180deg, #0f1614 0%, #090d0c 100%);
+}

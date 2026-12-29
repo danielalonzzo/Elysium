@@ -1,0 +1,24 @@
+/* ==========================================================================
+   IDENTIDADE VISUAL: VETCENTER – CENTRO VETERINÁRIO DE BRAGANÇA (PT10208CL)
+   Azul Real Clínico (#1a3a63) + Coral Humanizado (#c95149) + Porcelana
+   ========================================================================== */
+
+:root {
+  --teal: #1a3a63;
+  --green: #122947;
+  --sage-glow: #f29b94;
+  --crm-accent: #1a3a63;
+  --crm-accent-fill: #122947;
+  --crm-accent-text: #1a3a63;
+  --crm-sidebar: #0e1c30;
+}
+
+.novavet-hero {
+  background: radial-gradient(circle at 84% 16%, rgba(201, 81, 73, 0.14), transparent 46%),
+              linear-gradient(180deg, #f7f9fc 0%, #edf2f8 100%);
+}
+
+[data-theme="dark"] .novavet-hero {
+  background: radial-gradient(circle at 84% 16%, rgba(242, 155, 148, 0.15), transparent 46%),
+              linear-gradient(180deg, #0f1622 0%, #0a0f18 100%);
+}

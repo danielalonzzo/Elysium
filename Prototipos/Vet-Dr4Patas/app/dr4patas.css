@@ -1,0 +1,51 @@
+/* ==========================================================================
+   IDENTIDADE VISUAL: DR. 4 PATAS (MIRANDELA 24H) & CONSULTÓRIO DE MOGADOURO
+   Borgonha Clínico 24h (#7c1d34) + Azul Noite (#1e293b) + Rosa Porcelana
+   ========================================================================== */
+
+:root {
+  --teal: #7c1d34;
+  --green: #1e293b;
+  --sage-glow: #fda4af;
+  --crm-accent: #7c1d34;
+  --crm-accent-fill: #631528;
+  --crm-accent-text: #7c1d34;
+  --crm-sidebar: #161822;
+}
+
+.novavet-hero {
+  background: radial-gradient(circle at 82% 16%, rgba(124, 29, 52, 0.14), transparent 45%),
+              linear-gradient(180deg, #fdf8f9 0%, #f5ecee 100%);
+}
+
+[data-theme="dark"] .novavet-hero {
+  background: radial-gradient(circle at 82% 16%, rgba(244, 63, 94, 0.16), transparent 45%),
+              linear-gradient(180deg, #13141c 0%, #0c0d13 100%);
+}
+
+.clinic-switcher-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(124, 29, 52, 0.1);
+  border: 1px solid rgba(124, 29, 52, 0.22);
+}
+
+.clinic-switcher-btn {
+  border: 0;
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  background: transparent;
+  color: inherit;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.clinic-switcher-btn.active {
+  background: #7c1d34;
+  color: #ffffff;
+}

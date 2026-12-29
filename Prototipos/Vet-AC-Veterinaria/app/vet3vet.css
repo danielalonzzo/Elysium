@@ -1,0 +1,24 @@
+/* ==========================================================================
+   IDENTIDADE VISUAL: AC.VETERINÁRIA (ACVETERINÁRIA, UNIPESSOAL LDA.)
+   Terracota Bordô (#8f2d38) + Pinheiro Transmontano (#1f4e3d) + Areia
+   ========================================================================== */
+
+:root {
+  --teal: #8f2d38;
+  --green: #1f4e3d;
+  --sage-glow: #f5b971;
+  --crm-accent: #8f2d38;
+  --crm-accent-fill: #702029;
+  --crm-accent-text: #8f2d38;
+  --crm-sidebar: #16241f;
+}
+
+.novavet-hero {
+  background: radial-gradient(circle at 84% 16%, rgba(143, 45, 56, 0.14), transparent 46%),
+              linear-gradient(180deg, #faf6f0 0%, #f1eae0 100%);
+}
+
+[data-theme="dark"] .novavet-hero {
+  background: radial-gradient(circle at 84% 16%, rgba(244, 114, 182, 0.14), transparent 46%),
+              linear-gradient(180deg, #121815 0%, #0b0e0d 100%);
+}
