@@ -196,7 +196,7 @@ class Session {
     }
 }
 
-export async function newPage(chrome, { width = 1440, height = 900, acceptLanguage = null, country = null } = {}) {
+export async function newPage(chrome, { width = 1440, height = 900, acceptLanguage = null, country = null, userAgent: agent = null } = {}) {
     const target = await (await fetch(`http://127.0.0.1:${chrome.port}/json/new?about:blank`, { method: 'PUT' })).json();
     const socket = new WebSocket(target.webSocketDebuggerUrl);
     await new Promise((resolve, reject) => { socket.addEventListener('open', resolve); socket.addEventListener('error', reject); });
@@ -217,7 +217,7 @@ export async function newPage(chrome, { width = 1440, height = 900, acceptLangua
         await session.send('Network.setExtraHTTPHeaders', { headers: { 'Accept-Language': acceptLanguage } });
         // `navigator.language` también sigue al navegador de quien visita.
         const { userAgent } = await session.send('Browser.getVersion');
-        await session.send('Emulation.setUserAgentOverride', { userAgent, acceptLanguage });
+        await session.send('Emulation.setUserAgentOverride', { userAgent: agent || userAgent, acceptLanguage });
     }
     const page = {
         session,

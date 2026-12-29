@@ -66,6 +66,22 @@ try {
     }
   }
 
+  // ── 1 bis. Google lee cada dominio en su idioma, aunque su navegador sea inglés ──
+  const GOOGLEBOT = 'Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Googlebot/2.1; +http://www.google.com/bot.html) Chrome/140.0.0.0 Safari/537.36';
+  for (const [d, path, locale] of [
+    ['es', '/', 'es-ES'], ['es', '/services', 'es-ES'], ['pt', '/', 'pt-PT'], ['pt', '/services', 'pt-PT'],
+    ['cr', '/', 'es-CR'], ['cr', '/services', 'es-CR'], ['eu', '/', 'en-GB'], ['eu', '/es/', 'es-ES'], ['com', '/es/', 'es-CR'], ['com', '/pt/', 'pt-PT']
+  ]) {
+    const page = await newPage(chrome, { acceptLanguage: 'en-US,en', country: 'US', userAgent: GOOGLEBOT });
+    await page.session.send('Storage.clearDataForOrigin', { origin: new URL(DOMAIN[d]).origin, storageTypes: 'all' });
+    await page.goto(DOMAIN[d] + path);
+    const s = await page.eval(SNAP);
+    eq(s.htmlLang, locale, `[Googlebot · ${d}${path}] <html lang>`);
+    eq(new URL(s.href).pathname, path, `[Googlebot · ${d}${path}] no cambia de URL`);
+    eq(await page.eval(`document.querySelectorAll('.elysium-region-notice').length`), 0, `[Googlebot · ${d}${path}] sin aviso de región`);
+    await page.close();
+  }
+
   // ── 2. Selector de región: cinco regiones (Europa, España, Portugal, Costa Rica, Global) ───
   for (const d of ['eu', 'es', 'pt', 'cr', 'com']) {
     const page = await newPage(chrome, { width: 1440, height: 900 });

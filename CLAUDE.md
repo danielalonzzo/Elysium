@@ -58,11 +58,14 @@ una con su URL/dominio, sus idiomas y su manera de hablar de sí misma.
 Lo que tiene que cumplirse siempre (lo vigila `scripts/regions.test.mjs`, y
 `scripts/e2e/regions.e2e.mjs` lo comprueba con un Chrome real):
 
-1. **Cada región abre en SU idioma, sin importar el navegador.** Ningún código
-   mira `navigator.language` ni `Accept-Language`. El único reparto es el de la
-   portada de `.eu` por país de la IP (ver `worker/index.js`): España → `.es`,
-   Portugal → `.pt`, Costa Rica → `.cr`, hispanohablantes del resto del
-   mundo → `.com/es/`, lusófonos → `.com/pt/`.
+1. **La región la pone el dominio; el idioma, el dispositivo** (decisión del
+   22/11/2026). `JS/elysium-regions.js`, que inyecta el Worker, abre la página en
+   el idioma del navegador si lo hay y, si no, en inglés. Antes mandan `?lang=`,
+   la elección guardada y la carpeta. El país de la IP no redirige a nadie: solo
+   sirve para sugerir otro sitio en un aviso (`/__region`, `worker/regions.js`).
+   **Los rastreadores son la excepción:** leen cada dominio en su idioma y sin
+   aviso. Google abre las páginas con el navegador en inglés e indexa lo que
+   queda pintado, así que hasta el 29/12/2026 leía `.es`, `.pt` y `.cr` en inglés.
 2. **Cada región habla de sí misma, en todas sus páginas.** El titular de la
    portada es el contrato: «Pan-European digital infrastructure for
    small-businesses and startups:» (Europa), «Infraestructura Digital para
@@ -73,9 +76,8 @@ Lo que tiene que cumplirse siempre (lo vigila `scripts/regions.test.mjs`, y
    empresa (Bragança, NIF, la entidad portuguesa) no cambian: son hechos, no mercado.
 3. **El español lleva la bandera de su región:** España en `.eu` y `.es`, Costa
    Rica en `.com` y en `.cr`. El selector tiene cinco entradas —Europa,
-   España, Portugal, Costa Rica, Global— y cambiar de región abre la nueva en SU
-   idioma (Europa y Global en inglés; España y Costa Rica en español; Portugal en
-   portugués).
+   España, Portugal, Costa Rica, Global— y cambiar de región conserva el idioma
+   del dispositivo.
 4. **La legislación va con la región.** `.eu` solo cita el RGPD y la ley
    portuguesa; `.cr` (y `.com/es/`) cita la Ley N.º 8968 (PRODHAB) y la Ley
    N.º 7472 (derecho de retracto de 8 días hábiles, MEIC/CNC) de Costa Rica.
@@ -182,12 +184,11 @@ Cosas que no se ven abriendo el sitio:
      defer>` en cada página, **no** desde `main.js` ni desde los bundles
      inmutables: meterlo ahí obligaría a sacar otro `home.vAAAAMMDD.min.js`.
      Una página de marketing nueva tiene que llevarlo (hay prueba).
-  2. **Nunca por el navegador.** Solo existe tras una elección explícita: la
-     cookie de sesión `googtrans=/<origen>/<destino>` o `?lang=de`. Se traduce
-     desde la página en la que se está (`/es/` parte del español). Volver al
-     original es borrar la cookie y recargar; elegir EN/ES/PT también la borra.
-     Un `/?lang=de` anula el reparto por país del Worker
-     (`LIVE_TRANSLATION_LANGUAGES`), o desde España acabaría en `.es`.
+  2. **El idioma lo decide `elysium-regions.js`:** `?lang=de`, la elección
+     guardada o el navegador. Lo aplica la cookie de sesión
+     `googtrans=/<origen>/<destino>`. Se traduce desde la página en la que se está
+     (`/es/` parte del español). Volver al original es borrar la cookie y
+     recargar; elegir EN/ES/PT también la borra.
   3. **La CSP de `_headers` tiene que abrir tres hosts de Google en
      `script-src`**: `translate.google.com`, `translate.googleapis.com` y
      `translate-pa.googleapis.com`, más `www.gstatic.com` en `style-src`. Si

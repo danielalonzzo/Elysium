@@ -23,6 +23,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
+import { runInNewContext } from 'node:vm';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = relative => readFileSync(join(ROOT, relative), 'utf8');
@@ -725,4 +726,33 @@ test('VALTRIX (prototipo) y /mcp no se indexan en ningún dominio', async () => 
     }
     const page = await worker.fetch(new Request('https://elysiumdr.eu/services'), env);
     assert.equal(page.headers.get('X-Robots-Tag'), null);
+});
+
+test('el idioma del navegador cuenta para las personas, no para los rastreadores', async () => {
+    const source = read('JS/elysium-regions.js');
+    // Abre elysiumdr.cr con ese navegador, en inglés, y devuelve lo que decide el script.
+    const visit = async userAgent => {
+        const asked = [];
+        let ready = null;
+        const window = { location: { href: 'https://elysiumdr.cr/' }, localStorage: { getItem: () => null, setItem() {} } };
+        const document = { currentScript: { dataset: { region: 'CR' } }, addEventListener(type, run) { if (type === 'DOMContentLoaded') ready = run; } };
+        runInNewContext(source, { window, document, URL, navigator: { userAgent, language: 'en-US' }, fetch: async url => { asked.push(String(url)); return { status: 204 }; } });
+        await ready();
+        return { language: window.ElysiumSitePreferences.deviceLanguage, asked: asked.length };
+    };
+    const crawlers = [
+        'Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Googlebot/2.1; +http://www.google.com/bot.html) Chrome/140.0.0.0 Safari/537.36',
+        'Mozilla/5.0 (compatible; Google-InspectionTool/1.0;)', 'GoogleOther', 'AdsBot-Google (+http://www.google.com/adsbot.html)',
+        'Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm) Chrome/140.0.0.0 Safari/537.36',
+        'Mozilla/5.0 (compatible; YandexBot/3.0; +http://yandex.com/bots)', 'Mozilla/5.0 (compatible; Baiduspider/2.0)'
+    ];
+    for (const crawler of crawlers) assert.deepEqual(await visit(crawler), { language: undefined, asked: 0 }, crawler);
+    const people = [
+        'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36',
+        'Mozilla/5.0 (iPhone; CPU iPhone OS 26_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Mobile/15E148 Safari/604.1',
+        'Mozilla/5.0 (Linux; Android 13; CUBOT P80) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36'
+    ];
+    for (const person of people) assert.deepEqual(await visit(person), { language: 'en', asked: 1 }, person);
+    // Sin idioma de dispositivo, `.es`, `.pt` y `.cr` se quedan en el suyo.
+    assert.match(read('JS/elysium-i18n.js'), /if \(deviceLanguage !== undefined\) \{[\s\S]{0,160}\}\s*return \{ language: configuration\.nativeLanguage, source: 'native' \};/);
 });

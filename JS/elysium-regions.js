@@ -8,7 +8,12 @@
     const pageUrl = new URL(window.location.href);
     const prefix = /^\/(es|pt)(?=\/|$)/.exec(pageUrl.pathname);
     const normalizeLanguage = value => (value || '').trim().toLowerCase().split(/[-_]/)[0];
-    const deviceLanguage = normalizeLanguage(navigator.language || navigator.languages?.[0]);
+    // Un rastreador abre las páginas con el navegador en inglés. Si el sitio se
+    // adaptara también a él, Google indexaría España, Portugal y Costa Rica en
+    // inglés: lee cada dominio en su idioma y sin el aviso de cambiar de sitio.
+    // Cubot es una marca de teléfonos, no un robot.
+    const isCrawler = /(?:^|[^u])bot\b|crawler|spider|slurp|bingpreview|google-inspectiontool|googleother/i.test(navigator.userAgent);
+    const deviceLanguage = isCrawler ? undefined : normalizeLanguage(navigator.language || navigator.languages?.[0]);
 
     const copy = {
         en: {
@@ -156,7 +161,7 @@
     async function initialise() {
         const national = window.ElysiumI18n;
         const language = preferredLanguage(window.ElysiumTranslate?.languages);
-        if (openPhysicalLanguage(language)) return;
+        if (openPhysicalLanguage(language) || isCrawler) return;
 
         const endpoint = new URL('/__region', pageUrl);
         endpoint.searchParams.set('path', pageUrl.pathname);
