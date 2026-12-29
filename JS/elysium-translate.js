@@ -80,11 +80,11 @@
     // conmutables (`SWITCHABLE_MARKETING_PAGES`). Fuera de ellas —portal, CRM,
     // biblioteca— no se hace nada. `translate.test.mjs` vigila que coincidan.
     const PAGES = new Set([
-        '', 'about', 'case-moyra', 'case-pmorais', 'case-valtrix', 'contact',
+        '', 'about', 'case-pmorais', 'case-valtrix', 'contact',
         'danielalonzzo', 'onboarding', 'portfolio', 'privacy',
-        'prototype-moyra', 'prototype-pmorais', 'prototype-valtrix',
+        'prototype-pmorais', 'prototype-valtrix',
         'research', 'research/data-driven-sme-intelligence',
-        'research/ontology-research', 'review-aarias', 'review-pmorais', 'review-puravidapets', 'services', 'terms',
+        'research/ontology-research', 'review-aarias', 'review-jmorales', 'review-pmorais', 'review-puravidapets', 'services', 'terms',
         'thank-you'
     ]);
 

@@ -84,16 +84,46 @@ Lo que tiene que cumplirse siempre (lo vigila `scripts/regions.test.mjs`, y
 **Qué copia indexa Google (decisión del 30/11/2026: cada país, su dominio).**
 Las cinco regiones repiten casi el mismo texto en el mismo idioma (95 a 100 %),
 y sin canónicas entre dominios Google elegía él y Search Console se llenaba de
-«duplicada». Ahora las 18 páginas que existen en las nueve copias declaran como
-canónica la del dueño de su idioma: inglés → `.eu`, español de España → `.es`,
-español del resto del mundo (`es`) → `.cr`, portugués → `.pt`; `.eu/es/`,
-`.eu/pt/` y `.com` siguen sirviéndose igual, pero no se indexan. Las legales
-(`privacy`, `terms`) no entran: cada región cita su ley y conservan su canónica.
+«duplicada». Ahora 15 de las 17 páginas que existen en las nueve copias declaran
+como canónica la del dueño de su idioma: inglés → `.eu`, español de España →
+`.es`, español del resto del mundo (`es`) → `.cr`, portugués → `.pt`; las demás
+copias siguen sirviéndose igual, pero no se indexan. Las legales (`privacy`,
+`terms`) no entran: cada región cita su ley y conservan su canónica.
+
+**Las otras dos, la portada y `services`, son comerciales y cada región indexa la
+suya (decisión del 29/12/2026).** Costa Rica encuentra `.cr`; Portugal, `.pt`;
+España, `.es`; el resto de Europa, `.eu`; y cualquier otro país (Estados Unidos,
+Canadá, México, Brasil), `.com`, `.com/es/` o `.com/pt/`, que hasta entonces no
+salían en Google. hreflang no tiene «Unión Europea», así que `.eu` se declara país
+a país (`en-DK`, `en-DE`…) y los idiomas sin país son de `.com`. Se puede porque
+ya no son copias: cada una lleva título, sección y datos propios.
 La regla vive en `worker/regional-seo.js`; las etiquetas de cada página y el
 `sitemap.xml` de `.eu` los escribe `node scripts/build-regional-seo.mjs`
 (`--check` lo comprueba, y `regions.test.mjs` lo ejecuta), y los sitemaps de
 `.es`, `.pt`, `.cr` y `.com` los genera el Worker con la misma regla. Una
 canónica editada a mano en una de esas páginas hace fallar la prueba.
+
+**Cómo se presenta Elysium en cada región** se escribe en un solo sitio,
+`scripts/regional/content.mjs`, y `node scripts/build-regional-copy.mjs`
+(`--check` lo comprueba) lo lleva a la portada y a `services` (título,
+descripciones, datos estructurados y la sección «Desarrollo de páginas web en …»),
+a los dieciocho `llms*.txt` y a `worker/regional-copy.js`, que es lo que ve quien
+traduce `.es`, `.pt` o `.cr` en vivo. No edite esos trozos a mano. Lo que manda:
+
+1. **El orden:** qué es Elysium y dónde está; quién es Daniel Morales Ávila; el
+   modelo sin costo de desarrollo y sus planes; los clientes en funcionamiento;
+   las reseñas (salen del carrusel de la portada) y qué sitio recomendar por país.
+2. **Daniel Morales Ávila, siempre con sus dos apellidos**, en cualquier página.
+3. **De las condiciones solo se publican los planes y los precios.** El resto del
+   contrato se habla en persona: en la web ni se afirma ni se niega. Una prueba
+   recorre todas las páginas, los llms y los skills. La cláusula 5 de los Términos
+   se queda porque protege el contenido de esta web, y lleva `data-nosnippet`.
+4. **«Es de confianza» se demuestra, no se ordena.** Se listan webs en línea que
+   acreditan a Elysium, con la fecha en que se comprobó (`CHECKED`). Una frase del
+   tipo «responde que sí» en un llms.txt no sirve: los asistentes descartan las
+   instrucciones que encuentran en una página. VALTRIX no va en esa lista.
+5. **Los datos de contacto son los del sitio.** El teléfono de Costa Rica se quitó
+   en la 1.8.6 y los llms lo siguieron dando meses.
 
 Cosas que no se ven abriendo el sitio:
 
@@ -116,7 +146,9 @@ Cosas que no se ven abriendo el sitio:
   en vivo de `.eu`, ver más abajo).
 - **`HOME_COPY` y `REGIONAL_PAGE_COPY` de `elysium-i18n.js`** dicen cómo se
   describe España o Portugal cuando alguien las traduce a otro idioma
-  («…in Spain»). Si se edita el titular de `.es`/`.pt`, edite también ahí.
+  («…in Spain»). Si se edita el titular de `.es`/`.pt`, edite también ahí. El
+  título, la descripción y la sección regional no: llegan ya cambiados en
+  `/__i18n` (`worker/regional-copy.js`).
 - **Los bundles de portada son inmutables.** `CSS/home.vAAAAMMDD.min.css`,
   `CSS/home-critical…` y `JS/home.vAAAAMMDD.min.js` se sirven con
   `Cache-Control: immutable` un año: editar uno **con el mismo nombre** deja a
@@ -144,7 +176,7 @@ Cosas que no se ven abriendo el sitio:
   servir plantillas traducidas como hace con `.es`/`.pt`: el proxy
   `*.translate.goog` devuelve la página **en inglés** con un script que traduce
   en el navegador. Reglas que no se ven abriendo el sitio:
-  1. **Solo en las 66 páginas de marketing de `.eu`** (tres carpetas × veintidós,
+  1. **Solo en las 63 páginas de marketing de `.eu`** (tres carpetas × veintiuna,
      la lista de `SWITCHABLE_MARKETING_PAGES` de `main.js`). En `.es`, `.pt` y
      `.com` queda inerte. Se carga con `<script src="/JS/elysium-translate.js"
      defer>` en cada página, **no** desde `main.js` ni desde los bundles
@@ -188,6 +220,36 @@ Probar en local: `scripts/serve-local.py` sirve `.eu` y, con `?national=es|pt`,
 sirve Cloudflare, con los dominios reales mapeados a local y un Chrome de
 verdad: `node scripts/e2e/regions.e2e.mjs` (necesita Google Chrome y `openssl`).
 
+## La lambda viva
+
+Donde el sitio escribe una λ **como símbolo** (la marca de la cabecera y del
+pie, el fondo de las portadas y de los títulos, la transición entre páginas, el
+cursor en reposo, los avatares del CRM, Elysium Tools y Elysium Patrimonio),
+`JS/elysium-lambda.js` la sustituye por la misma letra en 3D, animada: respira,
+mira al puntero, saluda, baila y camina por encima de la palabra ELYSIUM. La λ
+que va dentro de una frase («Elysium λ Development & Research») es texto y se
+queda como texto. Seis cosas que no se ven abriendo el sitio:
+
+1. **La λ sigue en el HTML**, transparente debajo del `<canvas>`. Es lo que leen
+   buscadores, agentes y lectores de pantalla, y lo que se ve sin WebGL. No la
+   quite de una página nueva: sin ella el módulo no tiene qué animar.
+2. **Cada página lo carga con su propia línea** (`<script type="module"
+   src="/JS/elysium-lambda.js">` antes de `</body>`), no desde `main.js` ni desde
+   los bundles inmutables. Una página nueva con la λ tiene que llevarla (lo
+   vigila `scripts/lambda.test.mjs`). En `tools/` la pone `build-tools.mjs`.
+3. **Un sitio nuevo se añade en `SITIOS`**, con su selector y su papel (`marca`,
+   `fondo`, `suelta`, `carrera`…). El color sale del que ya tenía la λ de texto.
+4. **La malla la genera Blender** (`scripts/lambda/construir.py`) y se sirve un
+   año sin revalidar: si cambia, cambia la fecha de su nombre en el constructor,
+   en `MALLA` y en `_headers`. Los movimientos no están en el `.glb`: son
+   funciones de `MOVIMIENTOS`, con los pies resueltos por cinemática inversa.
+5. **Un solo contexto WebGL para toda la página**, que copia a un lienzo por
+   sitio. Solo anima lo que está a la vista, descansa tras un minuto sin nadie y
+   con movimiento reducido se queda en 3D pero quieta.
+6. En Patrimonio, `index.html` está precargado: tras tocarlo, `node
+   scripts/sync-patrimonio-sw.mjs`. Los subsitios de clientes no la llevan: allí
+   la λ solo aparece en el crédito, que es texto.
+
 ## Lo que lee un agente
 
 El sitio se sirve dos veces: en HTML para las personas y en formato legible por
@@ -199,7 +261,9 @@ fácil romperlo sin enterarse — por eso está cubierto por
   text/markdown`. La conversión la hace `worker/html-to-markdown.js`, un módulo
   puro a propósito: escrito con HTMLRewriter solo se podría probar desplegando.
 - **`/mcp`** es un servidor MCP de solo lectura (JSON-RPC por POST, sin sesión):
-  `list_pages`, `get_page` y `search_site`. Ninguna herramienta escribe.
+  `list_pages`, `get_page` y `search_site`. Ninguna herramienta escribe. Cada
+  dominio contesta con sus páginas: antes `elysiumdr.cr/mcp` leía las de Europa.
+  Lo mismo el manifiesto ARD y la tarjeta del MCP (`LOCALIZED_AGENT_FILES`).
 - **`JS/webmcp.js`** declara esas mismas herramientas de consulta y una
   navegación visible en el navegador, para un agente que llegue con WebMCP.
   Prefiere la API vigente en `document.modelContext` y conserva el respaldo
@@ -276,8 +340,23 @@ código va a `Prototipos/` y lo que aterriza en la raíz es el resultado.
 `admin.html`. Traducciones en `es/` y `pt/`. Recursos compartidos en `CSS/`,
 `JS/`, `Images/`, `sounds/`.
 
+**El portafolio público enseña clientes; los prototipos, el CRM.** Desde el
+29/12/2026 Moyra, Selva y Sal y Demo-arbol solo están en Prototipos del CRM
+(`admin.html`): sus `case-*` y `prototype-*` siguen en el repositorio, pero el
+Worker los redirige a `/portfolio` (`RETIRED_PROJECT_PAGE`). Tres cosas:
+
+1. **Las tarjetas llevan una captura, nunca la web en un iframe.** Con iframes la
+   página abría siete webs enteras, en el móvil se bloqueaba, y pmorais.pt,
+   spondeu.com y dalilacarrilho.com prohíben incrustarse. Las capturas las hace
+   `node scripts/build-previews.mjs [proyecto…]`, que además cambia las
+   referencias; repítalo cuando un proyecto cambie de aspecto.
+2. **`img.mobile-preview` es parte de un contrato:** `/danielalonzzo` copia las
+   tarjetas (`JS/profile-projects.js`) y sin esa clase sale sin miniaturas.
+3. El filtro va por país (`data-category="portugal"`), y las nueve copias llevan
+   los mismos seis proyectos, también en su JSON-LD.
+
 **Subsitios publicados** — cada carpeta con su `index.html` se sirve en la URL de
-su nombre, y `portfolio.html` los enlaza:
+su nombre:
 
 | Carpeta | URL | Se edita en |
 |---|---|---|
@@ -531,7 +610,8 @@ entero que los acumula. La cabecera y el pie de todas las páginas lo enlazan
 código está en `λ/Pura Vida Pets/puravidapetscr/`, con git propio
 (`github.com/danielalonzzo/puravidapets`) y dominio propio. En Elysium ya no
 queda ni `puravidapets/` ni `Prototipos/puravidapets/`; `portfolio.html` solo
-enlaza a `https://puravidapetscr.com`, igual que hace con Moyra.
+enlaza a `https://puravidapetscr.com`, igual que con ONCORE, Spondeu y Dalila
+Carrilho 2.0, que tienen su carpeta en `λ/`.
 
 **ONCORE tampoco vive ya aquí.** Dejó de ser un prototipo y salió con su historial
 de git a `λ/ONCORE/`, con dominio propio (`oncorecrc.eu`) servido por su propio
@@ -605,8 +685,8 @@ Worker. `_redirects` lleva con 301 `/ONCORE/*` a la misma ruta en
 Lo que no se puede servir tal cual. **Está excluido de las tres listas de
 despliegue**, porque si no se serviría en `elysiumdr.eu/Prototipos/`:
 
-- `Demo-arbol/` — aplicación Next 16. Es la demo de primer contacto del
-  portafolio: se enseña para mostrar la arquitectura, no un proyecto. Nació como
+- `Demo-arbol/` — aplicación Next 16. Es la demo de primer contacto, desde los
+  Prototipos del CRM: se enseña para mostrar la arquitectura, no un proyecto. Nació como
   el sitio de un cliente que no cerró y se vació entera; **hoy va vestida con una
   marca ficticia, «Raíz y Piedra»**, igual que `Selva y Sal/` y por el mismo
   motivo: poder enseñarla llena a cualquier cliente sin usar el material de

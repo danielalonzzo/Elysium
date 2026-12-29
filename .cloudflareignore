@@ -58,4 +58,14 @@ VALTRIX Engineering/.assetsignore
 Estandares/
 Estandares/**
 **/Estandares/
+
+# «Estandares-y-contrato/» es una copia antigua de lo mismo, con otro nombre, y la
+# regla de arriba no la alcanzaba. Con ella salen las notas de trabajo de la raíz,
+# que tampoco son páginas.
+Estandares-y-contrato/
+Estandares-y-contrato/**
+changes.txt
+README.txt
+TOOLS-SEO.md
+b64.txt
 VALTRIX Engineering/_headers

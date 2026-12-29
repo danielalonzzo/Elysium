@@ -181,19 +181,19 @@ test('.eu — www va al ápice', async () => {
 
 const NATIONAL_PAGES = new Map([
     ['es', [
-        '', 'about', 'case-moyra', 'case-pmorais', 'case-valtrix', 'contact',
+        '', 'about', 'case-pmorais', 'case-valtrix', 'contact',
         'danielalonzzo', 'llms-full.txt', 'llms.txt',
-        'onboarding', 'portfolio', 'privacy', 'prototype-moyra',
+        'onboarding', 'portfolio', 'privacy',
         'prototype-pmorais', 'prototype-valtrix', 'research',
         'research/data-driven-sme-intelligence', 'research/ontology-research',
-        'review-aarias', 'review-pmorais', 'review-puravidapets', 'services', 'terms', 'thank-you'
+        'review-aarias', 'review-jmorales', 'review-pmorais', 'review-puravidapets', 'services', 'terms', 'thank-you'
     ]],
     ['pt', [
-        '', 'about', 'case-moyra', 'case-pmorais', 'case-valtrix', 'contact',
+        '', 'about', 'case-pmorais', 'case-valtrix', 'contact',
         'danielalonzzo', 'llms-full.txt', 'llms.txt', 'onboarding', 'portfolio', 'privacy',
-        'prototype-moyra', 'prototype-pmorais', 'prototype-valtrix', 'research',
+        'prototype-pmorais', 'prototype-valtrix', 'research',
         'research/data-driven-sme-intelligence', 'research/ontology-research',
-        'review-aarias', 'review-pmorais', 'review-puravidapets', 'services', 'terms', 'thank-you'
+        'review-aarias', 'review-jmorales', 'review-pmorais', 'review-puravidapets', 'services', 'terms', 'thank-you'
     ]]
 ]);
 
@@ -501,7 +501,7 @@ test('elysiumdr.cr publica su propio sitemap y robots sin prefijo /cr/', async (
     assert.match(sitemap.body, /<loc>https:\/\/elysiumdr\.cr\/<\/loc>/);
     assert.match(sitemap.body, /<loc>https:\/\/elysiumdr\.cr\/services<\/loc>/);
     assert.doesNotMatch(sitemap.body, /\/cr\//);
-    assert.doesNotMatch(sitemap.body, /elysiumdr\.com/);
+    assert.doesNotMatch(sitemap.body, /<loc>https:\/\/elysiumdr\.com/);
     assert.doesNotMatch(sitemap.body, /onboarding|thank-you/);
 
     const robots = await call('https://elysiumdr.cr/robots.txt');
@@ -538,13 +538,20 @@ test('/p y sus variantes se canonizan a portfolio sin cambiar de región', async
     }
 });
 
-test('el prototipo interno no se hace pasar por contenido nacional', async () => {
-    for (const origin of ['https://elysiumdr.es', 'https://elysiumdr.pt']) {
-        const r = await call(`${origin}/prototype-selva-y-sal.html?from=old`);
-        assert.equal(r.status, 301, origin);
-        assert.equal(r.location, `${origin}/portfolio?from=old`, origin);
-        assert.equal(r.asset, null, origin);
+test('los proyectos retirados del portafolio llevan al portafolio, en su región y su idioma', async () => {
+    for (const origin of ['https://elysiumdr.eu', 'https://elysiumdr.es', 'https://elysiumdr.pt', 'https://elysiumdr.cr', 'https://elysiumdr.com']) {
+        for (const page of ['case-moyra', 'prototype-moyra', 'prototype-selva-y-sal']) {
+            const r = await call(`${origin}/${page}.html?from=old`);
+            assert.equal(r.status, 301, `${origin}/${page}`);
+            assert.equal(r.location, `${origin}/portfolio?from=old`, `${origin}/${page}`);
+            assert.equal(r.asset, null, `${origin}/${page}`);
+        }
     }
+    assert.equal((await call('https://elysiumdr.eu/es/case-moyra')).location, 'https://elysiumdr.eu/es/portfolio');
+    assert.equal((await call('https://elysiumdr.com/pt/prototype-moyra')).location, 'https://elysiumdr.com/pt/portfolio');
+    // El CRM sí los enseña: sus demos siguen respondiendo.
+    assert.notEqual((await call('https://elysiumdr.eu/Demo-arbol/')).status, 301);
+    assert.notEqual((await call('https://elysiumdr.eu/selva-y-sal')).location, 'https://elysiumdr.eu/portfolio');
 });
 
 // ── SEO por host ────────────────────────────────────────────────────────────
@@ -567,12 +574,14 @@ test('.es/.pt — sitemap solo contiene canónicas indexables del mismo dominio'
         const locations = [...r.body.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
 
         assert.deepEqual(locations, expected, host);
-        assert.equal(locations.length, 20, host);
+        assert.equal(locations.length, 19, host);
         assert.equal(locations.every(location => location.startsWith(`${origin}/`)), true, host);
         // Los hreflang sí nombran los otros dominios: es el grupo de cada página.
         assert.doesNotMatch(r.body, /<loc>https:\/\/elysiumdr\.eu|\/_national\/|\/__i18n/, host);
-        assert.match(r.body, new RegExp(`<loc>${origin}/services</loc><xhtml:link rel="alternate" hreflang="en" href="https://elysiumdr\\.eu/services"/>`), host);
-        assert.doesNotMatch(r.body, /\/(?:es|pt)\//, host);
+        assert.match(r.body, new RegExp(`<loc>${origin}/about</loc><xhtml:link rel="alternate" hreflang="en" href="https://elysiumdr\\.eu/about"/>`), host);
+        // Las comerciales se reparten por país: el inglés sin país es de Global.
+        assert.match(r.body, new RegExp(`<loc>${origin}/services</loc>(?:<xhtml:link [^>]+/>)*<xhtml:link rel="alternate" hreflang="en" href="https://elysiumdr\\.com/services"/>`), host);
+        assert.doesNotMatch(r.body, /elysiumdr\.(?:eu|es|pt|cr)\/(?:es|pt)\//, host);
         assert.doesNotMatch(r.body, /\/(?:onboarding|thank-you)<\/loc>/, host);
     }
 });

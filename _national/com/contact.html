@@ -343,19 +343,12 @@
     </script>
 
     <script type="module">
-        import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js';
+        // La app de Firebase es la misma que usa la cabecera (header-account.js).
+        // Con una segunda `initializeApp` ganaba la que llegara antes y, si no era
+        // esta, el formulario se quedaba sin enviar.
+        import { app } from '/JS/firebase-auth.js';
         import { getFirestore, collection, addDoc, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js';
 
-        const firebaseConfig = {
-            apiKey: "AIzaSyABcv1SqIHF78JqU5QVkLd3I94pI2YNPoE",
-            authDomain: "elysiumdr-eu.firebaseapp.com",
-            projectId: "elysiumdr-eu",
-            storageBucket: "elysiumdr-eu.firebasestorage.app",
-            messagingSenderId: "392918383359",
-            appId: "1:392918383359:web:b4c661f025f9162d4d6aca"
-        };
-
-        const app = initializeApp(firebaseConfig);
         const db = getFirestore(app);
 
         const form = document.getElementById('contactForm');
@@ -400,6 +393,7 @@
         </div>
     </div>
 
+    <script type="module" src="/JS/elysium-lambda.js"></script>
 </body>
 
 </html>

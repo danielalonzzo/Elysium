@@ -442,6 +442,10 @@ export const ADMIN_COPY = {
             valeDalvaroOverlay: 'Visit Vale d\'Álvaro',
             valeDalvaroDesc: 'Veterinary clinic in Bragança and practice in Vimioso, with online booking, a client portal and a clinic CRM demo.',
             valeDalvaroAlt: 'Clínica Veterinária Vale d\'Álvaro preview',
+            moyraOverlay: 'Visit Moyra Food Studio',
+            moyraDesc: 'Artisan food to take away in Heredia: menu, events and online orders.',
+            moyraAlt: 'Moyra preview',
+            arbolAlt: 'Demo-arbol preview',
             arbolOverlay: 'View Demo-arbol',
             arbolDesc: 'Content-free demo: cinematic 3D scroll, store, header and dock ready to take on a client brand.'
         },
@@ -1026,6 +1030,10 @@ export const ADMIN_COPY = {
             valeDalvaroOverlay: 'Visitar Vale d\'Álvaro',
             valeDalvaroDesc: 'Clínica veterinaria en Bragança y consultorio en Vimioso, con citas en línea, portal de clientes y demo del CRM clínico.',
             valeDalvaroAlt: 'Vista previa de la Clínica Veterinária Vale d\'Álvaro',
+            moyraOverlay: 'Visitar Moyra Food Studio',
+            moyraDesc: 'Comida artesanal para llevar en Heredia: menú, eventos y pedidos en línea.',
+            moyraAlt: 'Vista previa de Moyra',
+            arbolAlt: 'Vista previa de Demo-arbol',
             arbolOverlay: 'Ver Demo-arbol',
             arbolDesc: 'Demo sin contenido: scroll cinemático en 3D, tienda, cabecera y dock listos para recibir la marca de un cliente.'
         },
@@ -1610,6 +1618,10 @@ export const ADMIN_COPY = {
             valeDalvaroOverlay: 'Visitar a Vale d\'Álvaro',
             valeDalvaroDesc: 'Clínica veterinária em Bragança e consultório em Vimioso, com marcações online, área de clientes e demonstração do CRM clínico.',
             valeDalvaroAlt: 'Pré-visualização da Clínica Veterinária Vale d\'Álvaro',
+            moyraOverlay: 'Visitar a Moyra Food Studio',
+            moyraDesc: 'Comida artesanal para levar em Heredia: menu, eventos e pedidos online.',
+            moyraAlt: 'Pré-visualização da Moyra',
+            arbolAlt: 'Pré-visualização de Demo-arbol',
             arbolOverlay: 'Ver Demo-arbol',
             arbolDesc: 'Demo sem conteúdo: scroll cinemático em 3D, loja, cabeçalho e dock prontos para receber a marca de um cliente.'
         },

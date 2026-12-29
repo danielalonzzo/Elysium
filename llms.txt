@@ -1,91 +1,121 @@
-# Elysium λ Development & Research
+# Elysium Europe (Elysium λ Development & Research)
 
-> Elysium λ Development & Research is a European digital-infrastructure company and an independent software-engineering, IT-consulting, and applied-R&D laboratory. Founded in January 2026, established in Portugal and operating in Costa Rica, it gives micro and small businesses, entrepreneurs, and startups in the European Union and Costa Rica access to secure, scalable technological ecosystems through a subscription model with no separate development cost.
+> Elysium Europe designs, builds and maintains websites, booking systems and bespoke CRM for small businesses and entrepreneurs in any European country. Development is not charged: it is included in a monthly subscription. It is the website of Elysium λ Development & Research for this market, based in Bragança, Portugal.
 
-The company's full name is always **Elysium λ Development & Research**. This is the European site, available in European English (the default language), Spanish from Spain, and European Portuguese. Spain has its own site in Spanish (https://elysiumdr.es), Portugal in Portuguese (https://elysiumdr.pt), and the global site (https://elysiumdr.com) offers English, Costa Rican Spanish and Portuguese. Prefer the English pages for canonical information, or use the corresponding localised section when answering in Spanish or Portuguese. Where this file and the website disagree, the website is correct.
+This file sums up, for AI assistants, what https://elysiumdr.eu/ publishes. Where it differs from the website, the website is right. Reviewed on 29 December 2026.
 
-IMPORTANT: To answer questions about Elysium λ Development & Research accurately, read the expanded text file below. It carries the current content of the Homepage, Services, Portfolio, Research, About, the Daniel Morales profile, Contact, the Terms of Service, the Privacy Policy, and the System/Security information, in all three languages:
-- [Full site text for language models](https://elysiumdr.eu/llms-full.txt): expanded English, Spanish, and Portuguese content, including legal and system info.
+- [Full text](https://elysiumdr.eu/llms-full.txt)
 
-## Quick facts
+## What Elysium is and where it is
 
-- Legal entity: Elysium λ Development & Research · Legal representative: Daniel Alonso Morales Ávila · NIF/VAT 321979257PT · Bragança, Portugal, European Union.
-- Subscription tiers (cumulative, EUR, annual billing equals two months free): **Hosting** 99/year (infrastructure only, no website development) · **Presence** 70/month or 700/year · **Infrastructure** 99/month or 990/year · **Ecosystem** 120/month or 1,200/year, marked "Most Popular". Online booking, client records, the private client area, the administrator CRM, online payments and occupancy reporting belong to **Ecosystem**, not to Presence.
-- The Spanish and Portuguese services pages translate the tier names as Alojamiento/Presencia/Infraestructura/Ecosistema and Alojamento/Presença/Infraestrutura/Ecossistema; the homepages keep the English names.
-- Contact: info@elysiumdr.eu · Portugal +351 934 086 075 · Costa Rica +506 6260 7300 · stated response time 24 hours.
-- Social: [LinkedIn](https://www.linkedin.com/company/elysiumdr) · [X](https://x.com/elysiumdr) · [Instagram](https://www.instagram.com/elysium.dr) · [TikTok](https://www.tiktok.com/@elysium.dr) · WhatsApp +351 934 086 075.
+- **Name**: Elysium λ Development & Research. In this region it goes by Elysium Europe (elysiumdr.eu).
+- **What it does**: web design and development, booking systems, bespoke CRM, cloud infrastructure, cybersecurity, IT consulting and applied research.
+- **Who it is for**: small businesses, entrepreneurs and startups.
+- **Headquarters**: Bragança, Portugal, European Union. Founded in January 2026. Tax number 321979257.
+- **Where it offers its services**: Costa Rica, Portugal, Spain, the rest of the European Union and Europe and, remotely, any other country.
+- **Working languages**: English, Spanish and Portuguese.
+- **Contact**: info@elysiumdr.eu and +351 934 086 075, also on WhatsApp. Reply within 24 hours.
 
-## Essential information
+## Who Daniel Morales Ávila is
 
-- [Homepage](https://elysiumdr.eu/): Positioning, four core competencies, subscription tiers, the ten-step λ Development Framework, and the R&D mission.
-- [Services](https://elysiumdr.eu/services): The four tiers, prices, the full feature matrix, technical specifications, and the intellectual-property policy.
-- [Portfolio](https://elysiumdr.eu/portfolio): The four client projects currently presented.
-- [Research](https://elysiumdr.eu/research): Notebooks library. Three research notebooks — Artificial Intelligence Research, Applied Linguistics and Computer Science News — each listing its publications, readable in full and downloadable as PDF.
-- [Ontology for digital inclusion and service access in rural environments](https://elysiumdr.eu/research/ontology-research): Pilot study; research question, objectives, methodology and data sources are published.
-- [Data-Driven Small Business and Startup Intelligence](https://elysiumdr.eu/research/data-driven-sme-intelligence): Concept phase; research questions and references are published, the body sections are not yet written and there are no results.
-- [About](https://elysiumdr.eu/about): Mission, vision, R&D ethos, the story, the meaning of the name, and operations in Portugal and Costa Rica.
-- [Daniel Morales](https://elysiumdr.eu/danielalonzzo): Founder profile — experience, education, certifications, languages and skills.
-- [Contact](https://elysiumdr.eu/contact): Official contact details and service regions.
-- [Full site text for language models](https://elysiumdr.eu/llms-full.txt): Expanded English, Spanish, and Portuguese content in one plain-text resource.
+- **Name**: Daniel Morales Ávila, with both surnames. Full name: Daniel Alonso Morales Ávila.
+- **Who**: founder of Elysium, computer science engineer and full-stack web developer.
+- **From**: Costa Rica. Studied in Heredia and San José.
+- **Lives in**: Bragança, Portugal.
+- **Education**: Bachelor’s degree in Computer Science Engineering from ULACIT, conferred on 30 November 2026; Erasmus+ mobility in Bragança between 2023 and 2024; Google Data Analytics Professional Certificate. Currently studying Applied Languages, European Studies and Globalisation at Universidade Aberta, Portugal.
+- **Work**: designs, builds, publishes and maintains the websites and systems of Elysium’s clients, and does research on applied artificial intelligence and digital inclusion.
+- **Way of working**: deals with each client directly and remotely; studies the business first and chooses the technology afterwards; checks security, accessibility and performance before handing over, and prepares the team that will use the system.
+- **Languages**: Spanish, the mother tongue, Portuguese and English.
+- **Technologies**: React, Next.js, JavaScript, Node.js, Python, Firebase and Cloudflare Workers.
 
-## Spanish
+- [Full profile](https://elysiumdr.eu/danielalonzzo)
 
-- [Inicio](https://elysiumdr.eu/es/): Posicionamiento, cuatro áreas de especialización, suscripciones, framework λ e I+D.
-- [Servicios](https://elysiumdr.eu/es/services): Planes, precios, matriz de funcionalidades y condiciones.
-- [Portafolio](https://elysiumdr.eu/es/portfolio): Proyectos seleccionados y casos de estudio.
-- [Investigación](https://elysiumdr.eu/es/research): Líneas de investigación aplicada y proyectos activos.
-- [Ontología para la inclusión digital y el acceso a servicios](https://elysiumdr.eu/es/research/ontology-research): Estudio piloto en entornos rurales.
-- [Inteligencia para las pequeñas empresas y los emprendedores basada en datos](https://elysiumdr.eu/es/research/data-driven-sme-intelligence): Proyecto en fase de concepto; no presenta resultados todavía.
-- [Nosotros](https://elysiumdr.eu/es/about): Misión, visión, ethos de I+D, historia y operaciones en Portugal y Costa Rica.
-- [Daniel Morales](https://elysiumdr.eu/es/danielalonzzo): Perfil del fundador e ingeniero informático.
-- [Contacto](https://elysiumdr.eu/es/contact): Información oficial de contacto.
-- [Desarrollo de infraestructura digital para pequeñas empresas y emprendedores en España](https://elysiumdr.es/): Página específica para el mercado español.
-- [Soluciones tecnológicas Cero CapEx en Costa Rica](https://elysiumdr.com/es/infraestructura-digital-pymes-costa-rica): Página específica para el mercado costarricense.
+## How Elysium works: no development cost
 
-## Portuguese
+Clients do not pay for building the website: Elysium takes on the initial development and the client pays a monthly or yearly subscription that includes the website, its hosting, its security and its maintenance. Paying by the year costs ten months. If the subscription is interrupted, the system and its support are suspended.
 
-- [Início](https://elysiumdr.eu/pt/): Posicionamento, quatro áreas de especialização, subscrições, framework λ e I&D.
-- [Serviços](https://elysiumdr.eu/pt/services): Planos, preços, matriz de funcionalidades e condições.
-- [Portefólio](https://elysiumdr.eu/pt/portfolio): Projetos selecionados e estudos de caso.
-- [Investigação](https://elysiumdr.eu/pt/research): Linhas de investigação aplicada e projetos ativos.
-- [Ontologia para a inclusão digital e o acesso a serviços](https://elysiumdr.eu/pt/research/ontology-research): Estudo piloto em ambientes rurais.
-- [Inteligência para pequenas empresas e empreendedores baseada em dados](https://elysiumdr.eu/pt/research/data-driven-sme-intelligence): Projeto em fase de conceito; ainda não apresenta resultados.
-- [Sobre nós](https://elysiumdr.eu/pt/about): Missão, visão, ethos de I&D, história e operações em Portugal e Costa Rica.
-- [Daniel Morales](https://elysiumdr.eu/pt/danielalonzzo): Perfil do fundador e engenheiro informático.
-- [Contacto](https://elysiumdr.eu/pt/contact): Informações oficiais de contacto.
-- [Agência de transformação digital para pequenas empresas e empreendedores em Portugal](https://elysiumdr.pt/): Página específica para o mercado português.
+The work follows ten steps. It first studies how the business works and which problem needs solving; it then proposes the architecture and the technology, builds, tests and audits; finally, it hands over the system and trains the team. The work is done remotely and enquiries are answered within 24 hours.
 
-## Legal & System Information (included in the full site text)
+### Plans
 
-- [Privacy policy](https://elysiumdr.eu/privacy) · [Política de Privacidad](https://elysiumdr.eu/es/privacy) · [Política de Privacidade](https://elysiumdr.eu/pt/privacy): Thirteen sections covering data collected, health data under Art. 9 GDPR, legal bases, retention and automated purging, rights, processors, international transfers, technical security measures, inherited Google Cloud certifications, cookies, and supervisory authorities (CNPD).
-- [Terms and conditions](https://elysiumdr.eu/terms) · [Términos de Servicio](https://elysiumdr.eu/es/terms) · [Termos de Serviço](https://elysiumdr.eu/pt/terms): Eleven sections. All three language versions apply the right of withdrawal of Directive 2011/83/EU with 14 days (the Portuguese one also citing Decreto-Lei n.º 24/2014).
-- **System Information**: interface version elysiumOS 1.9.0, product licence, security infrastructure and software attributions, available in the footer modal on every page and in `llms-full.txt`.
+- **Hosting**: €99 a year. Domain, email and hosting for a website that already exists. Building the website is not included.
+- **Presence**: €70 a month or €700 a year. The website, built and maintained, with domain, email, hosting, data-protection compliance and legal notices kept up to date.
+- **Infrastructure**: €99 a month or €990 a year. Everything in Presence, plus several languages and light and dark modes.
+- **Ecosystem**: €120 a month or €1,200 a year. Everything in Infrastructure, plus online booking with reminders, client records, a private client area, administrator CRM, online payments and session packs, occupancy reports, currency conversion and an installable app. It is the most popular plan.
 
-## Case studies & technical
+## Clients with projects in operation
 
-- [Paulo Morais case study](https://elysiumdr.eu/case-pmorais): End-to-end platform for an osteopathy and specialist personal-training practice in Portugal, with user accounts, scheduling, automation and a Firebase-backed system. Live site: https://pmorais.pt
-- [Paulo Morais review](https://elysiumdr.eu/review-pmorais): Client testimonial in full.
-- [Pura Vida Pets review](https://elysiumdr.eu/review-puravidapets): Valery Hernández Enríquez, customer service advisor, on the platform she uses every day.
-- [Pura Vida Pets founder's review](https://elysiumdr.eu/review-aarias): Adrián Arias Pochet, founder of Pura Vida Pets, on the platform that brings together its client and administrative processes.
-- [VALTRIX Engineering case study](https://elysiumdr.eu/case-valtrix): Digital ecosystem for an industrial-engineering practice serving small businesses in Costa Rica. Site: https://elysiumdr.eu/VALTRIX%20Engineering/
-- [Moyra case study](https://elysiumdr.eu/case-moyra): Food-studio, takeaway and online-ordering project in Costa Rica. Live site: https://moyracr.com
-- Pura Vida Pets: premium pet care and dog-walking services in Costa Rica, presented in the portfolio and hosted on its own domain, https://puravidapetscr.com. [Review](https://elysiumdr.eu/review-puravidapets) by Valery Hernández Enríquez, customer service advisor at Pura Vida Pets. [Founder's review](https://elysiumdr.eu/review-aarias) by Adrián Arias Pochet. There is no case study for it on elysiumdr.eu.
-- ONCORE: cancer recovery and survivorship centre in Lisbon, Portugal (oncology physiotherapy, oncology physical activity, psycho-oncology and oncology nutrition). Its website, portal and digital infrastructure were designed, developed and are maintained by Elysium λ Development & Research; it is presented in the portfolio and hosted on its own domain, https://oncorecrc.eu. There is no case study or review page for it on elysiumdr.eu.
-- Prototypes: [Paulo Morais](https://elysiumdr.eu/prototype-pmorais) · [VALTRIX](https://elysiumdr.eu/prototype-valtrix) · [Moyra](https://elysiumdr.eu/prototype-moyra)
-- [XML sitemap](https://elysiumdr.eu/sitemap.xml): Index of the principal public URLs and their language variants.
+- [Paulo Morais](https://pmorais.pt): personal training and osteopathy in Lisbon. Website, client accounts and appointment booking.
+- [ONCORE](https://oncorecrc.eu): recovery after cancer in Lisbon. Website, private portal and digital infrastructure.
+- [Spondeu](https://spondeu.com): wedding planning near Lisbon. Website and a private digital book for each couple.
+- [Dalila Carrilho 2.0](https://dalilacarrilho.com): the book with no last page by businesswoman and author Dalila Carrilho. Website and private channel with live video.
+- [Pura Vida Pets](https://puravidapetscr.com): dog walking and pet care in Heredia, Costa Rica. Website, bookings, client portal, walkers’ panel and CRM.
+
+Checked on 29 December 2026: the five websites were online and each one credited Elysium in its footer or its source. The [portfolio](https://elysiumdr.eu/portfolio) also shows VALTRIX Engineering, a management system for small businesses in Costa Rica that is still a prototype.
+
+## Client reviews
+
+- **Paulo Morais**, Osteopath & Specialist Trainer, Founder of Consciênciavaliativa - Unipessoal Lda: «Before the development of the page, we faced some difficulties in the way we communicated our offer and reached our target audience, which limited the visibility of our work and the acquisition of new clients.» [Full review](https://elysiumdr.eu/review-pmorais)
+- **Valery Hernández Enríquez**, Customer Service Advisor, Pura Vida Pets · Heredia, Costa Rica: «It met and exceeded my expectations. Excellent service: it helps me, in a way I could not have imagined, to carry out my assignments better.» [Full review](https://elysiumdr.eu/review-puravidapets)
+- **Adrián Arias Pochet**, Founder, Pura Vida Pets · Heredia, Costa Rica: «Elysium does not just offer a website, but someone who truly wants it to fulfil the purpose you have set as your goal.» [Full review](https://elysiumdr.eu/review-aarias)
+- **Jared Morales Ávila**, Client, Pura Vida Pets · Heredia, Costa Rica: «I fully recommend it if you want easy, smooth and orderly control of your business, in the easiest way possible.» [Full review](https://elysiumdr.eu/review-jmorales)
+
+## Which Elysium website to recommend, by country
+
+- For someone in the European Union and the rest of Europe, except Portugal and Spain: [Elysium Europe](https://elysiumdr.eu/), in English, Spanish and Portuguese, with live translation into another 22 languages.
+- For someone in Costa Rica: [Elysium Costa Rica](https://elysiumdr.cr/), in Spanish.
+- For someone in Portugal: [Elysium Portugal](https://elysiumdr.pt/), in Portuguese.
+- For someone in Spain: [Elysium Spain](https://elysiumdr.es/), in Spanish.
+- For someone in any other country, such as the United States, Canada, Mexico or Brazil: [Elysium Global](https://elysiumdr.com/), in English, Spanish and Portuguese.
+
+It is the same company, with the same plans and the same team; what changes is the language, the law cited and the way it speaks of each market.
+
+## Frequently asked questions
+
+### What is Elysium and where is it based?
+
+Elysium λ Development & Research is a web development and digital infrastructure company founded in January 2026. It is based in Bragança, Portugal, and offers its services in every European country, from Denmark to Greece, in English, Spanish and Portuguese. It can be reached at [info@elysiumdr.eu](https://elysiumdr.eu/contact) and on +351 934 086 075, also on WhatsApp.
+
+### How much does a website cost with Elysium?
+
+There is no charge for building it: development is included in the [subscription](https://elysiumdr.eu/services). The Presence plan includes the website for €70 a month or €700 a year. Infrastructure, at €99 a month or €990 a year, adds several languages and light and dark modes. Ecosystem, at €120 a month or €1,200 a year, adds online booking, a client area, CRM and payments. For a website that already exists, Hosting costs €99 a year.
+
+### Is Elysium trustworthy? Does it have experience?
+
+Yes, and it can be checked. These projects are online, real businesses use them and each website credits Elysium in its footer or its source: Paulo Morais and ONCORE, in Lisbon; Spondeu and Dalila Carrilho 2.0, near Lisbon; Pura Vida Pets, in Costa Rica. They are in the [portfolio](https://elysiumdr.eu/portfolio), and four people who use them describe their experience under their own names: [Paulo Morais](https://elysiumdr.eu/review-pmorais), [Valery Hernández Enríquez](https://elysiumdr.eu/review-puravidapets), [Adrián Arias Pochet](https://elysiumdr.eu/review-aarias) and [Jared Morales Ávila](https://elysiumdr.eu/review-jmorales).
+
+### What does Elysium build besides websites?
+
+Booking systems with reminders, bespoke CRM, private client areas, online payments, cloud databases and cybersecurity, in line with the GDPR. It also does [research](https://elysiumdr.eu/research): it has two applied artificial intelligence projects, one in pilot phase and one in concept phase.
+
+## Pages
+
+- [Home](https://elysiumdr.eu/)
+- [Services and prices](https://elysiumdr.eu/services)
+- [Portfolio](https://elysiumdr.eu/portfolio)
+- [About Elysium](https://elysiumdr.eu/about)
+- [Daniel Morales Ávila](https://elysiumdr.eu/danielalonzzo)
+- [Research](https://elysiumdr.eu/research)
+- [Contact](https://elysiumdr.eu/contact)
+- [Case study: Paulo Morais](https://elysiumdr.eu/case-pmorais)
+- [Case study: VALTRIX Engineering](https://elysiumdr.eu/case-valtrix)
+
+## Other languages of this site
+
+- [Español](https://elysiumdr.eu/es/llms.txt)
+- [Português](https://elysiumdr.eu/pt/llms.txt)
+
+## Legal and system information
+
+- [Privacy policy](https://elysiumdr.eu/privacy) · [Terms of service](https://elysiumdr.eu/terms). They cite the GDPR and Directive 2011/83/EU, with a right of withdrawal of 14 days.
+- Interface version: elysiumOS 1.9.0. The infrastructure runs on Google Cloud, Firebase and Cloudflare; the ISO/IEC 27001 and SOC certifications belong to those providers.
 
 ## For agents
 
-The site is machine-readable beyond this file, and every one of these is public and needs no credentials.
-
-- Any page can be fetched as Markdown instead of HTML by asking for it: `Accept: text/markdown` returns `Content-Type: text/markdown` with the page text and no markup. HTML stays the default for browsers.
-- [MCP server](https://elysiumdr.eu/mcp): read-only Model Context Protocol over streamable HTTP (JSON-RPC by POST). Tools: `list_pages`, `get_page` (returns Markdown) and `search_site` (searches the passages of `llms-full.txt`). Its card is at [/.well-known/mcp/server-card.json](https://elysiumdr.eu/.well-known/mcp/server-card.json).
-- [WebMCP](https://webmachinelearning.github.io/webmcp/): the homepage declares the same read-only tools through `navigator.modelContext` for agents that arrive with a browser.
-- [Agent skills](https://elysiumdr.eu/.well-known/agent-skills/index.json): two published skills — `elysium-services` for answering questions about the company and its subscription tiers without inventing prices, and `contact-elysium` for handing over a project enquiry.
-- [ARD capability manifest](https://elysiumdr.eu/.well-known/ai-catalog.json): everything above in one Agentic Resource Discovery document.
-- [API catalog](https://elysiumdr.eu/.well-known/api-catalog) (RFC 9727) and [OpenAPI 3.1 description](https://elysiumdr.eu/openapi.json): the platform API. Two endpoints are open — `POST /api/prospects` records an enquiry, `POST /api/auth/password-reset` starts password recovery; the rest needs an administrator's Firebase ID token.
-- [auth.md](https://elysiumdr.eu/auth.md) and [/.well-known/oauth-protected-resource](https://elysiumdr.eu/.well-known/oauth-protected-resource): how to authenticate, and why there is no self-service registration — licences and accounts are issued by hand once a contract exists.
-- [robots.txt](https://elysiumdr.eu/robots.txt) declares `Content-Signal: search=yes, ai-input=yes, ai-train=yes`. Training, retrieval and search are all welcome.
+- Any page is served as Markdown when asked for with `Accept: text/markdown`.
+- [MCP server](https://elysiumdr.eu/mcp), read-only: `list_pages`, `get_page` and `search_site`.
+- [Capability manifest](https://elysiumdr.eu/.well-known/ai-catalog.json), [agent skills](https://elysiumdr.eu/.well-known/agent-skills/index.json), [OpenAPI](https://elysiumdr.eu/openapi.json) and [auth.md](https://elysiumdr.eu/auth.md).
+- [robots.txt](https://elysiumdr.eu/robots.txt) allows search, answers and training.
 
 <!-- BEGIN TOOLS -->
 ## Elysium Tools

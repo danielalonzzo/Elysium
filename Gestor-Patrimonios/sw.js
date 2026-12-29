@@ -21,7 +21,7 @@
  * «Actualizar» y el SKIP_WAITING activa la nueva versión.
  */
 
-const VERSION = 'patrimonio-7c7a2486';
+const VERSION = 'patrimonio-5b7954ac';
 const SHELL = `${VERSION}-shell`;
 const RUNTIME = `${VERSION}-runtime`;
 const BASE = '/Gestor-Patrimonios/';

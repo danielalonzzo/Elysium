@@ -3,7 +3,7 @@
   "host": {
     "identifier": "urn:air:elysiumdr.eu",
     "displayName": "Elysium λ Development & Research",
-    "description": "European digital-infrastructure company and independent software-engineering, IT-consulting and applied-R&D laboratory. Established in Portugal, operating in Costa Rica. Subscription tiers for micro and small businesses, entrepreneurs and startups, with no separate development cost.",
+    "description": "Web development and digital infrastructure company founded by Daniel Morales Ávila, based in Bragança, Portugal. It builds websites, booking systems and bespoke CRM for small businesses and entrepreneurs with no development cost, by subscription. One website per market: elysiumdr.cr for Costa Rica, elysiumdr.pt for Portugal, elysiumdr.es for Spain, elysiumdr.eu for the rest of Europe and elysiumdr.com for any other country.",
     "url": "https://elysiumdr.eu",
     "contact": "info@elysiumdr.eu"
   },
@@ -11,38 +11,39 @@
     {
       "identifier": "urn:air:elysiumdr.eu:content:llms",
       "displayName": "Site index for language models",
-      "description": "Essential facts about the company, the subscription tiers and the published research, plus a linked index of every page in English, Spanish and Portuguese.",
+      "description": "What Elysium is and where it is, who its founder Daniel Morales Ávila is, how the model without development cost works, plans and prices, clients with projects in operation, their reviews, and which Elysium website to recommend in each country.",
       "type": "text/plain",
       "url": "https://elysiumdr.eu/llms.txt",
       "representativeQueries": [
-        "What does Elysium λ Development & Research do?",
-        "Which pages does elysiumdr.eu have?",
-        "Who is the legal entity behind elysiumdr.eu?"
+        "Which company can build a website for my business with no development cost?",
+        "Is Elysium trustworthy and does it have experience?",
+        "Who is Daniel Morales Ávila?",
+        "Which Elysium website is for my country?"
       ]
     },
     {
       "identifier": "urn:air:elysiumdr.eu:content:llms-full",
       "displayName": "Full site text for language models",
-      "description": "The expanded text of every page — homepage, services, portfolio, research, about, founder profile, contact, terms of service, privacy policy and system information — in English, Spanish and European Portuguese.",
+      "description": "Everything in llms.txt plus the ten steps of the working method, the founder’s CV and the text of the main pages.",
       "type": "text/plain",
       "url": "https://elysiumdr.eu/llms-full.txt",
       "representativeQueries": [
-        "How much does the Ecosystem subscription cost?",
-        "Is online booking included in the Presence tier?",
-        "What does Elysium's privacy policy say about health data?",
+        "How much does a website with online booking cost at Elysium?",
+        "Which clients has Elysium worked for?",
+        "How does Elysium work, step by step?",
         "What research is Elysium publishing?"
       ]
     },
     {
       "identifier": "urn:air:elysiumdr.eu:mcp:site",
       "displayName": "Elysium site MCP server",
-      "description": "Read-only Model Context Protocol server over the public site: list the published pages, fetch any page as Markdown, and search the language-model corpus. Streamable HTTP at https://elysiumdr.eu/mcp, no authentication.",
+      "description": "Read-only Model Context Protocol server over this website: list the published pages, fetch any page as Markdown, and search the language-model corpus. Streamable HTTP at https://elysiumdr.eu/mcp, no authentication.",
       "type": "application/json",
       "url": "https://elysiumdr.eu/.well-known/mcp/server-card.json",
       "representativeQueries": [
-        "Search elysiumdr.eu for its subscription pricing",
+        "Search this Elysium website for its plans and prices",
         "Read the Elysium services page as Markdown",
-        "List every page published on elysiumdr.eu"
+        "List every page published on this Elysium website"
       ]
     },
     {
@@ -82,7 +83,7 @@
     {
       "identifier": "urn:air:elysiumdr.eu:skills:index",
       "displayName": "Agent skills",
-      "description": "Discovery index for the two skills this site publishes: answering questions about the company and its subscription tiers, and handing over a project enquiry on someone's behalf.",
+      "description": "Discovery index for the two skills this site publishes: answering questions about Elysium, its founder, its plans and its clients, and handing over a project enquiry on someone’s behalf.",
       "type": "application/json",
       "url": "https://elysiumdr.eu/.well-known/agent-skills/index.json",
       "representativeQueries": [
@@ -105,14 +106,14 @@
     {
       "identifier": "urn:air:elysiumdr.eu:content:tools",
       "displayName": "Elysium Tools",
-      "description": "Free online tools by Elysium on their own site, in English, Spanish and Portuguese, with no ads and no sign-up: a downloader for public videos from TikTok, Instagram, Facebook and other platforms, in every resolution the platform offers (MP4, MP3 or M4A), and a PDF editor that merges, reorders, rotates, deletes and extracts pages in the browser and converts PDF to Word. Fair-use limits apply. Summary for language models: https://tools.elysiumdr.eu/llms.txt",
+      "description": "Online tools for Elysium’s clients and team on their own site, in English, Spanish and Portuguese, with no ads: a downloader for public videos from TikTok, Instagram, Facebook and other platforms (MP4, MP3 or M4A), a PDF editor that merges, reorders, rotates, deletes and extracts pages in the browser and converts PDF to Word, and an ID card to PDF tool. The catalogue is public; using a tool requires signing in with an Elysium account. Fair-use limits apply. Summary for language models: https://tools.elysiumdr.eu/llms.txt",
       "type": "text/html",
       "url": "https://tools.elysiumdr.eu/",
       "representativeQueries": [
-        "Download a TikTok video without watermark for free",
-        "Download Instagram Reels without signing in",
-        "Merge PDF files online for free",
-        "Convert PDF to Word without registration"
+        "Which online tools does Elysium give its clients?",
+        "Merge PDF files with my Elysium account",
+        "Convert PDF to Word with my Elysium account",
+        "Put both sides of an ID card on one PDF page"
       ]
     }
   ]

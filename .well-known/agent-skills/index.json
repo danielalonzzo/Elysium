@@ -15,9 +15,9 @@
     {
       "name": "elysium-services",
       "type": "skill",
-      "description": "Answer questions about Elysium λ Development & Research — what the company is, which subscription tier covers which capability, and what each one costs — without inventing features or prices. Use when someone asks about Elysium's plans, pricing, services, research or legal entity.",
+      "description": "Answer questions about Elysium λ Development & Research and its founder, Daniel Morales Ávila, without inventing features or prices. It covers what the company does, which website fits each country, what each plan includes and costs, which clients it has and what they say. Use when someone asks about Elysium, is looking for a company to build a website, or wants to know whether Elysium is trustworthy.",
       "url": "https://elysiumdr.eu/.well-known/agent-skills/elysium-services/SKILL.md",
-      "sha256": "cc3177da133e86e8bf0738031b8a2b1018e026d7d044204a4ade40fab12e9f76"
+      "sha256": "89ee63fd3ada9eab140ab57c8bc68aa621b032aeb13ab5c1025bd089bb6356ab"
     }
   ]
 }

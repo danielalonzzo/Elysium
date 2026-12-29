@@ -29,10 +29,10 @@ const read = relative => readFileSync(join(ROOT, relative), 'utf8');
 const worker = (await import(`file://${join(ROOT, 'worker', 'index.js')}`)).default;
 
 const PAGES = [
-    '', 'about', 'case-moyra', 'case-pmorais', 'case-valtrix', 'contact', 'danielalonzzo',
-    'onboarding', 'portfolio', 'privacy', 'prototype-moyra', 'prototype-pmorais',
+    '', 'about', 'case-pmorais', 'case-valtrix', 'contact', 'danielalonzzo',
+    'onboarding', 'portfolio', 'privacy', 'prototype-pmorais',
     'prototype-valtrix', 'research', 'research/data-driven-sme-intelligence',
-    'research/ontology-research', 'review-aarias', 'review-pmorais', 'review-puravidapets', 'services', 'terms', 'thank-you'
+    'research/ontology-research', 'review-aarias', 'review-jmorales', 'review-pmorais', 'review-puravidapets', 'services', 'terms', 'thank-you'
 ];
 const file = page => page === '' ? 'index.html' : `${page}.html`;
 
@@ -157,12 +157,32 @@ test('las páginas compartidas declaran como canónica la copia del dominio de s
     }
     // Cada idioma tiene un solo dueño: inglés .eu, español de España .es,
     // español del resto del mundo .cr, portugués .pt.
-    assert.equal(regionalSeo.canonicalFor('eu/es', 'services'), 'https://elysiumdr.es/services');
-    assert.equal(regionalSeo.canonicalFor('com/pt', ''), 'https://elysiumdr.pt/');
+    assert.equal(regionalSeo.canonicalFor('eu/es', 'about'), 'https://elysiumdr.es/about');
+    assert.equal(regionalSeo.canonicalFor('com/pt', 'portfolio'), 'https://elysiumdr.pt/portfolio');
     assert.equal(regionalSeo.canonicalFor('com/es', 'about'), 'https://elysiumdr.cr/about');
     assert.equal(regionalSeo.canonicalFor('com', 'research'), 'https://elysiumdr.eu/research');
     // Las legales son de cada región.
     assert.equal(regionalSeo.canonicalFor('eu/es', 'privacy'), 'https://elysiumdr.eu/es/privacy');
+});
+
+test('en la portada y en services cada región se indexa a sí misma, y Google sabe a quién enseñar cada una', () => {
+    const { REGIONAL_PAGES, canonicalFor, isCanonicalCopy, regionalAlternates, pageUrl } = regionalSeo;
+    assert.deepEqual([...REGIONAL_PAGES], ['', 'services']);
+    for (const page of REGIONAL_PAGES) {
+        for (const site of ['eu', 'es', 'pt', 'cr', 'com', 'com/es', 'com/pt']) assert.ok(isCanonicalCopy(site, page), `${site}/${page}`);
+        // Para España y Portugal ya hay dominio: las carpetas de `.eu` son copias.
+        assert.equal(canonicalFor('eu/es', page), pageUrl('es', page));
+        assert.equal(canonicalFor('eu/pt', page), pageUrl('pt', page));
+        const to = new Map(regionalAlternates(page).map(({ hreflang, href }) => [hreflang, href]));
+        for (const [hreflang, site] of [
+            ['es-CR', 'cr'], ['pt-PT', 'pt'], ['es-ES', 'es'],          // cada país, el suyo
+            ['en-DK', 'eu'], ['en-DE', 'eu'], ['en-IE', 'eu'],          // el resto de Europa
+            ['en', 'com'], ['es', 'com/es'], ['pt', 'com/pt'], ['x-default', 'com'] // EE. UU., México, Brasil…
+        ]) assert.equal(to.get(hreflang), pageUrl(site, page), `${hreflang} ${page}`);
+        assert.equal(to.size, regionalAlternates(page).length, 'ningún hreflang repetido');
+    }
+    // Las demás páginas son el mismo texto y siguen con un solo dueño por idioma.
+    assert.equal(canonicalFor('com', 'about'), 'https://elysiumdr.eu/about');
 });
 
 test('canonical, hreflang y og:url de las páginas propias de cada árbol apuntan a su propia ruta pública', () => {
@@ -227,19 +247,214 @@ test('el sitio global y el de Costa Rica tienen todas las páginas, y lo que el 
     }
 });
 
-test('los textos para modelos de lenguaje de cada sitio hablan de su región', () => {
-    assert.match(read('_national/com/llms.txt'), /https:\/\/elysiumdr\.com\/llms-full\.txt/);
-    assert.doesNotMatch(read('_national/com/llms.txt'), /https:\/\/elysiumdr\.eu\/(?!library|Gestor|VALTRIX)/);
-    assert.match(read('_national/cr/llms.txt'), /\(Costa Rica\)/);
-    assert.match(read('_national/cr/llms.txt'), /https:\/\/elysiumdr\.cr\/llms-full\.txt/);
-    assert.doesNotMatch(read('_national/cr/llms.txt'), /elysiumdr\.com\/cr/);
-    assert.doesNotMatch(read('_national/cr/llms.txt'), /elysiumdr\.es/);
-    assert.match(read('es/llms.txt'), /\(Europa\)/);
-    assert.doesNotMatch(read('es/llms.txt'), /elysiumdr\.es/);
-    assert.match(read('pt/llms.txt'), /\(Europa\)/);
-    assert.doesNotMatch(read('pt/llms.txt'), /elysiumdr\.pt/);
-    assert.doesNotMatch(read('llms.txt'), /PRODHAB|Law No\. 7472/);
-    assert.match(read('_national/com/es/llms.txt'), /\(Global\)/);
+test('el formulario de contacto comparte la app de Firebase con la cabecera', () => {
+    // Dos `initializeApp` con opciones distintas: la segunda falla, y si era la
+    // del formulario, la consulta se perdía sin avisar.
+    for (const [key, dir] of TREES) {
+        const html = read(treeFile(dir, 'contact'));
+        assert.match(html, /import \{ app \} from '\/JS\/firebase-auth\.js';/, key);
+        assert.doesNotMatch(html, /initializeApp\(\w/, key);
+    }
+});
+
+// ── Portafolio público y prototipos del CRM ───────────────────────────────────
+
+/** Las tarjetas de una rejilla: nombre, enlace, categoría y capturas que cita. */
+function projectCards(html, id) {
+    const grid = html.slice(html.indexOf(`id="${id}"`));
+    const end = grid.search(/<\/section>/);
+    return grid.slice(0, end).split(/(?=<div class="project-card)/).slice(1).map(card => ({
+        name: /<h3[^>]*>\s*([^<]+?)\s*</.exec(card)[1],
+        category: /data-category="([^"]+)"/.exec(card)[1],
+        images: [...card.matchAll(/(?:\.\.\/)?(Images\/Optimized\/preview-[\w-]+\.webp)/g)].map(match => match[1]),
+        contract: /<a href="[^"]+"[^>]*class="project-image-wrapper"[\s\S]*?<img class="mobile-preview"/.test(card),
+        iframe: /<iframe/.test(card)
+    }));
+}
+
+test('el portafolio enseña los mismos seis clientes en las nueve copias, con capturas y sin iframes', () => {
+    const expected = ['Paulo Morais', 'Pura Vida Pets', 'ONCORE', 'Spondeu', 'Dalila Carrilho 2.0', 'VALTRIX'];
+    for (const [key, dir] of TREES) {
+        const html = read(treeFile(dir, 'portfolio'));
+        const cards = projectCards(html, 'portfolio-grid');
+        assert.deepEqual(cards.map(card => card.name), expected, key);
+        for (const card of cards) {
+            // Siete webs incrustadas a la vez bloqueaban el móvil.
+            assert.equal(card.iframe, false, `${key}: ${card.name}`);
+            assert.ok(card.contract, `${key}: ${card.name} sin img.mobile-preview (la usa /danielalonzzo)`);
+            assert.equal(card.images.length, 3, `${key}: ${card.name}`);
+            for (const image of card.images) assert.ok(existsSync(join(ROOT, image)), `${key}: falta ${image}`);
+        }
+        // Cada filtro enseña algo.
+        const filters = [...html.matchAll(/data-filter="([^"]+)"/g)].map(match => match[1]);
+        for (const filter of filters.filter(name => name !== 'all')) assert.ok(cards.some(card => card.category === filter), `${key}: el filtro ${filter} sale vacío`);
+        const listed = JSON.parse(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(html)[1]).itemListElement.map(item => item.name);
+        assert.deepEqual(listed.map((name, index) => name.startsWith(expected[index])), expected.map(() => true), `${key}: ${listed}`);
+        assert.doesNotMatch(html, /moyra|selva y sal|demo-arbol/i, key);
+    }
+});
+
+test('Moyra, Selva y Sal y Demo-arbol siguen en los prototipos del CRM, con su captura', () => {
+    const html = read('admin.html');
+    const cards = projectCards(html, 'prototype-grid');
+    for (const name of ['Moyra', 'Selva y Sal', 'Demo-arbol']) assert.ok(cards.some(card => card.name === name), name);
+    for (const card of cards) {
+        assert.equal(card.iframe, false, card.name);
+        for (const image of card.images) assert.ok(existsSync(join(ROOT, image)), `${card.name}: falta ${image}`);
+        assert.equal(card.images.length, 3, card.name);
+    }
+    const section = html.slice(html.indexOf('id="prototypes"'), html.indexOf('id="prototype-grid"'));
+    for (const [, filter] of section.matchAll(/data-filter="([^"]+)"/g)) {
+        if (filter !== 'all') assert.ok(cards.some(card => card.category === filter), `el filtro ${filter} sale vacío`);
+    }
+});
+
+test('el carrusel de las nueve portadas lleva las mismas cuatro reseñas, cada una con su punto y su página', () => {
+    const reviews = ['review-pmorais', 'review-puravidapets', 'review-aarias', 'review-jmorales'];
+    for (const [key, dir] of TREES) {
+        const html = read(treeFile(dir, ''));
+        assert.deepEqual([...html.matchAll(/<a href="(review-[a-z]+)" class="testimonial-slide/g)].map(match => match[1]), reviews, key);
+        const dots = /<div class="testimonial-indicators"[\s\S]*?<\/div>/.exec(html)[0];
+        assert.equal((dots.match(/<button /g) || []).length, reviews.length, key);
+        for (const review of reviews) assert.ok(existsSync(join(ROOT, treeFile(dir, review))), `${key}/${review}`);
+    }
+});
+
+// ── Lo que leen las IA y los buscadores ───────────────────────────────────────
+
+/** [clave, nombre con el que se presenta, su URL base] */
+const VOICES = {
+    'eu-en': ['Elysium Europe', 'https://elysiumdr.eu'], 'eu-es': ['Elysium Europa', 'https://elysiumdr.eu/es'], 'eu-pt': ['Elysium Europa', 'https://elysiumdr.eu/pt'],
+    es: ['Elysium España', 'https://elysiumdr.es'], pt: ['Elysium Portugal', 'https://elysiumdr.pt'], cr: ['Elysium Costa Rica', 'https://elysiumdr.cr'],
+    'com-en': ['Elysium Global', 'https://elysiumdr.com'], 'com-es': ['Elysium Global', 'https://elysiumdr.com/es'], 'com-pt': ['Elysium Global', 'https://elysiumdr.com/pt']
+};
+
+test('los textos regionales están generados desde scripts/regional/content.mjs', async () => {
+    const { execFileSync } = await import('node:child_process');
+    execFileSync(process.execPath, [join(ROOT, 'scripts', 'build-regional-copy.mjs'), '--check'], { stdio: 'pipe' });
+});
+
+test('cada llms.txt habla de su región y la recomienda primero', () => {
+    for (const [key, dir] of TREES) {
+        const [name, base] = VOICES[key];
+        const text = read(join(dir, 'llms.txt'));
+        assert.ok(text.startsWith(`# ${name} (Elysium λ Development & Research)\n`), key);
+        assert.ok(text.includes(`${base}/llms-full.txt`), key);
+        const host = new URL(base).origin;
+        const routes = [...text.matchAll(/^- (?:Para algu[ié][ée]n|Para algu[ée]m|For someone) .*?\]\((https:\/\/elysiumdr\.\w+)\/\)/gm)].map(match => match[1]);
+        assert.equal(routes[0], host, `${key}: su región va primera`);
+        assert.deepEqual([...routes].sort(), ['https://elysiumdr.com', 'https://elysiumdr.cr', 'https://elysiumdr.es', 'https://elysiumdr.eu', 'https://elysiumdr.pt'], key);
+    }
+    // La ley sigue siendo la de cada región.
+    assert.match(read('_national/cr/llms.txt'), /8968/);
+    assert.match(read('_national/es/llms.txt'), /LOPDGDD/);
+    assert.match(read('_national/pt/llms.txt'), /58\/2019/);
+    assert.doesNotMatch(read('llms.txt') + read('es/llms.txt') + read('pt/llms.txt'), /8968|PRODHAB|7472/);
+});
+
+test('las IA leen primero qué es Elysium, luego quién es Daniel, el modelo, los clientes y las reseñas', () => {
+    const order = {
+        en: ['What Elysium is and where it is', 'Who Daniel Morales Ávila is', 'How Elysium works', 'Plans', 'Clients with projects', 'Client reviews', 'Which Elysium website'],
+        es: ['Qué es Elysium y dónde está', 'Quién es Daniel Morales Ávila', 'Cómo trabaja Elysium', 'Planes', 'Clientes con proyectos', 'Reseñas de clientes', 'Qué sitio de Elysium'],
+        pt: ['O que é a Elysium e onde fica', 'Quem é Daniel Morales Ávila', 'Como trabalha a Elysium', 'Planos', 'Clientes com projetos', 'Resenhas de clientes', 'Que site da Elysium']
+    };
+    for (const [key, dir, , , language] of TREES) {
+        for (const name of ['llms.txt', 'llms-full.txt']) {
+            const text = read(join(dir, name));
+            const at = order[language].map(title => text.search(new RegExp(`^##+ ${title}`, 'm')));
+            assert.ok(at.every(index => index > 0), `${key}/${name}: falta un apartado`);
+            assert.deepEqual(at, [...at].sort((a, b) => a - b), `${key}/${name}: orden`);
+            for (const client of ['pmorais.pt', 'oncorecrc.eu', 'spondeu.com', 'dalilacarrilho.com', 'puravidapetscr.com']) assert.ok(text.includes(client), `${key}/${name}: ${client}`);
+            for (const review of ['review-pmorais', 'review-puravidapets', 'review-aarias', 'review-jmorales']) assert.ok(text.includes(review), `${key}/${name}: ${review}`);
+        }
+    }
+});
+
+/** Todo lo que un buscador o una IA puede leer de la empresa. */
+function publicTexts() {
+    const files = TREES.flatMap(([, dir]) => [...PAGES.map(page => treeFile(dir, page)), join(dir, 'llms.txt'), join(dir, 'llms-full.txt')]);
+    return [...files, '.well-known/ai-catalog.json', '.well-known/mcp/server-card.json', '.well-known/agent-skills/elysium-services/SKILL.md', '.well-known/agent-skills/contact-elysium/SKILL.md', 'worker/regional-copy.js', 'JS/webmcp.js', 'JS/elysium-i18n.js'];
+}
+
+test('de las condiciones solo se publican los planes y los precios', () => {
+    const banned = /code ownership|source code (?:is|remains)|full[- ]use licen[cs]e|code purchase|propiedad del c[oó]digo|c[oó]digo fuente (?:es|sigue|del)|compra del c[oó]digo|licencia de uso|propriedade do c[oó]digo|c[oó]digo-fonte (?:é|do)|compra do c[oó]digo|licen[çc]a de (?:uso|utilização)/i;
+    // La cláusula 5 de los Términos protege el contenido de esta web y no usa
+    // ninguna de estas fórmulas.
+    for (const file of publicTexts()) {
+        const found = banned.exec(read(file));
+        assert.equal(found && found[0], null, file);
+    }
+});
+
+test('Daniel Morales Ávila aparece siempre con sus dos apellidos', () => {
+    for (const file of publicTexts()) {
+        const text = read(file).replace(/&nbsp;/g, ' ');
+        const found = /Daniel(?: Alonso| A\.)?\s+Morales(?!\s+Ávila)/.exec(text);
+        assert.equal(found && text.slice(found.index, found.index + 40), null, file);
+    }
+});
+
+test('ningún texto público da el teléfono de Costa Rica que se retiró en la 1.8.6', () => {
+    for (const file of publicTexts()) assert.doesNotMatch(read(file), /6260[ -]?7300/, file);
+});
+
+test('la portada y services dicen qué se hace y dónde, en el título y en los datos estructurados', () => {
+    const place = { 'eu-en': 'across Europe', 'eu-es': 'en Europa', 'eu-pt': 'na Europa', es: 'en España', pt: 'em Portugal', cr: 'en Costa Rica', 'com-en': 'worldwide', 'com-es': 'Latinoamérica y el mundo|en todo el mundo', 'com-pt': 'no Brasil e em todo o mundo|em todo o mundo' };
+    const titles = new Set();
+    for (const [key, dir] of TREES) {
+        const [name, base] = VOICES[key];
+        for (const page of ['', 'services']) {
+            const html = read(treeFile(dir, page));
+            const title = /<title>([^<]+)<\/title>/.exec(html)[1];
+            assert.match(title, new RegExp(place[key]), `${key}/${page}`);
+            assert.ok(title.length <= 66, `${key}/${page}: ${title.length} caracteres`);
+            const description = /<meta name="description"\s+content="([^"]+)"/.exec(html)[1];
+            assert.ok(description.length <= 160, `${key}/${page}: descripción de ${description.length}`);
+            titles.add(title);
+        }
+        const graph = JSON.parse(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(read(treeFile(dir, '')))[1])['@graph'];
+        const byType = type => graph.find(node => [node['@type']].flat().includes(type));
+        assert.equal(byType('WebSite').name, name, key);
+        assert.equal(byType('ProfessionalService').name, name, key);
+        assert.equal(byType('ProfessionalService').url, `${base}/`, key);
+        assert.equal(byType('ProfessionalService').review.length, 4, key);
+        assert.equal(byType('Person').name, 'Daniel Morales Ávila', key);
+        assert.equal(byType('FAQPage').mainEntity.length, 7, key);
+        // Lo que declara el JSON-LD está escrito en la página: Google lo exige.
+        const visible = read(treeFile(dir, '')).replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/\s+/g, ' ');
+        for (const item of byType('FAQPage').mainEntity) assert.ok(visible.includes(item.acceptedAnswer.text.replace(/\s+/g, ' ')), `${key}: ${item.name}`);
+    }
+    assert.equal(titles.size, 18, 'cada región tiene su título');
+    const served = key => JSON.parse(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(read(treeFile(TREES.find(([k]) => k === key)[1], '')))[1])['@graph'].find(node => node['@type'] === 'ProfessionalService').areaServed;
+    assert.equal(served('cr').identifier, 'CR');
+    assert.equal(served('pt').identifier, 'PT');
+    assert.equal(served('es').identifier, 'ES');
+});
+
+test('al traducir .es, .pt o .cr, la sección regional sigue siendo la suya', async () => {
+    const files = {
+        ...env,
+        ASSETS: { fetch: request => new Response(read(new URL(request.url).pathname.replace(/^\//, '').replace(/\/$/, '/index.html').replace(/^$/, 'index.html').replace(/^((?:es\/|pt\/)?services)$/, '$1.html')), { headers: { 'Content-Type': 'text/html' } }) }
+    };
+    for (const [host, lang, expected] of [
+        ['elysiumdr.cr', 'en', 'Website development in Costa Rica'], ['elysiumdr.cr', 'pt', 'Criação de sites na Costa Rica'],
+        ['elysiumdr.pt', 'en', 'Website development in Portugal'], ['elysiumdr.pt', 'es', 'Desarrollo de páginas web en Portugal'],
+        ['elysiumdr.es', 'en', 'Website development in Spain'], ['elysiumdr.es', 'pt', 'Criação de sites em Espanha']
+    ]) {
+        const html = await (await worker.fetch(new Request(`https://${host}/__i18n?lang=${lang}&path=%2F`), files)).text();
+        assert.ok(html.includes(`>${expected}</h2>`), `${host} ${lang}`);
+        assert.doesNotMatch(html, /Website development across Europe|Desarrollo de páginas web en Europa|Criação de sites na Europa/, `${host} ${lang}`);
+        assert.equal((html.match(/id="regional-copy"/g) || []).length, 1, `${host} ${lang}`);
+        const services = await (await worker.fetch(new Request(`https://${host}/__i18n?lang=${lang}&path=%2Fservices`), files)).text();
+        assert.doesNotMatch(/<title>[^<]*<\/title>/.exec(services)[0], /Europ/, `${host} ${lang} services`);
+    }
+});
+
+test('los contratos y las notas internas no se publican', () => {
+    for (const list of ['.assetsignore', '.cloudflareignore', 'firebase.json']) {
+        const text = read(list);
+        for (const name of ['Estandares-y-contrato', 'changes.txt', 'README.txt']) assert.ok(text.includes(name), `${list}: falta ${name}`);
+    }
 });
 
 // ── Recursos versionados: un fichero inmutable no se edita en sitio ───────────
@@ -435,14 +650,15 @@ test('.com — Elysium Patrimonio vive solo en .eu, pero la biblioteca se sirve 
     assert.equal(library.location, null);
 });
 
-test('.com — su sitemap solo publica lo que .com debe indexar: sus páginas legales, en las tres carpetas', async () => {
+test('.com — su sitemap publica su portada, services y sus páginas legales, en las tres carpetas', async () => {
     const r = await call(`${COM}/sitemap.xml`);
     assert.equal(r.status, 200);
     assert.equal(r.asset, null);
     const locations = [...r.body.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
     // El resto de páginas declara como canónica la de .eu, .cr o .pt (`regional-seo.js`).
-    assert.deepEqual(locations.sort(), ['', 'es/', 'pt/'].flatMap(folder => [`${COM}/${folder}privacy`, `${COM}/${folder}terms`]).sort());
-    assert.doesNotMatch(r.body, /elysiumdr\.eu|\.txt<|onboarding|thank-you|_national|\/cr\//);
+    assert.deepEqual(locations.sort(), ['', 'es/', 'pt/'].flatMap(folder => [`${COM}/${folder}`, `${COM}/${folder}services`, `${COM}/${folder}privacy`, `${COM}/${folder}terms`]).sort());
+    assert.doesNotMatch(r.body, /<loc>https:\/\/elysiumdr\.eu|\.txt<|onboarding|thank-you|_national|\/cr\//);
+    assert.match(r.body, /<loc>https:\/\/elysiumdr\.com\/<\/loc>(?:<xhtml:link [^>]+\/>)*<xhtml:link rel="alternate" hreflang="es-CR" href="https:\/\/elysiumdr\.cr\/"\/>/);
     assert.match(r.body, /xmlns:xhtml="http:\/\/www\.w3\.org\/1999\/xhtml"/);
     assert.match(r.body, /<xhtml:link rel="alternate" hreflang="es-CR" href="https:\/\/elysiumdr\.com\/es\/privacy"\/>/);
     assert.match(r.body, /<xhtml:link rel="alternate" hreflang="x-default" href="https:\/\/elysiumdr\.com\/privacy"\/>/);

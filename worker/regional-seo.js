@@ -14,6 +14,14 @@
  * demás copias siguen sirviéndose igual a quien llega, pero declaran como
  * canónica la del dueño de su idioma, y todas llevan el mismo grupo hreflang.
  *
+ * Cambio del 29/12/2026: **en las páginas comerciales, cada región compite con la
+ * suya**. La portada y `services` llevan título, sección y datos propios de cada
+ * región (`scripts/regional/content.mjs`), así que ya no son copias. Quien busca
+ * en Costa Rica encuentra `.cr`; en Portugal, `.pt`; en España, `.es`; en el resto
+ * de Europa, `.eu`; y en cualquier otro país, `.com`, que hasta ahora no se
+ * indexaba. Todo lo demás (reseñas, casos, investigación…) sigue con la regla de
+ * arriba: es el mismo texto y Google solo quiere una copia.
+ *
  * Las páginas legales no entran: cada región cita su legislación, y apuntar la
  * política de privacidad de `.eu` a la de `.es` sería apuntar a otro texto
  * legal. Conservan su canónica propia.
@@ -25,11 +33,14 @@
 
 /** Páginas que existen en las nueve copias y se reparten por idioma. */
 export const SHARED_PAGES = Object.freeze([
-    '', 'about', 'case-moyra', 'case-pmorais', 'case-valtrix', 'contact',
-    'danielalonzzo', 'portfolio', 'prototype-moyra', 'prototype-pmorais',
+    '', 'about', 'case-pmorais', 'case-valtrix', 'contact',
+    'danielalonzzo', 'portfolio', 'prototype-pmorais',
     'prototype-valtrix', 'research', 'research/data-driven-sme-intelligence',
-    'research/ontology-research', 'review-aarias', 'review-pmorais', 'review-puravidapets', 'services'
+    'research/ontology-research', 'review-aarias', 'review-jmorales', 'review-pmorais', 'review-puravidapets', 'services'
 ]);
+
+/** De las anteriores, las comerciales: cada región indexa la suya. */
+export const REGIONAL_PAGES = Object.freeze(['', 'services']);
 
 /** Cada región tiene la suya: canónica propia. */
 export const LEGAL_PAGES = Object.freeze(['privacy', 'terms']);
@@ -64,6 +75,33 @@ export const LANGUAGE_OWNERS = Object.freeze([
 const OWNER_BY_GROUP = new Map(LANGUAGE_OWNERS);
 const DEFAULT_SITE = 'eu';
 
+/**
+ * hreflang no tiene «Unión Europea»: se nombra país a país. Son los veintisiete,
+ * más el resto del Espacio Económico Europeo, Suiza y el Reino Unido, que es a
+ * quienes el selector ya sugiere `.eu` (`regions.js`).
+ */
+const EUROPEAN_COUNTRIES = Object.freeze([
+    'AT', 'BE', 'BG', 'CH', 'CY', 'CZ', 'DE', 'DK', 'EE', 'ES', 'FI', 'FR', 'GB', 'GR', 'HR', 'HU',
+    'IE', 'IS', 'IT', 'LI', 'LT', 'LU', 'LV', 'MT', 'NL', 'NO', 'PL', 'PT', 'RO', 'SE', 'SI', 'SK'
+]);
+
+/**
+ * A quién enseña Google cada copia de una página comercial. Los idiomas sin país
+ * son de Global: es la respuesta para Estados Unidos, Canadá, México o Brasil.
+ */
+export const REGIONAL_OWNERS = Object.freeze([
+    ['es-CR', 'cr'],
+    ['es-ES', 'es'],
+    ['pt-PT', 'pt'],
+    ...EUROPEAN_COUNTRIES.map(country => [`en-${country}`, 'eu']),
+    ['en', 'com'],
+    ['es', 'com/es'],
+    ['pt', 'com/pt']
+]);
+const REGIONAL_DEFAULT_SITE = 'com';
+/** `.eu/es/` y `.eu/pt/` siguen siendo copias: para España y Portugal hay dominio. */
+const REGIONAL_COPIES = new Map([['eu/es', 'es'], ['eu/pt', 'pt']]);
+
 export function pageUrl(site, page) {
     const { base } = SITES[site];
     return page ? `${base}/${page}` : `${base}/`;
@@ -72,9 +110,10 @@ export function pageUrl(site, page) {
 /** El grupo hreflang de una página compartida, con `x-default`. */
 export function regionalAlternates(page) {
     if (!SHARED_PAGES.includes(page)) return null;
+    const regional = REGIONAL_PAGES.includes(page);
     return [
-        ...LANGUAGE_OWNERS.map(([hreflang, site]) => ({ hreflang, href: pageUrl(site, page) })),
-        { hreflang: 'x-default', href: pageUrl(DEFAULT_SITE, page) }
+        ...(regional ? REGIONAL_OWNERS : LANGUAGE_OWNERS).map(([hreflang, site]) => ({ hreflang, href: pageUrl(site, page) })),
+        { hreflang: 'x-default', href: pageUrl(regional ? REGIONAL_DEFAULT_SITE : DEFAULT_SITE, page) }
     ];
 }
 
@@ -82,6 +121,7 @@ export function regionalAlternates(page) {
 export function canonicalFor(site, page) {
     if (!SITES[site]) throw new Error(`Unknown site ${site}`);
     if (!SHARED_PAGES.includes(page)) return pageUrl(site, page);
+    if (REGIONAL_PAGES.includes(page)) return pageUrl(REGIONAL_COPIES.get(site) ?? site, page);
     return pageUrl(OWNER_BY_GROUP.get(SITES[site].group), page);
 }
 

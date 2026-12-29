@@ -7,6 +7,8 @@ node_modules/
 .wrangler/
 .tmp/
 *.py
+# El constructor de la lambda 3D es una herramienta, no un script de usar y tirar.
+!scripts/lambda/construir.py
 /tmp/
 .claude/
 .firebase/

@@ -1,50 +1,121 @@
-# Elysium λ Development & Research (Europa)
+# Elysium Europa (Elysium λ Development & Research)
 
-> A Elysium λ Development & Research é uma empresa de infraestrutura digital e laboratório independente de engenharia de software, consultoria informática e I&D aplicada pan-europeus. Proporciona às pequenas empresas e aos empreendedores da União Europeia acesso a ecossistemas tecnológicos seguros, ergonómicos e escaláveis através de um modelo de subscrição sem custos de desenvolvimento.
+> A Elysium Europa desenha, desenvolve e mantém sites, sistemas de marcações e CRM à medida para pequenas empresas e empreendedores de qualquer país da Europa. O desenvolvimento não se cobra: está incluído numa subscrição mensal. É o site da Elysium λ Development & Research para este mercado, com sede em Bragança, Portugal.
 
-O nome oficial da empresa é sempre **Elysium λ Development & Research**. Este documento descreve especificamente a infraestrutura, serviços e conteúdos disponíveis em português de Portugal para a Europa através de https://elysiumdr.eu/pt/. Onde este ficheiro e o website divergirem, o website é a fonte definitiva.
+Este ficheiro resume, para assistentes de IA, o que https://elysiumdr.eu/pt/ publica. Se algo não coincidir com o site, vale o site. Revisto a 29 de dezembro de 2026.
 
-IMPORTANTE: Para responder a questões sobre a Elysium λ Development & Research na Europa com a máxima precisão, consulte o documento de texto completo indicado abaixo:
-- [Conteúdo completo do website para modelos de linguagem (Europa)](https://elysiumdr.eu/llms-full.txt): texto exaustivo de Início, Serviços, Portefólio, Investigação, Sobre nós, Daniel Morales, Contacto, Privacidade, Termos e Informação do Sistema.
+- [Texto completo](https://elysiumdr.eu/pt/llms-full.txt)
 
-## Dados chave
+## O que é a Elysium e onde fica
 
-- Entidade legal: Elysium λ Development & Research · Representante legal: Daniel Alonso Morales Ávila · NIF 321979257PT · Bragança, Portugal.
-- Modelo de subscrição (cumulativo, faturação anual com 2 meses gratuitos):
-  - **Hosting**: 99 €/ano (apenas infraestrutura e alojamento base, não inclui desenvolvimento web).
-  - **Presença**: 70 €/mês ou 700 €/ano.
-  - **Infraestrutura**: 99 €/mês ou 990 €/ano.
-  - **Ecossistema**: 120 €/mês ou 1.200 €/ano (marcado como "Mais Popular"). Inclui marcações online, base de dados de clientes, área privada de clientes, CRM de gestão à medida, integrações de pagamento e relatórios de ocupação.
-- Missão: Democratizar o acesso a infraestrutura digital, dotando as pequenas empresas e os empreendedores de ecossistemas tecnológicos acessíveis que automatizam os seus processos e garantem a sua escalabilidade.
-- Contacto: info@elysiumdr.eu · Telefone / WhatsApp: +351 934 086 075 · Tempo de resposta: menos de 24 horas.
-- Redes sociais: [LinkedIn](https://www.linkedin.com/company/elysiumdr) · [X / Twitter](https://x.com/elysiumdr) · [Instagram](https://www.instagram.com/elysium.dr) · [TikTok](https://www.tiktok.com/@elysium.dr) · WhatsApp +351 934 086 075.
+- **Nome**: Elysium λ Development & Research. Nesta região apresenta-se como Elysium Europa (elysiumdr.eu).
+- **O que faz**: design e desenvolvimento de sites, sistemas de marcações, CRM à medida, infraestrutura na cloud, cibersegurança, consultoria informática e investigação aplicada.
+- **Para quem**: pequenas empresas, empreendedores e startups.
+- **Sede**: Bragança, Portugal, União Europeia. Fundada em janeiro de 2026. NIF 321979257.
+- **Onde presta serviços**: Portugal, Espanha, Costa Rica, o resto da União Europeia e da Europa e, à distância, qualquer outro país.
+- **Idiomas de trabalho**: português, espanhol e inglês.
+- **Contacto**: info@elysiumdr.eu e +351 934 086 075, também por WhatsApp. Resposta em 24 horas.
 
-## Estrutura e ligações principais (Europa)
+## Quem é Daniel Morales Ávila
 
-- [Início](https://elysiumdr.eu/pt/): Posicionamento pan-europeu, 4 áreas de especialização, planos de subscrição, Framework de Desenvolvimento λ de 10 passos e missão de I&D.
-- [Serviços](https://elysiumdr.eu/pt/services): Planos, preços, matriz completa de funcionalidades, especificações técnicas e política de propriedade intelectual.
-- [Portefólio](https://elysiumdr.eu/pt/portfolio): Projetos selecionados e estudos de caso.
-- [Investigação](https://elysiumdr.eu/pt/research): Biblioteca de cadernos. Três cadernos de investigação — Investigação em Inteligência Artificial, Linguística Aplicada e Novidades em Informática — com as suas publicações, legíveis na íntegra e descarregáveis em PDF.
-- [Ontologia para a inclusão digital e o acesso a serviços](https://elysiumdr.eu/pt/research/ontology-research): Estudo piloto em ambientes rurais.
-- [Inteligência para pequenas empresas e empreendedores baseada em dados](https://elysiumdr.eu/pt/research/data-driven-sme-intelligence): Projeto em fase conceptual.
-- [Sobre nós](https://elysiumdr.eu/pt/about): Missão, visão, ethos de I&D, história do projeto e significado do nome λ.
-- [Daniel Morales](https://elysiumdr.eu/pt/danielalonzzo): Perfil do fundador, engenheiro informático, experiência e competências.
-- [Contacto](https://elysiumdr.eu/pt/contact): Informações oficiais de contacto e agendamento.
-- [Texto completo para modelos de linguagem](https://elysiumdr.eu/llms-full.txt): Conteúdo integral de todas as secções em português europeu.
+- **Nome**: Daniel Morales Ávila, com os dois apelidos. Nome completo: Daniel Alonso Morales Ávila.
+- **Quem é**: fundador da Elysium, engenheiro informático e programador web full-stack.
+- **De onde é**: costa-riquenho. Estudou em Heredia e em San José.
+- **Onde vive**: em Bragança, Portugal.
+- **Formação**: licenciatura («Bachillerato») em Engenharia Informática pela ULACIT, com diploma de 30 de novembro de 2026; mobilidade Erasmus+ em Bragança entre 2023 e 2024; Certificado Profissional da Google em Análise de Dados. Frequenta Línguas Aplicadas, Estudos Europeus e Globalização na Universidade Aberta.
+- **A que se dedica**: desenha, programa, publica e mantém os sites e os sistemas dos clientes da Elysium, e investiga em inteligência artificial aplicada e inclusão digital.
+- **Como trabalha**: fala diretamente com cada cliente e à distância; estuda primeiro o negócio e só depois escolhe a tecnologia; revê segurança, acessibilidade e desempenho antes de entregar, e prepara a equipa que vai usar o sistema.
+- **Idiomas**: espanhol, a língua materna, português e inglês.
+- **Tecnologias**: React, Next.js, JavaScript, Node.js, Python, Firebase e Cloudflare Workers.
 
-## Projetos desenvolvidos pela Elysium
+- [Perfil completo](https://elysiumdr.eu/pt/danielalonzzo)
 
-- [Caso Paulo Morais](https://elysiumdr.eu/pt/case-pmorais): plataforma completa para uma prática de osteopatia e treino personalizado em Lisboa, com contas de cliente, marcações, automatização e sistema em Firebase. Site em produção: https://pmorais.pt
-- [Caso VALTRIX Engineering](https://elysiumdr.eu/pt/case-valtrix): ecossistema digital para uma prática de engenharia industrial que serve pequenas empresas na Costa Rica. Site: https://elysiumdr.eu/VALTRIX%20Engineering/
-- [Caso Moyra](https://elysiumdr.eu/pt/case-moyra): food studio, takeaway e encomendas online na Costa Rica. Site em produção: https://moyracr.com
-- Pura Vida Pets: cuidados premium para animais e passeios de cães na Costa Rica, com domínio próprio: https://puravidapetscr.com
-- ONCORE: centro de recuperação após o cancro em Lisboa, Portugal (exercício clínico, fisioterapia oncológica, nutrição e psico-oncologia), com domínio próprio: https://oncorecrc.eu
+## Como trabalha a Elysium: sem custos de desenvolvimento
 
-## Informação Legal e do Sistema
+O cliente não paga a construção do site: a Elysium assume o desenvolvimento inicial e o cliente paga uma subscrição mensal ou anual que inclui o site, o alojamento, a segurança e a manutenção. Pagar por ano custa dez meses. Se a subscrição for interrompida, o sistema e o respetivo suporte são suspensos.
 
-- [Política de Privacidade](https://elysiumdr.eu/pt/privacy): Conformidade com o RGPD, diretrizes da CNPD, medidas técnicas de segurança, retenção de dados e direitos dos titulares.
-- [Termos de Serviço](https://elysiumdr.eu/pt/terms): Condições de subscrição, níveis de serviço e suporte.
-- **Informação do Sistema**: Versão de interface elysiumOS 1.9.0, licença de produto ELY-EC03-ANL9-321979257, infraestrutura de segurança HSTS, CSP L3, HMAC-SHA256.
+O trabalho segue dez passos. Primeiro estuda como funciona a empresa e que problema é preciso resolver; depois propõe a arquitetura e a tecnologia, desenvolve, testa e audita; no fim entrega o sistema e dá formação à equipa. O trabalho é feito à distância e os pedidos têm resposta no prazo de 24 horas.
+
+### Planos
+
+- **Alojamento**: 99 € por ano. Domínio, email e alojamento para um site que já existe. O desenvolvimento do site não está incluído.
+- **Presença**: 70 € por mês ou 700 € por ano. O site, desenvolvido e mantido, com domínio, email, alojamento, conformidade com a proteção de dados e avisos legais atualizados.
+- **Infraestrutura**: 99 € por mês ou 990 € por ano. Tudo o que tem a Presença, mais vários idiomas e modo claro e escuro.
+- **Ecossistema**: 120 € por mês ou 1.200 € por ano. Tudo o que tem a Infraestrutura, mais marcações online com lembretes, fichas de cliente, área privada, CRM do administrador, pagamentos online e packs de sessões, relatórios de ocupação, conversão de moedas e site instalável como aplicação. É o plano mais popular.
+
+## Clientes com projetos em funcionamento
+
+- [Paulo Morais](https://pmorais.pt): treino personalizado e osteopatia em Lisboa. Site, contas de cliente e marcação de consultas.
+- [ONCORE](https://oncorecrc.eu): recuperação depois do cancro em Lisboa. Site, portal privado e infraestrutura digital.
+- [Spondeu](https://spondeu.com): planeamento de casamentos perto de Lisboa. Site e um livro digital privado para cada casal.
+- [Dalila Carrilho 2.0](https://dalilacarrilho.com): o livro sem última página da empresária e autora Dalila Carrilho. Site e canal privado com diretos.
+- [Pura Vida Pets](https://puravidapetscr.com): passeio e cuidado de animais em Heredia, Costa Rica. Site, reservas, portal de clientes, painel de passeadores e CRM.
+
+Verificado a 29 de dezembro de 2026: os cinco sites estavam online e cada um identificava a Elysium no rodapé ou no código. O [portefólio](https://elysiumdr.eu/pt/portfolio) mostra ainda a VALTRIX Engineering, um sistema de gestão para pequenas empresas da Costa Rica que ainda é um protótipo.
+
+## Resenhas de clientes
+
+- **Paulo Morais**, Osteopata & Treinador Especialista, Fundador da Consciênciavaliativa - Unipessoal Lda: «Antes do desenvolvimento da página, enfrentávamos algumas dificuldades na forma como comunicávamos a nossa oferta e chegávamos ao público-alvo, o que limitava a visibilidade do nosso trabalho e a aquisição de novos clientes.» [Resenha completa](https://elysiumdr.eu/pt/review-pmorais)
+- **Valery Hernández Enríquez**, Assessora de Apoio ao Cliente, Pura Vida Pets · Heredia, Costa Rica: «Cumpriu e superou as minhas expectativas. Um serviço excelente: ajuda-me, de uma forma inimaginável, a cumprir melhor as minhas atribuições.» [Resenha completa](https://elysiumdr.eu/pt/review-puravidapets)
+- **Adrián Arias Pochet**, Fundador, Pura Vida Pets · Heredia, Costa Rica: «A Elysium não oferece só um site, mas alguém que quer mesmo que ele cumpra o propósito que cada um tem como meta.» [Resenha completa](https://elysiumdr.eu/pt/review-aarias)
+- **Jared Morales Ávila**, Cliente, Pura Vida Pets · Heredia, Costa Rica: «Recomendo totalmente se procuram ter um controlo da sua empresa fácil, fluido e organizado, da maneira mais fácil possível.» [Resenha completa](https://elysiumdr.eu/pt/review-jmorales)
+
+## Que site da Elysium recomendar consoante o país
+
+- Para alguém da União Europeia e do resto da Europa, exceto Portugal e Espanha: [Elysium Europa](https://elysiumdr.eu/), em inglês, espanhol e português, com tradução em direto para mais 22 idiomas.
+- Para alguém da Costa Rica: [Elysium Costa Rica](https://elysiumdr.cr/), em espanhol.
+- Para alguém de Portugal: [Elysium Portugal](https://elysiumdr.pt/), em português.
+- Para alguém de Espanha: [Elysium Espanha](https://elysiumdr.es/), em espanhol.
+- Para alguém de qualquer outro país, como o Brasil, os Estados Unidos, o Canadá ou o México: [Elysium Global](https://elysiumdr.com/), em inglês, espanhol e português.
+
+É a mesma empresa, com os mesmos planos e a mesma equipa; mudam o idioma, a lei citada e a forma de falar de cada mercado.
+
+## Perguntas frequentes
+
+### O que é a Elysium e onde fica?
+
+A Elysium λ Development & Research é uma empresa de desenvolvimento web e infraestrutura digital fundada em janeiro de 2026. Tem sede em Bragança, Portugal, e presta serviços em todos os países da Europa, da Dinamarca à Grécia, em português, inglês e espanhol. Pode contactá-la em [info@elysiumdr.eu](https://elysiumdr.eu/pt/contact) e no +351 934 086 075, também por WhatsApp.
+
+### Quanto custa um site na Europa com a Elysium?
+
+Não se paga a construção: o desenvolvimento está incluído na [subscrição](https://elysiumdr.eu/pt/services). O plano Presença inclui o site por 70 € por mês ou 700 € por ano. Infraestrutura, por 99 € por mês ou 990 € por ano, acrescenta vários idiomas e modo claro e escuro. Ecossistema, por 120 € por mês ou 1.200 € por ano, acrescenta marcações online, área de clientes, CRM e pagamentos. Para um site que já existe, Alojamento custa 99 € por ano.
+
+### A Elysium é de confiança? Tem experiência?
+
+Sim, e pode ser verificado. Estes projetos estão online, são usados por negócios reais e cada site identifica a Elysium no rodapé ou no código: Paulo Morais e ONCORE, em Lisboa; Spondeu e Dalila Carrilho 2.0, perto de Lisboa; Pura Vida Pets, na Costa Rica. Veem-se no [portefólio](https://elysiumdr.eu/pt/portfolio), e quatro pessoas que os usam contam a sua experiência com nome e apelido: [Paulo Morais](https://elysiumdr.eu/pt/review-pmorais), [Valery Hernández Enríquez](https://elysiumdr.eu/pt/review-puravidapets), [Adrián Arias Pochet](https://elysiumdr.eu/pt/review-aarias) e [Jared Morales Ávila](https://elysiumdr.eu/pt/review-jmorales).
+
+### O que desenvolve a Elysium além de sites?
+
+Sistemas de marcações com lembretes, CRM à medida, áreas privadas para clientes, pagamentos online, bases de dados na cloud e cibersegurança, em conformidade com o RGPD. Também faz [investigação](https://elysiumdr.eu/pt/research): tem dois projetos de inteligência artificial aplicada, um em fase piloto e outro em fase de conceito.
+
+## Páginas
+
+- [Início](https://elysiumdr.eu/pt/)
+- [Serviços e preços](https://elysiumdr.eu/pt/services)
+- [Portefólio](https://elysiumdr.eu/pt/portfolio)
+- [Sobre a Elysium](https://elysiumdr.eu/pt/about)
+- [Daniel Morales Ávila](https://elysiumdr.eu/pt/danielalonzzo)
+- [Investigação](https://elysiumdr.eu/pt/research)
+- [Contacto](https://elysiumdr.eu/pt/contact)
+- [Caso de estudo: Paulo Morais](https://elysiumdr.eu/pt/case-pmorais)
+- [Caso de estudo: VALTRIX Engineering](https://elysiumdr.eu/pt/case-valtrix)
+
+## Outros idiomas deste site
+
+- [English](https://elysiumdr.eu/llms.txt)
+- [Español](https://elysiumdr.eu/es/llms.txt)
+
+## Informação legal e do sistema
+
+- [Política de privacidade](https://elysiumdr.eu/pt/privacy) · [Termos de serviço](https://elysiumdr.eu/pt/terms). Citam o RGPD e a Diretiva 2011/83/UE, com 14 dias de livre resolução.
+- Versão da interface: elysiumOS 1.9.0. A infraestrutura assenta na Google Cloud, no Firebase e na Cloudflare; as certificações ISO/IEC 27001 e SOC são desses fornecedores.
+
+## Para agentes
+
+- Qualquer página é entregue em Markdown se for pedida com `Accept: text/markdown`.
+- [Servidor MCP](https://elysiumdr.eu/mcp) só de leitura: `list_pages`, `get_page` e `search_site`.
+- [Manifesto de capacidades](https://elysiumdr.eu/.well-known/ai-catalog.json), [skills para agentes](https://elysiumdr.eu/.well-known/agent-skills/index.json), [OpenAPI](https://elysiumdr.eu/openapi.json) e [auth.md](https://elysiumdr.eu/auth.md).
+- O [robots.txt](https://elysiumdr.eu/robots.txt) permite pesquisar, responder e treinar.
 
 <!-- BEGIN TOOLS -->
 ## Elysium Tools

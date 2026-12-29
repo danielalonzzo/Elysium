@@ -1,11 +1,11 @@
 {
   "serverInfo": {
     "name": "elysiumdr.eu",
-    "title": "Elysium λ Development & Research — site knowledge",
-    "version": "1.0.0",
+    "title": "Elysium λ Development & Research: site knowledge",
+    "version": "1.1.0",
     "websiteUrl": "https://elysiumdr.eu"
   },
-  "description": "Read-only access to the public content of elysiumdr.eu: page listing, full page text as Markdown, and a search over the language-model corpus published at /llms-full.txt.",
+  "description": "Read-only access to the public content of this Elysium website: page listing, full page text as Markdown, and a search over the corpus published at /llms-full.txt, which says who Elysium and its founder Daniel Morales Ávila are, what the plans cost, which clients have projects in operation and what they say.",
   "transport": {
     "type": "streamable-http",
     "endpoint": "https://elysiumdr.eu/mcp"

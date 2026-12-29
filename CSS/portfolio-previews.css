@@ -1,21 +1,48 @@
-#portfolio-grid .project-image-wrapper {
+/* Tarjetas de proyecto del portafolio y de los prototipos del CRM.
+ *
+ * La miniatura es siempre una captura (`scripts/build-previews.mjs`), en móvil y
+ * en escritorio. No se vuelve a incrustar la web: con siete a la vez, la página
+ * ocupaba cuatro veces más memoria y en el móvil se bloqueaba. */
+.project-grid-preview .project-image-wrapper {
     height: auto;
     aspect-ratio: 16 / 10;
 }
 
-#portfolio-grid .browser-mockup iframe {
+.project-grid-preview .browser-mockup .mobile-preview {
     display: block;
-    width: 1440px;
-    height: 900px;
-    transform: scale(var(--portfolio-preview-scale, 0.25));
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    border-radius: 0;
 }
 
-@supports (transform: scale(calc(100cqw / 1440px))) {
-    #portfolio-grid .browser-mockup {
-        container-type: inline-size;
+.ios-filter-capsule .ios-segment {
+    white-space: nowrap;
+}
+
+/* En pantallas estrechas la cápsula de filtros se desplaza: centrada, la del CRM
+   (cinco filtros) se salía por los dos lados y no se llegaba al buscador. */
+@media (max-width: 768px) {
+    .ios-filter-container {
+        justify-content: flex-start;
+        overflow-x: auto;
+        scrollbar-width: none;
+        padding-block: 12px;
+        margin-top: -12px;
     }
 
-    #portfolio-grid .browser-mockup iframe {
-        transform: scale(calc(100cqw / 1440px));
+    .ios-filter-container::-webkit-scrollbar {
+        display: none;
+    }
+
+    .ios-filter-capsule {
+        flex: none;
+        margin-inline: auto;
+        box-shadow: none;
+    }
+
+    .ios-filter-capsule .ios-segment {
+        padding-inline: 12px;
     }
 }

@@ -3378,6 +3378,8 @@ document.addEventListener('DOMContentLoaded', () => {
         item.addEventListener('click', () => navigateTo(item.dataset.target));
     });
 
+    initPrototypeFilter();
+
     // "View all" links inside overview panels
     document.querySelectorAll('[data-target-nav]').forEach(link => {
         link.addEventListener('click', () => navigateTo(link.dataset.targetNav));
@@ -3397,6 +3399,55 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 });
+
+/**
+ * Search and category filter of the Prototypes section. The capsule is the same
+ * as the public portfolio's, whose logic lives in main.js, which the CRM does
+ * not load.
+ */
+function initPrototypeFilter() {
+    const cards = [...document.querySelectorAll('#prototype-grid .project-card')];
+    const segments = [...document.querySelectorAll('#ios-segmented-control-proto .ios-segment')];
+    const slider = document.getElementById('ios-segment-slider-proto');
+    const search = document.getElementById('prototype-search');
+    const searchWrapper = document.getElementById('ios-search-wrapper-proto');
+    if (!cards.length || !segments.length) return;
+
+    const fold = text => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    const active = () => segments.find(segment => segment.classList.contains('active')) || segments[0];
+
+    const moveSlider = () => {
+        if (!slider || !active().offsetWidth) return;
+        slider.style.width = `${active().offsetWidth}px`;
+        slider.style.transform = `translateX(${active().offsetLeft}px)`;
+    };
+    const apply = () => {
+        const query = fold(search?.value.trim() || '');
+        const category = active().dataset.filter;
+        cards.forEach(card => {
+            const matches = category === 'all' || card.dataset.category === category;
+            card.style.display = matches && fold(card.textContent).includes(query) ? '' : 'none';
+        });
+    };
+
+    segments.forEach(segment => segment.addEventListener('click', () => {
+        segments.forEach(other => other.classList.toggle('active', other === segment));
+        moveSlider();
+        apply();
+    }));
+    search?.addEventListener('input', apply);
+    searchWrapper?.querySelector('.ios-icon')?.addEventListener('click', () => {
+        searchWrapper.classList.add('expanded');
+        search?.focus();
+    });
+    search?.addEventListener('blur', () => {
+        if (!search.value.trim()) searchWrapper?.classList.remove('expanded');
+    });
+    // The section starts hidden and its labels change with the language: the
+    // slider is measured whenever the capsule gets a size.
+    const control = document.getElementById('ios-segmented-control-proto');
+    if (control && 'ResizeObserver' in window) new ResizeObserver(moveSlider).observe(control);
+}
 
 /**
  * Switches the CRM to one of the sidebar sections. Also the way out of the

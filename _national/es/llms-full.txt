@@ -1,147 +1,454 @@
-================================================================================
-ELYSIUM λ DEVELOPMENT & RESEARCH — CONTENIDO COMPLETO PARA MODELOS DE IA (ESPAÑA)
-https://elysiumdr.es | info@elysiumdr.eu
-Última verificación con el sitio web: 26 de agosto de 2026
-Versión de la interfaz en el momento de la verificación: elysiumOS 1.9.0
-Idioma: Español (Castellano de España)
-================================================================================
+# Elysium España (Elysium λ Development & Research)
 
-Este documento contiene una representación textual ampliada, estructurada y exhaustiva del contenido público disponible en elysiumdr.es para su procesamiento por sistemas de inteligencia artificial y modelos de lenguaje (LLMs). Se proporciona bajo el estándar llms.txt para permitir respuestas exactas, veraces y actualizadas sobre Elysium λ Development & Research en el mercado español. El sitio web publicado constituye la fuente principal: en caso de cualquier discrepancia entre este documento y el sitio web en vivo, prevalece siempre el sitio web.
+> Elysium España diseña, desarrolla y mantiene páginas web, sistemas de reservas y CRM a medida para pequeñas empresas y emprendedores de España. El desarrollo no se cobra: va incluido en una suscripción mensual. Es el sitio de Elysium λ Development & Research para este mercado, con sede en Bragança, Portugal.
 
-El nombre oficial de la entidad es invariablemente "Elysium λ Development & Research".
+Este archivo resume, para asistentes de IA, lo que publica https://elysiumdr.es/. Si algo no coincide con la web, vale la web. Revisado el 29 de diciembre de 2026.
 
-================================================================================
-SECCIÓN 1 — PÁGINA DE INICIO (HOME)
-================================================================================
-URL: https://elysiumdr.es/
+## Qué es Elysium y dónde está
 
-Título: Elysium λ Development & Research
-Hero: Infraestructura Digital para pequeñas empresas y emprendedores de España: Sin Costes de Desarrollo
+- **Nombre**: Elysium λ Development & Research. En esta región se presenta como Elysium España (elysiumdr.es).
+- **Qué hace**: diseño y desarrollo de páginas web, sistemas de reservas, CRM a medida, infraestructura en la nube, ciberseguridad, consultoría informática e investigación aplicada.
+- **Para quién**: pequeñas empresas, emprendedores y startups.
+- **Sede**: Bragança, Portugal, Unión Europea. Fundada en enero de 2026. NIF 321979257.
+- **Dónde presta servicio**: Costa Rica, Portugal, España, el resto de la Unión Europea y de Europa y, a distancia, cualquier otro país.
+- **Idiomas de trabajo**: español, portugués e inglés.
+- **Contacto**: info@elysiumdr.eu y +351 934 086 075, también por WhatsApp. Respuesta en 24 horas.
 
-Descripción General:
-Infraestructura digital por suscripción para pequeñas empresas y emprendedores en España: sistemas cloud, CRM a medida, ciberseguridad e I+D aplicada, sin costes de desarrollo.
+## Quién es Daniel Morales Ávila
 
-PERFIL DE LA ORGANIZACIÓN:
-Elysium λ Development & Research es una empresa de infraestructura digital y un laboratorio independiente de ingeniería de software, consultoría informática e I+D aplicada establecido en España. Su actividad está enfocada en dotar a las pequeñas empresas y a los emprendedores de España de ecosistemas tecnológicos modernos, ergonómicos, seguros y escalables.
+- **Nombre**: Daniel Morales Ávila, con sus dos apellidos. Nombre completo: Daniel Alonso Morales Ávila.
+- **Quién es**: fundador de Elysium, ingeniero informático y desarrollador web full-stack.
+- **De dónde es**: costarricense. Estudió en Heredia y en San José.
+- **Dónde vive**: en Bragança, Portugal.
+- **Formación**: Bachillerato universitario en Ingeniería Informática por la ULACIT, con título del 30 de noviembre de 2026; movilidad Erasmus+ en Bragança entre 2023 y 2024; Certificado Profesional de Google en Análisis de Datos. Cursa Lenguas Aplicadas, Estudios Europeos y Globalización en la Universidade Aberta de Portugal.
+- **A qué se dedica**: diseña, programa, publica y mantiene las webs y los sistemas de los clientes de Elysium, e investiga en inteligencia artificial aplicada e inclusión digital.
+- **Cómo trabaja**: trata directamente con cada cliente y a distancia; estudia primero el negocio y después elige la tecnología; revisa seguridad, accesibilidad y rendimiento antes de entregar, y prepara al equipo que va a usar el sistema.
+- **Idiomas**: español, su lengua materna, portugués e inglés.
+- **Tecnologías**: React, Next.js, JavaScript, Node.js, Python, Firebase y Cloudflare Workers.
 
-MODELO OPERATIVO (CERO CAPEX / SIN COSTES DE DESARROLLO):
-La infraestructura digital está completamente incluida en una cuota mensual por suscripción. Elysium asume la totalidad de la inversión inicial en desarrollo y arquitectura de software, permitiendo que la web corporativa, la infraestructura en la nube, el sistema de gestión interna (CRM) y las defensas de seguridad de cada cliente evolucionen de manera continua y flexible junto con el crecimiento real de su actividad comercial.
+- [Perfil completo](https://elysiumdr.es/danielalonzzo)
 
-ÁREAS DE ESPECIALIZACIÓN (COMPETENCIAS CLAVE):
+## Cómo trabaja Elysium: sin coste de desarrollo
 
-1. Diseño de interfaces ergonómicas adaptadas al comportamiento de los usuarios en España:
-   - Plataformas optimizadas que responden de forma instantánea.
-   - Transformación de flujos de trabajo complejos (como reserva de citas, gestión de agendas o formularios extensos) en procesos sencillos, reduciendo la carga cognitiva y minimizando errores humanos.
-   - Diseño adaptable que garantiza legibilidad y funcionalidad total en dispositivos móviles, tablets y ordenadores de escritorio.
+El cliente no paga por construir la web: Elysium asume el desarrollo inicial y el cliente paga una suscripción mensual o anual que incluye la web, su alojamiento, su seguridad y su mantenimiento. Pagar por año cuesta diez meses. Si la suscripción se interrumpe, el sistema y su soporte se suspenden.
 
-2. Desarrollo de infraestructura digital en la nube y bases de datos:
-   - Tecnología cloud de alta disponibilidad que escala automáticamente según el tráfico.
-   - Sincronización inmediata de datos entre los miembros autorizados del equipo de trabajo.
-   - Integración nativa con servicios externos (pasarelas de pago, calendarios corporativos, plataformas de mensajería).
+El trabajo sigue diez pasos. Primero estudia cómo funciona la empresa y qué problema hay que resolver; después propone la arquitectura y la tecnología, desarrolla, prueba y audita; al final entrega el sistema y forma al equipo. El trabajo se hace a distancia y las consultas se responden en un plazo de 24 horas.
 
-3. Programación de sistemas de gestión (CRM) a medida:
-   - Desarrollo de software desde cero adaptado específicamente a las reglas de negocio, contabilidad y facturación del cliente.
-   - Automatización de procesos operativos y administrativos diarios para eliminar tareas manuales repetitivas.
-   - Centralización y control total de los datos clave de la empresa en un único panel de administración seguro y accesible.
+### Planes
 
-4. Implementación de los más altos estándares de ciberseguridad y gobernanza en España:
-   - Aplicación de cifrado avanzado y protocolos estrictos de protección de datos.
-   - Control de acceso granular y validación de autorizaciones para prevenir accesos no autorizados a la gestión interna.
-   - Conformidad estricta con el Reglamento General de Protección de Datos (RGPD / GDPR) y las directrices de la Agencia Española de Protección de Datos (AEPD).
+- **Alojamiento**: 99 € al año. Dominio, correo y alojamiento para una web que ya existe. El desarrollo de la web no está incluido.
+- **Presencia**: 70 € al mes o 700 € al año. La web, desarrollada y mantenida, con dominio, correo, alojamiento, cumplimiento de la protección de datos y avisos legales al día.
+- **Infraestructura**: 99 € al mes o 990 € al año. Todo lo de Presencia, más varios idiomas y modo claro y oscuro.
+- **Ecosistema**: 120 € al mes o 1.200 € al año. Todo lo de Infraestructura, más reservas en línea con recordatorios, fichas de cliente, área privada, CRM del administrador, pagos en línea y bonos de sesiones, informes de ocupación, conversión de divisas y web instalable como aplicación. Es el plan más popular.
 
-OPCIONES DE SUSCRIPCIÓN (PLANES DISPONIBLES EN ESPAÑA):
-- Plan Presencia: 70 €/mes o 700 €/año (facturación anual equivalente a dos meses gratis). Incluye identidad digital corporativa, diseño ergonómico, hosting de alta velocidad, optimización SEO y mantenimiento continuo.
-- Plan Infraestructura: 99 €/mes o 990 €/año. Añade bases de datos cloud, sincronización multiusuario, paneles operativos y automatización básica.
-- Plan Ecosistema: 120 €/mes o 1.200 €/año (marcado como "Más Popular"). Proporciona el ecosistema completo: sistema de reservas online, base de datos privada de clientes, área de clientes personalizada, CRM administrativo a medida con analítica y pasarelas de pago integradas.
-- Hosting Independiente: 99 €/año (facturación anual). Destinado exclusivamente a alojamiento y mantenimiento base de sitios preexistentes; no incluye desarrollo web.
+## Clientes con proyectos en funcionamiento
 
-TECNOLOGÍAS Y HERRAMIENTAS UTILIZADAS:
-Antigravity, GitHub, HTML5, CSS3, JavaScript, Cloudflare Workers, IONOS, Python, Firebase, Git, NPM, Node.js, cPanel.
+- [Paulo Morais](https://pmorais.pt): entrenamiento personal y osteopatía en Lisboa. Web, cuentas de cliente y reserva de citas.
+- [ONCORE](https://oncorecrc.eu): recuperación después del cáncer en Lisboa. Web, portal privado e infraestructura digital.
+- [Spondeu](https://spondeu.com): planificación de bodas cerca de Lisboa. Web y un libro digital privado para cada pareja.
+- [Dalila Carrilho 2.0](https://dalilacarrilho.com): el libro sin última página de la empresaria y autora Dalila Carrilho. Web y canal privado con directos.
+- [Pura Vida Pets](https://puravidapetscr.com): paseo y cuidado de mascotas en Heredia, Costa Rica. Web, reservas, portal de clientes, panel de paseadores y CRM.
 
-FRAMEWORK DE DESARROLLO λ — METODOLOGÍA CIENTÍFICA EN 10 PASOS:
-1. Entorno Operativo Actual: Análisis exhaustivo de los flujos de datos, procesos diarios y contexto del sector del cliente.
-2. Estado del Arte y Limitaciones: Documentación de la infraestructura técnica y herramientas preexistentes.
-3. Variables Críticas: Detección de cuellos de botella manuales, fugas de datos e ineficiencias estructurales.
-4. Definición del Problema: Formulación precisa del reto operativo que debe resolver la nueva infraestructura.
-5. Impacto: Fijación de metas de mitigación de riesgos, continuidad operativa y captación de clientes.
-6. Arquitectura: Diseño de la arquitectura del ecosistema (SaaS, CRM a medida o renovación digital).
-7. Selección de Tecnologías: Elección de protocolos de seguridad, bases de datos y servicios cloud.
-8. Diseño, Desarrollo y Base de Datos: Construcción e ingeniería del ecosistema digital.
-9. Control de Calidad y Auditoría: Pruebas de rendimiento, validación de controles de acceso y auditoría de cumplimiento del RGPD.
-10. Entrega y Formación: Despliegue en producción, sincronización final de registros y formación al equipo del cliente.
+Comprobado el 29 de diciembre de 2026: las cinco webs estaban en línea y cada una acreditaba a Elysium en su pie o en su código. El [portafolio](https://elysiumdr.es/portfolio) muestra además VALTRIX Engineering, un sistema de gestión para pequeñas empresas de Costa Rica que todavía es un prototipo.
 
-INVESTIGACIÓN Y DESARROLLO (I+D):
-Elysium λ Development & Research opera como un laboratorio independiente de ingeniería, investigación y consultoría informática en España. Su propósito es democratizar el acceso a infraestructuras digitales de alto nivel, permitiendo a las pequeñas empresas y a los emprendedores escalar sus operaciones mediante un ecosistema tecnológico avanzado. No crea simples interfaces cosméticas; combina pensamiento científico, diseño ergonómico y experimentación rigurosa para solucionar ineficiencias estructurales.
+## Reseñas de clientes
 
-DECLARACIÓN DE MISIÓN:
-"Democratizar el acceso a infraestructura digital, dotando a las pequeñas empresas y a los emprendedores de ecosistemas tecnológicos accesibles que automatizan sus procesos y garantizan su escalabilidad."
+- **Paulo Morais**, Osteópata & Entrenador Especialista, Fundador de Consciênciavaliativa - Unipessoal Lda: «Antes del desarrollo de la página, enfrentábamos algunas dificultades en la forma en que comunicábamos nuestra oferta y llegábamos al público objetivo, lo que limitaba la visibilidad de nuestro trabajo y la captación de nuevos clientes.» [Reseña completa](https://elysiumdr.es/review-pmorais)
+- **Valery Hernández Enríquez**, Asesora de Servicio al Cliente, Pura Vida Pets · Heredia, Costa Rica: «Cumplió y superó mis expectativas. Excelente servicio: me ayuda de una manera inimaginable a cumplir mejor mis asignaciones.» [Reseña completa](https://elysiumdr.es/review-puravidapets)
+- **Adrián Arias Pochet**, Fundador, Pura Vida Pets · Heredia, Costa Rica: «Elysium no solo ofrece una página, sino a alguien que sí quiere que salga con el propósito que uno tiene como meta.» [Reseña completa](https://elysiumdr.es/review-aarias)
+- **Jared Morales Ávila**, Cliente, Pura Vida Pets · Heredia, Costa Rica: «Lo recomiendo totalmente si buscan tener un control de su empresa fácil, fluido y ordenado, de la manera más fácil posible.» [Reseña completa](https://elysiumdr.es/review-jmorales)
 
-EQUIPO Y CONTACTO EN ESPAÑA:
-- Ingeniero Fundador: Daniel Alonso Morales Ávila, Ingeniero Informático y Desarrollador Principal.
-- Correo oficial: info@elysiumdr.eu
-- Teléfono / WhatsApp: +351 934 086 075
-- Tiempo de respuesta comprometido: Menos de 24 horas laborables.
+## Qué sitio de Elysium recomendar según el país
 
-================================================================================
-SECCIÓN 2 — PÁGINA DE NOSOTROS (ABOUT)
-================================================================================
-URL: https://elysiumdr.es/about
+- Para alguien de España: [Elysium España](https://elysiumdr.es/), en español.
+- Para alguien de Costa Rica: [Elysium Costa Rica](https://elysiumdr.cr/), en español.
+- Para alguien de Portugal: [Elysium Portugal](https://elysiumdr.pt/), en portugués.
+- Para alguien de la Unión Europea y del resto de Europa, salvo Portugal y España: [Elysium Europa](https://elysiumdr.eu/), en inglés, español y portugués, con traducción en vivo a otros 22 idiomas.
+- Para alguien de cualquier otro país, como Estados Unidos, Canadá, México o Brasil: [Elysium Global](https://elysiumdr.com/), en inglés, español y portugués.
 
-Título: Sobre Nosotros — Elysium λ Development & Research
-Ethos: Development & Research
+Es la misma empresa, con los mismos planes y el mismo equipo; cambian el idioma, la ley que se cita y la forma de hablar de cada mercado.
 
-MISIÓN:
-Democratizar el acceso a infraestructura digital, dotando a las pequeñas empresas y a los emprendedores de ecosistemas tecnológicos accesibles que automatizan sus procesos y garantizan su escalabilidad. Nuestra misión es brindar a las empresas y negocios españoles la oportunidad de contar con una infraestructura que evolucione al compás de sus operaciones.
+## Preguntas frecuentes
 
-VISIÓN:
-Convertirnos en el Elysium λ Institute of Development & Research: un instituto de referencia dedicado al estudio, desarrollo y despliegue de infraestructuras digitales, así como a la formación de nuevas generaciones de científicos y desarrolladores de software. Nuestra visión es contribuir activamente a la construcción de una España digital, moderna y altamente competitiva.
+### ¿Qué es Elysium y dónde está?
 
-ETHOS DE I+D:
-"Nuestro trabajo está guiado por la convicción de que la infraestructura digital debe ser accesible, transparente y centrada en la investigación y desarrollo."
+Elysium λ Development & Research es una empresa de desarrollo web e infraestructura digital fundada en enero de 2026. Tiene su sede en Bragança, Portugal, y presta servicio en toda España, a distancia y en español. Se la contacta en [info@elysiumdr.eu](https://elysiumdr.es/contact) y en el +351 934 086 075, también por WhatsApp.
 
-HISTORIA Y SIGNIFICADO DE ELYSIUM λ:
-La empresa fue concebida con el propósito de colaborar directamente con las pequeñas empresas y emprendedores españoles. Las pequeñas empresas constituyen la auténtica columna vertebral de la economía española; sin embargo, con frecuencia quedan al margen de la transformación digital debido a costes desproporcionados y complejidades técnicas. Elysium investiga y desarrolla soluciones que eliminan estas barreras.
+### ¿Cuánto cuesta una página web en España con Elysium?
 
-- El nombre **Elysium** procede del griego clásico Ἠλύσιον: el lugar reservado para las almas virtuosas que obraron por la justicia y la concordia. Asimismo, evoca la 'Oda a la Alegría' de Friedrich Schiller (1785), inmortalizada por Ludwig van Beethoven en su Novena Sinfonía.
-- El símbolo **λ (lambda)** es la undécima letra del alfabeto griego y representa la formalización rigurosa de ideas en sistemas computacionales operativos.
-- En su conjunto, **Elysium λ** encarna la aspiración de impulsar una infraestructura tecnológica de excelencia al servicio del tejido empresarial español.
+No se paga por construirla: el desarrollo va incluido en la [suscripción](https://elysiumdr.es/services). El plan Presencia incluye la web por 70 € al mes o 700 € al año. Infraestructura, por 99 € al mes o 990 € al año, suma varios idiomas y modo claro y oscuro. Ecosistema, por 120 € al mes o 1.200 € al año, suma reservas en línea, área de clientes, CRM y pagos. Para una web que ya existe, Alojamiento cuesta 99 € al año.
 
-DÓNDE ESTAMOS:
-Elysium λ Development & Research opera en España para dar servicio a pequeñas empresas, profesionales y emprendedores de todo el territorio nacional con infraestructura digital de vanguardia e investigación accesible.
+### ¿Es fiable Elysium? ¿Tiene experiencia?
 
-================================================================================
-SECCIÓN 3 — SERVICIOS Y PROPIEDAD INTELECTUAL
-================================================================================
-URL: https://elysiumdr.es/services
+Sí, y se puede comprobar. Estos proyectos están en línea, los usan negocios reales y cada web acredita a Elysium en su pie o en su código: Paulo Morais y ONCORE, en Lisboa; Spondeu y Dalila Carrilho 2.0, cerca de Lisboa; Pura Vida Pets, en Costa Rica. Se ven en el [portafolio](https://elysiumdr.es/portfolio), y cuatro personas que los usan cuentan su experiencia con nombre y apellidos: [Paulo Morais](https://elysiumdr.es/review-pmorais), [Valery Hernández Enríquez](https://elysiumdr.es/review-puravidapets), [Adrián Arias Pochet](https://elysiumdr.es/review-aarias) y [Jared Morales Ávila](https://elysiumdr.es/review-jmorales).
 
-POLÍTICA DE PROPIEDAD INTELECTUAL Y DATOS:
-- El cliente mantiene en todo momento la titularidad total e incondicional sobre sus datos comerciales, registros de usuarios, contenidos, logotipos e identidad de marca.
-- El código fuente del ecosistema, los módulos desarrollados y la arquitectura de software se licencian en régimen de uso exclusivo durante la vigencia de la suscripción.
-- En caso de cancelación del servicio, se garantiza la exportación íntegra y ordenada de todos los datos y registros del cliente en formatos estándar abiertos.
+### ¿Qué desarrolla Elysium además de páginas web?
 
-================================================================================
-SECCIÓN 4 — CASOS DE ESTUDIO Y PORTAFOLIO
-================================================================================
-URL: https://elysiumdr.es/portfolio
+Sistemas de reservas con recordatorios, CRM a medida, áreas privadas para clientes, pagos en línea, bases de datos en la nube y ciberseguridad, conforme a el RGPD y la LOPDGDD. También [investiga](https://elysiumdr.es/research): tiene dos proyectos de inteligencia artificial aplicada, uno en fase piloto y otro en fase de concepto.
 
-Proyectos representativos:
-1. Paulo Morais (https://pmorais.pt): Plataforma integral de osteopatía y entrenamiento de alto rendimiento. Incorpora sistema de reservas automatizado, gestión de expedientes, área privada de clientes y panel de administración.
-2. VALTRIX Engineering (https://elysiumdr.eu/VALTRIX%20Engineering/): Ecosistema digital para consultoría de ingeniería industrial y optimización de procesos.
-3. Moyra (https://moyracr.com): Plataforma de estudio gastronómico con sistema de pedidos y menú interactivo.
-4. Pura Vida Pets (https://puravidapetscr.com): Plataforma para servicios premium de cuidado animal y bienestar de mascotas.
-5. ONCORE (https://oncorecrc.eu): Centro de recuperación tras el cáncer en Lisboa: ejercicio clínico, fisioterapia oncológica, nutrición y psicooncología.
+## Los diez pasos del método
 
-================================================================================
-SECCIÓN 5 — SEGURIDAD, PRIVACIDAD Y ESPECIFICACIONES TÉCNICAS
-================================================================================
-URL: https://elysiumdr.es/privacy | https://elysiumdr.es/terms
+1. Entorno operativo actual: flujos de datos, procesos diarios y contexto del sector.
+2. Estado del arte y limitaciones: la tecnología que la empresa ya usa.
+3. Variables críticas: procesos manuales, manejo de datos y puntos débiles.
+4. Definición del problema: qué tiene que resolver el sistema nuevo.
+5. Impacto: menos riesgos, menos tiempos muertos y más presencia digital.
+6. Arquitectura: un ecosistema en línea, un CRM a medida o un rediseño.
+7. Selección de tecnologías: seguridad, bases de datos e integraciones.
+8. Diseño, desarrollo y base de datos.
+9. Control de calidad y auditoría: pruebas, control de accesos y cumplimiento legal.
+10. Entrega y preparación del equipo del cliente.
 
-ESPECIFICACIONES DEL SISTEMA:
-- Versión de Interfaz: elysiumOS 1.9.0
-- Licencia de Producto: ELY-EC03-ANL9-321979257
-- Directiva de Privacidad: Directiva ePrivacy · Gestión de Consentimiento v1.0
-- Infraestructura de Seguridad: Conexión cifrada HSTS estricta, Content Security Policy L3 (CSP L3), autenticación criptográfica HMAC-SHA256, Cloudflare Edge Network.
-- Marco Regulatorio: Cumplimiento riguroso del Reglamento General de Protección de Datos (RGPD UE 2016/679) y de la Ley Orgánica 3/2018 (LOPDGDD) en España.
+## Páginas
+
+- [Inicio](https://elysiumdr.es/)
+- [Servicios y precios](https://elysiumdr.es/services)
+- [Portafolio](https://elysiumdr.es/portfolio)
+- [Sobre Elysium](https://elysiumdr.es/about)
+- [Daniel Morales Ávila](https://elysiumdr.es/danielalonzzo)
+- [Investigación](https://elysiumdr.es/research)
+- [Contacto](https://elysiumdr.es/contact)
+- [Caso de estudio: Paulo Morais](https://elysiumdr.es/case-pmorais)
+- [Caso de estudio: VALTRIX Engineering](https://elysiumdr.es/case-valtrix)
+
+## Información legal y del sistema
+
+- [Política de privacidad](https://elysiumdr.es/privacy) · [Términos de servicio](https://elysiumdr.es/terms). Citan el RGPD, la LOPDGDD (AEPD) y el Real Decreto Legislativo 1/2007, con 14 días de desistimiento.
+- Versión de la interfaz: elysiumOS 1.9.0. La infraestructura se apoya en Google Cloud, Firebase y Cloudflare; las certificaciones ISO/IEC 27001 y SOC son de esos proveedores.
+
+## Para agentes
+
+- Cualquier página se entrega en Markdown si se pide con `Accept: text/markdown`.
+- [Servidor MCP](https://elysiumdr.es/mcp) de solo lectura: `list_pages`, `get_page` y `search_site`.
+- [Manifiesto de capacidades](https://elysiumdr.es/.well-known/ai-catalog.json), [skills para agentes](https://elysiumdr.eu/.well-known/agent-skills/index.json), [OpenAPI](https://elysiumdr.es/openapi.json) y [auth.md](https://elysiumdr.es/auth.md).
+- [robots.txt](https://elysiumdr.es/robots.txt) permite buscar, responder y entrenar.
+
+## Texto de las páginas
+
+### Inicio
+
+https://elysiumdr.es/
+
+### Infraestructura Digital para pequeñas empresas y emprendedores de España: Sin Costes de Desarrollo
+
+[Iniciar un proyecto](https://elysiumdr.es/contact) [Ver servicios](https://elysiumdr.es/services)
+
+#### Áreas de Especialización
+
+Infraestructura Digital Incluida en tu Suscripción Mensual
+
+Diseñamos interfaces ergonómicas y adaptadas al comportamiento de los españoles
+
+- Optimización: Construimos plataformas que responden al instante.
+- Flujos de Trabajo Simplificados: Transformamos procesos complejos (como agendar citas o llenar formularios largos) en pasos sencillos e intuitivos. Nuestro objetivo es reducir el cansancio mental y minimizar los errores humanos.
+- Accesibilidad en Cualquier Dispositivo: Garantizamos que su plataforma sea fácil de leer, clara y totalmente funcional para cualquier persona, ya sea que ingresen desde un teléfono móvil, una tablet o un ordenador.
+
+Desarrollamos la infraestructura digital en la nube (base de datos)
+
+- Infraestructura Siempre Disponible: Utilizamos tecnología en la nube que se adapta automáticamente a la cantidad de visitas que reciba. Su plataforma funcionará de forma rápida y estable, sin caídas de servicio, incluso en los días de más tráfico.
+- Sincronización de Datos: Si un miembro del equipo hace un cambio, el resto lo verá reflejado inmediatamente en sus pantallas.
+- Integración con el ecosistema: Conectamos la plataforma con los servicios de terceros que ya utiliza, como pasarelas de pago o calendarios corporativos.
+
+Programamos Infraestructuras de Gestión (CRM) a Medida
+
+- Desarrollo a la Medida: Creamos software desde cero. Esto nos permite programar infraestructuras digitales (como gestión financiera o facturación) que se adaptan exactamente a las reglas y necesidades de su proyecto.
+- Automatización de Procesos Diarios: El objetivo es eliminar el trabajo manual repetitivo.
+- Control Total en un Solo Lugar: Unificamos todos los datos de su negocio en un único panel de control fácil de usar. Garantizamos que la información clave esté siempre actualizada para su equipo autorizado.
+
+Implementamos los más altos estándares en ciberseguridad y protocolos de gobernanza españolas
+
+- Protección de Datos: Aplicamos los más altos estándares de seguridad y cifrado.
+- Control de Accesos Estricto: Configuramos su ecosistema para que cada persona vea solo lo que necesita ver. Validamos los niveles de autorización para prevenir que usuarios no autorizados puedan acceder a la administración interna del negocio.
+- Cumplimiento Legal y Normativo: Diseñamos su infraestructura respetando las leyes internacionales de privacidad, el Reglamento Europeo (RGPD) y las normativas españolas de protección de datos.
+
+#### Investigación y Desarrollo (I+D)
+
+Elysium λ Development & Research opera como un laboratorio independiente de ingeniería, investigación y consultoría informática en España.
+
+Nuestro propósito es democratizar el acceso a infraestructura digital de alto nivel, permitiéndole a las pequeñas empresas y a los emprendedores a escalar sus operaciones mediante un ecosistema tecnológico.
+
+No construimos simples interfaces; combinamos pensamiento científico, diseño ergonómico y experimentación continua para entregar software que resuelve ineficiencias estructurales.
+
+[Research Lab](https://elysiumdr.es/research)
+
+##### Declaración de Misión
+
+Democratizar el acceso a infraestructura digital, dotando a las pequeñas empresas y a los emprendedores de ecosistemas tecnológicos accesibles que automatizan sus procesos y garantizan su escalabilidad.
+
+### Sobre Elysium
+
+https://elysiumdr.es/about
+
+### Nuestro Ethos
+
+##### Misión
+
+Democratizar el acceso a la infraestructura digital, dotando a las pequeñas empresas y a los emprendedores de ecosistemas tecnológicos accesibles que automatizan sus procesos y garantizan su escalabilidad. Nuestra misión es brindar a las micro y pequeñas empresas, emprendedores y startups la oportunidad de tener una infraestructura que evoluciona con sus negocios.
+
+##### Visión
+
+Ser el Elysium λ Institute of Development & Research, un instituto dedicado al estudio, desarrollo y aplicación de Infraestructuras Digitales, así como a la formación de nuevas generaciones de científicos y desarrolladores. Nuestra visión es contribuir activamente a la construcción de una España digital que avanza hacia la modernidad.
+
+"Nuestro trabajo se guía por la convicción de que la infraestructura digital debe ser accesible, transparente y centrada en I+D."
+
+#### Nuestra historia
+
+Elysium λ Development & Research fue fundada con un propósito claro: trabajar de la mano con las pequeñas empresas y emprendedores para impulsar su presencia digital y otorgarles acceso a infraestructura que les permita escalar sus negocios.
+
+Las pequeñas empresas y emprendedores representan la columna vertebral de la economía de España. Sin embargo, muchas permanecen excluidas de los beneficios de la transformación tecnológica debido a barreras de complejidad, coste y alfabetización digital. Elysium λ busca investigar y desarrollar infraestructuras digitales que hagan que las tecnologías avanzadas sean más accesibles, transparentes y confiables para las pequeñas empresas y emprendedores que navegan por esta transformación.
+
+El nombre Elysium λ refleja el alma de este proyecto:
+
+Elysium proviene del griego antiguo Ἠλύσιον: un lugar reservado para aquellas almas virtuosas que promovieron la justicia, la armonía y la hermandad. Elysium también aparece en el poema 'An die Freude' (Oda a la Alegría) escrito por el alemán Friedrich von Schiller en 1785. En 1824, Ludwig van Beethoven incorporó este poema al cuarto movimiento de su Novena Sinfonía (Himno de la Alegría), una obra que actualmente es el himno oficial de la Unión Europea.
+
+El símbolo λ (lambda) es la undécima letra del alfabeto griego y la segunda letra en la palabra Ἠλύσιον (Elysium). Representa la abstracción de ideas en sistemas ejecutables.
+
+Dentro del contexto de este proyecto, Elysium λ simboliza la aspiración de contribuir a una España cada vez más digitalizada y conectada.
+
+Comenzando con infraestructura digital para pequeñas empresas y emprendedores, Elysium λ pretende evolucionar hacia la investigación y formación de desarrolladores científicos que apoyen un futuro digital español enfocado en I+D.
+
+#### Dónde estamos
+
+Elysium λ Development & Research opera en España ofreciendo a pequeñas empresas y emprendedores infraestructura digital e investigación accesible.
+
+### Daniel Morales Ávila
+
+https://elysiumdr.es/danielalonzzo
+
+#### Acerca de
+
+Desarrollador Full-Stack y Cloud con bachillerato en Ingeniería Informática. Con experiencia en el desarrollo de ecosistemas web integrales (end-to-end), combinando interfaces reactivas con microservicios serverless (Firebase, Cloudflare Workers), automatización con Python e integración de herramientas de Inteligencia Artificial.
+
+Profesional multilingüe enfocado en entregar soluciones técnicas eficientes, estructuradas y de alto valor para el usuario final.
+
+#### Experiencia
+
+##### Desarrollador Web Full-Stack Independiente
+
+Elysium λ Development & Research · Profesional independiente
+
+Sep 2025 – Actualidad · Portugal · En remoto
+
+Arquitectura full-stack, backends serverless en el edge, seguridad web, rendimiento e ingeniería asistida por IA.
+- Arquitectura y desarrollo Full-Stack: concepción e implementación autónoma de aplicaciones web con React, Next.js 16, Vite y JavaScript (ES6+), conectando interfaces reactivas con infraestructuras serverless en el edge (Cloudflare Workers) y Firebase.
+- Backend serverless y automatización: ingeniería de servicios de backend y APIs con Firebase Cloud Functions (Node.js) y Cloud Firestore.
+- Seguridad web e infraestructura: implementación de políticas de seguridad a nivel de red y datos (Content Security Policy, HSTS, reglas de acceso granulares en Firestore y Storage).
+- Rendimiento, SEO y accesibilidad: auditoría y optimización continua con foco en puntuaciones máximas de Core Web Vitals, posicionamiento en SEO técnico y conformidad con WCAG 2.1 AAA.
+- Ingeniería asistida por IA: integración de agentes de Inteligencia Artificial y modelos LLM (Antigravity SDK, Claude, Codex) en el ciclo de vida de desarrollo, acelerando pruebas, prototipado y documentación técnica.
+
+Tecnologías y metodologías: HTML5, CSS3, JavaScript (ES6+), React, Next.js 16, Vite, diseño web responsivo, Serverless, Cloudflare Workers, Firebase (Cloud Functions, Firestore DB, Auth, Storage), Node.js, Python, CSP, HSTS, reglas de seguridad de Firestore, Core Web Vitals, WCAG 2.1 AAA, SEO técnico, Git, ingeniería asistida por IA e integración de LLM.
+
+React Next.js 16 Cloudflare Workers Firebase Node.js CSP / HSTS WCAG 2.1 AAA Ingeniería con IA
+
+[elysiumdr.eu ↗](https://elysiumdr.eu)
+
+##### Práctica Profesional Supervisada
+
+SMF360 · Ingenio Futuro · Contrato de formación
+
+Sep 2024 – Feb 2025 · Miami, Estados Unidos · En remoto
+
+Integración y personalización de CRM, rediseño web corporativo y acompañamiento de personas practicantes.
+- Sistemas CRM: integración y personalización de plataformas CRM para optimizar flujos de trabajo y la gestión de clientes.
+- Desarrollo web: rediseño y optimización de páginas web corporativas en WordPress y Elementor Pro, con foco en la experiencia de usuario (UI/UX).
+- Liderazgo: apoyo en la supervisión, acogida y orientación técnica del equipo de personas practicantes.
+
+CRM WordPress Elementor Pro UI/UX Mentoría
+
+[smf360.com ↗](https://smf360.com)
+
+##### Trabajo Comunal Universitario (TCU)
+
+Fundación SIFAIS · Contrato de formación
+
+Feb 2023 – Jul 2023 · Heredia, Costa Rica · Presencial
+
+Programa de alfabetización e inclusión digital para jóvenes de la comunidad de Guararí.
+- Lideré un programa comunitario de alfabetización e inclusión digital en Guararí.
+- Capacité a más de 50 jóvenes en herramientas digitales (Microsoft 365, Canva) y les introduje a la Inteligencia Artificial.
+- Promoví el acceso equitativo a la información y a la tecnología.
+
+Alfabetización digital Docencia Trabajo comunitario
+
+[sifais.org ↗](https://sifais.org)
+
+#### Educación y formación
+
+##### The Open European University campus en Universidade Aberta de Portugal
+
+Licenciatura en Lenguas Aplicadas, Estudios Europeos y Globalización
+
+Sep 2026 – Ago 2029 · A distancia, Portugal · Nivel MEC 6
+
+Dominio del portugués, inglés y francés aplicado a los estudios europeos, la globalización y las relaciones internacionales.
+- Dominio del portugués como vehículo de comunicación y cultura, junto con un conocimiento profundo del inglés y del francés aplicados a funciones comerciales, administrativas y de relaciones públicas.
+- Formación en idiomas integrada con los Estudios Europeos y la Globalización, con formación complementaria en Sociología, Administración, Economía y Derecho.
+
+PDF Lista Oficial de Candidatos Admitidos (Acesso Direto) Universidade Aberta · Candidato n.º 5300 · Año lectivo 2026-27
+
+— Título de Licenciatura en Lenguas Aplicadas Carrera en curso En curso
+
+[guiadoscursos.uab.pt ↗](https://guiadoscursos.uab.pt/cursos/licenciatura-em-linguas-aplicadas/)
+
+##### Universidade de Bragança e do Norte Interior
+
+Erasmus+ en Ingeniería Informática · Desarrollo de aplicaciones web y cultura portuguesa
+
+Sep 2023 – Abr 2024 · Bragança, Portugal · Nivel MEC 6
+
+Movilidad Erasmus+ dentro de la carrera de Ingeniería Informática.
+- Semestre de intercambio en desarrollo de aplicaciones web y en lengua y cultura portuguesa.
+
+PDF Carta de Aceptación Erasmus+ Instituto Politécnico de Bragança · Oficina de Relaciones Internacionales · 26 may 2023
+
+[unipb.pt ↗](https://unipb.pt/pt/estudar/cursos/licenciatura/engenharia-informatica-3043-9119)
+
+##### Universidad Latinoamericana de Ciencia y Tecnología (ULACIT)
+
+Bachillerato en Ingeniería Informática
+
+Ene 2020 – Nov 2026 · San José, Costa Rica · Nivel MEC 6 · Nota 73,91/100
+
+Desarrollo de software, gestión de sistemas tecnológicos, ciberseguridad, arquitectura de ordenadores, IA y administración de bases de datos.
+- Disciplina académica que integra el desarrollo, diseño, implementación y gestión de sistemas tecnológicos y soluciones informáticas.
+- Fuerte énfasis en ciberseguridad, arquitectura de ordenadores, inteligencia artificial, administración de bases de datos y metodologías de gestión de proyectos.
+- Curso Superior de Estudios Humanísticos aprobado (15 créditos universitarios), certificado por la ULACIT el 30 de noviembre de 2026.
+
+PDF Título de Bachillerato en Ingeniería Informática ULACIT · Carrera acreditada por SINAES · 30 nov 2026
+
+PDF Curso Superior de Estudios Humanísticos ULACIT · 15 créditos universitarios · 30 nov 2026
+
+PDF Certificación de conclusión del plan de estudios ULACIT · Departamento de Registro · 20 feb 2026
+
+PDF Certificación de calificaciones ULACIT · Departamento de Registro · 20 feb 2026 · Promedio 73,91/100
+
+[ulacit.ac.cr ↗](https://ulacit.ac.cr/carreras/bachillerato-en-ingenieria-informatica)
+
+##### Universidad Nacional de Costa Rica (UNA)
+
+Bachillerato en Administración y Gestión de Empresas
+
+Ene 2019 – Dic 2021 · Heredia, Costa Rica · Nivel MEC 6 · Incompleto (nivel de diplomado adquirido)
+
+Fundamentos de administración organizacional, economía, estadística y gestión empresarial.
+- Estudios fundamentales en administración organizacional, derecho laboral, economía, estadística y prácticas de gestión empresarial.
+
+PDF Comprobante de Admisión y Promedio Universidad Nacional · Sistema de Admisión · Nota 611,73/900
+
+[carreras.una.ac.cr ↗](https://carreras.una.ac.cr/administracion)
+
+##### Centro Educativo Santa Inés
+
+Bachillerato en Educación Media Costarricense
+
+Feb 2014 – Dic 2018 · Heredia, Costa Rica · Nota 87/100
+
+Título oficial que se otorga al finalizar la educación secundaria.
+- Certificado oficial que se otorga al finalizar la secundaria. Este diploma confirma que el titular completó satisfactoriamente las etapas académicas correspondientes (décimo y undécimo año), así como los requisitos de evaluación establecidos, constituyendo un requisito indispensable para ingresar a la universidad.
+
+PDF Título de Bachillerato en Educación Media Ministerio de Educación Pública de Costa Rica · Expedido el 13 dic 2018 · Reposición del 19 ago 2026
+
+PDF Resumen de Notas y Pruebas Nacionales Ministerio de Educación Pública de Costa Rica · Bachillerato 2018 · Promedio 83,7/100
+
+##### Instituto de Enseñanza General Básica San Francisco de Asís
+
+Educación General Básica
+
+Feb 2008 – Dic 2013 · Heredia, Costa Rica · Nota 85/100
+
+Conclusión del I y II ciclo de la Educación General Básica costarricense.
+- Conclusión del I y II ciclo de la Educación General Básica costarricense, de primero a sexto grado.
+
+PDF Certificado de Conclusión del II Ciclo de la Educación General Básica I.E.G.B. San Francisco de Asís · Ministerio de Educación Pública de Costa Rica · 11 dic 2013
+
+#### Licencias y certificaciones
+
+##### Certificado Profesional en Análisis de Datos de Google
+
+Google · Coursera
+
+Expedido 26 oct 2025 · Sin vencimiento
+
+Recolección, procesamiento, análisis y visualización de datos con SQL, R, BigQuery y Tableau.
+- Programa profesional de ocho cursos sobre recolección, limpieza, procesamiento, análisis y visualización de datos.
+- Trabajo práctico con hojas de cálculo, SQL, programación en R, Google BigQuery y Tableau.
+
+WEB Verificar credencial ID de credencial ZI89ORJ94EUY [Verificar ↗](https://coursera.org/account/accomplishments/professional-cert/ZI89ORJ94EUY)
+
+##### TOEIC® Listening and Reading Test
+
+ETS · TOEIC Program
+
+Expedido ago 2025 · Vence ago 2027
+
+Evaluación estandarizada de comprensión auditiva y lectora en inglés.
+- Prueba internacional estandarizada que mide la comprensión auditiva y lectora en un entorno profesional en inglés.
+
+WEB Verificar credencial ID de credencial 9907011115688 [Verificar ↗](https://etscertificate.engdis.com/e1254511-0206-4bf8-94f4-52fc39b7502a)
+
+#### Competencias lingüísticas
+
+Lengua materna: español. Niveles autoevaluados según el Marco Común Europeo de Referencia para las Lenguas (MCER).
+| Idioma | Comprensión auditiva | Comprensión lectora | Producción oral | Interacción oral | Expresión escrita |
+| --- | --- | --- | --- | --- | --- |
+| Inglés | B2 | B2 | B1 | B1 | B2 |
+| Portugués | C1 | B2 | B1 | B1 | B2 |
+
+A1 y A2: usuario básico · B1 y B2: usuario independiente · C1 y C2: usuario competente.
+
+#### Capacidades
+
+##### Front-end 2 años
+
+React Next.js 16 Vite JavaScript (ES6+) HTML5 CSS3 Diseño responsivo Design Systems
+
+##### Back-end y Cloud 1 año
+
+Node.js Python Firebase Cloudflare Workers APIs RESTful Firestore DB Serverless
+
+##### Seguridad, rendimiento y SEO 1 año
+
+CSP HSTS Reglas de seguridad de Firestore Core Web Vitals WCAG 2.1 AAA SEO técnico
+
+##### Datos 1 año
+
+Análisis y visualización de datos SQL Google BigQuery R Procesamiento en Python
+
+##### Herramientas 2 años
+
+Git GitHub Antigravity SDK Claude Codex Integración de LLM
+
+### Investigación
+
+https://elysiumdr.es/research
+
+Biblioteca de investigación
+
+#### Conocimiento en desarrollo, organizado.
+
+Explora cuadernos en evolución que reúnen estudios, notas de campo y publicaciones técnicas. Cada cuaderno acompaña una línea de investigación desde sus primeras preguntas hasta el trabajo publicado.
+
+[01Cuaderno de investigación ### Investigación en Inteligencia Artificial IA responsable, representación del conocimiento y sistemas basados en datos para generar valor práctico y social. 2 publicaciones→](https://elysiumdr.es/research?notebook=investigacion-inteligencia-artificial)
+
+[02Cuaderno de investigación ### Lingüística Aplicada Lenguaje, comunicación y experiencias digitales multilingües observadas desde una perspectiva aplicada. 0 publicaciones→](https://elysiumdr.es/research?notebook=linguistica-aplicada)
+
+[03Cuaderno de investigación ### Novedades en la Informática Notas sobre software emergente, investigación informática e infraestructura para productos digitales contemporáneos. 0 publicaciones→](https://elysiumdr.es/research?notebook=novedades-informatica)
+
+Cuaderno de investigación
+
+#### Cuaderno
+
+##### Publicaciones
+
+2 publicaciones
+
+[Estudio piloto #### Ontología para la inclusión digital y acceso a servicios en entornos rurales Un prototipo y recomendador transparente para priorizar recursos de inclusión digital en contextos rurales. Daniel Morales Ávila · 2026→](https://elysiumdr.es/research/ontology-research)
+
+[Fase de concepto #### Inteligencia para las Pequeñas Empresas y los Emprendedores Basada en Datos Cómo convertir datos digitales en conocimiento operativo útil y comprensible mediante aprendizaje automático. Daniel Morales Ávila · 2026→](https://elysiumdr.es/research/data-driven-sme-intelligence)
+
+##### Aún no hay publicaciones
+
+Los trabajos publicados en este cuaderno aparecerán aquí.
 
 <!-- BEGIN TOOLS -->
 ## Elysium Tools

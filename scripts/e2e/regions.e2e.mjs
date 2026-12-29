@@ -130,11 +130,11 @@ try {
 
   // ── 6. El selector de región conserva el idioma del dispositivo ─────────────────────────
   for (const [from, fromPath, region, expectHost] of [
-    ['eu', '/es/', 'ES', 'elysiumdr.es'], ['eu', '/es/', 'PT', 'elysiumdr.pt'], ['eu', '/es/', 'CR', 'elysiumdr.com'], ['eu', '/es/', 'GLOBAL', 'elysiumdr.com'],
-    ['es', '/', 'EU', 'elysiumdr.eu'], ['es', '/', 'CR', 'elysiumdr.com'], ['es', '/', 'GLOBAL', 'elysiumdr.com'], ['es', '/', 'PT', 'elysiumdr.pt'],
+    ['eu', '/es/', 'ES', 'elysiumdr.es'], ['eu', '/es/', 'PT', 'elysiumdr.pt'], ['eu', '/es/', 'CR', 'elysiumdr.cr'], ['eu', '/es/', 'GLOBAL', 'elysiumdr.com'],
+    ['es', '/', 'EU', 'elysiumdr.eu'], ['es', '/', 'CR', 'elysiumdr.cr'], ['es', '/', 'GLOBAL', 'elysiumdr.com'], ['es', '/', 'PT', 'elysiumdr.pt'],
     ['pt', '/', 'ES', 'elysiumdr.es'], ['pt', '/', 'EU', 'elysiumdr.eu'],
     ['cr', '/', 'GLOBAL', 'elysiumdr.com'], ['cr', '/', 'ES', 'elysiumdr.es'],
-    ['com', '/es/', 'CR', 'elysiumdr.com'], ['com', '/es/', 'EU', 'elysiumdr.eu'], ['com', '/es/', 'ES', 'elysiumdr.es'], ['com', '/pt/', 'PT', 'elysiumdr.pt']
+    ['com', '/es/', 'CR', 'elysiumdr.cr'], ['com', '/es/', 'EU', 'elysiumdr.eu'], ['com', '/es/', 'ES', 'elysiumdr.es'], ['com', '/pt/', 'PT', 'elysiumdr.pt']
   ]) {
     const page = await newPage(chrome, { width: 1440, height: 900, acceptLanguage: 'es-ES,es' });
     for (const origin of new Set(Object.values(DOMAIN).map(url => new URL(url).origin))) {

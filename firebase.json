@@ -36,7 +36,12 @@
       "firestore.indexes.json",
       "sounds/*.wav",
       "Estandares/**",
-      "**/Estandares/**"
+      "**/Estandares/**",
+      "Estandares-y-contrato/**",
+      "changes.txt",
+      "README.txt",
+      "TOOLS-SEO.md",
+      "b64.txt"
     ],
     "redirects": [
       {

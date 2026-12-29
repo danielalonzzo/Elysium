@@ -9,12 +9,14 @@
 // <style> de la sección): la barra de la reseña activa se llena en INTERVAL y,
 // al terminar, pasa a la siguiente. Así lo que se ve y lo que cuenta nunca se
 // desincronizan, y pausar es congelar la animación (`.is-paused`): al soltarla
-// sigue donde iba, no vuelve a empezar. Se pausa con el ratón encima, con el
-// foco de teclado dentro, con la pestaña oculta y mientras el carrusel no está
-// a la vista. Con movimiento reducido no hay animación y no avanza solo.
+// sigue donde iba, no vuelve a empezar. Se pausa con el ratón encima, con un
+// dedo puesto, con el foco de teclado dentro, con la pestaña oculta y mientras
+// el carrusel no está a la vista. Con movimiento reducido no hay animación y no
+// avanza solo.
 (() => {
     const INTERVAL = 7000;
     const SWIPE = 40;
+    const LIFT = 400;
     const VISIBLE = 0.3;
 
     function setup(root) {
@@ -92,11 +94,24 @@
             }, { threshold: [0, VISIBLE] }).observe(root);
         }
 
+        // Con el dedo puesto el reloj se para, y espera LIFT al levantarlo. Si la
+        // reseña cambia sola en mitad de un toque, Safari de iPhone da por hecho
+        // que ese cambio era la respuesta y descarta el clic: el punto no hacía
+        // nada y había que tocarlo otra vez.
         let startX = null;
+        let lifting = 0;
+        function lift() {
+            clearTimeout(lifting);
+            lifting = setTimeout(() => hold('touch', false), LIFT);
+        }
         root.addEventListener('touchstart', event => {
             startX = event.touches[0].clientX;
+            clearTimeout(lifting);
+            hold('touch', true);
         }, { passive: true });
+        root.addEventListener('touchcancel', lift, { passive: true });
         root.addEventListener('touchend', event => {
+            lift();
             if (startX === null) return;
             const dx = event.changedTouches[0].clientX - startX;
             startX = null;

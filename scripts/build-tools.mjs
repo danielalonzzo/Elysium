@@ -502,7 +502,8 @@ const ASSETS = {
     tools: `/CSS/admin-tools.css?v=${version('CSS/admin-tools.css')}`,
     video: `/JS/admin-tools.js?v=${version('JS/admin-tools.js')}`,
     pdf: `/JS/admin-pdf.js?v=${version('JS/admin-pdf.js')}`,
-    idcard: `/JS/admin-id-card.js?v=${version('JS/admin-id-card.js')}`
+    idcard: `/JS/admin-id-card.js?v=${version('JS/admin-id-card.js')}`,
+    lambda: '/JS/elysium-lambda.js'
 };
 
 function documentHtml({ language, page, title, description, body, indexable = true }) {
@@ -551,7 +552,8 @@ function documentHtml({ language, page, title, description, body, indexable = tr
     // La página de la cédula detecta en cuanto llega la primera foto.
     if (page?.mode === 'idcard') head.push(`<link rel="modulepreload" href="/JS/id-card-scan.js">`);
     if (indexable) head.push(`<script type="application/ld+json">${structuredData(page, language)}</script>`);
-    const scripts = page && page.type !== 'legal' ? [ASSETS.account] : [];
+    // La λ de la marca, viva (JS/elysium-lambda.js), en todas; la cuenta, donde hay herramienta.
+    const scripts = [ASSETS.lambda, ...(page && page.type !== 'legal' ? [ASSETS.account] : [])];
     const script = scripts.map(src => `\n<script type="module" src="${src}"></script>`).join('');
     return `<!doctype html>
 <html lang="${LOCALES[language]}">

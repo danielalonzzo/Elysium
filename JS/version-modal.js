@@ -16,7 +16,9 @@
 
     // ── Configuration ─────────────────────────────────────────────────────────
     var APP_VERSION       = 'elysiumOS 1.9.0';
-    var APP_VERSION_HTML  = 'elysiumOS 1<span class="ely-ver-sub">.8.9</span>';
+    // Sale de la línea de arriba. Escrita aparte, el pie se quedó diciendo 1.8.9
+    // cuando la versión ya era la 1.9.0.
+    var APP_VERSION_HTML  = APP_VERSION.replace(/(\.\d+\.\d+)$/, '<span class="ely-ver-sub">$1</span>');
     var MODAL_ID          = 'elysium-system-info-modal';
     var VERSION_TAG_CLASS = 'elysium-version-tag';
     var ACCENT            = '#2997ff';   // Elysium brand electric blue

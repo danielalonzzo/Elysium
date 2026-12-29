@@ -334,7 +334,7 @@ test('con Accept: text/markdown la página llega en Markdown', async () => {
     assert.ok(Number(response.headers.get('x-markdown-tokens')) > 0);
 
     const body = await response.text();
-    assert.match(body, /^# Services/);
+    assert.match(body, /^# Web development plans and prices across Europe/);
     assert.doesNotMatch(body, /<div|<script/);
     // Los enlaces relativos salen resueltos a la URL pública, sin `.html`.
     assert.match(body, /\]\(https:\/\/elysiumdr\.eu\/portfolio\)/);
@@ -392,6 +392,44 @@ test('la tarjeta publicada coincide con lo que responde el servidor', async () =
     assert.equal(card.serverInfo.version, body.result.serverInfo.version);
     assert.equal(card.protocolVersion, body.result.protocolVersion);
     assert.equal(card.transport.endpoint, 'https://elysiumdr.eu/mcp');
+});
+
+test('cada dominio contesta por su región, no por Europa', async () => {
+    const ask = async (host, method, params) => (await (await call(`https://${host}/mcp`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ jsonrpc: '2.0', id: 1, method, params })
+    })).json()).result;
+    for (const [host, name, page] of [
+        ['elysiumdr.cr', 'Elysium Costa Rica', /Planes y precios de desarrollo web en Costa Rica/],
+        ['elysiumdr.pt', 'Elysium Portugal', /Planos e preços de criação de sites em Portugal/],
+        ['elysiumdr.es', 'Elysium España', /Planes y precios de desarrollo web en España/],
+        ['elysiumdr.com', 'Elysium Global', /Web development plans and prices worldwide/]
+    ]) {
+        const { serverInfo, instructions } = await ask(host, 'initialize', {});
+        assert.equal(serverInfo.name, host);
+        assert.match(instructions, /Daniel Morales Ávila/);
+        const card = await (await call(`https://${host}/.well-known/mcp/server-card.json`)).json();
+        assert.equal(card.serverInfo.name, host);
+        assert.equal(card.transport.endpoint, `https://${host}/mcp`);
+        const catalog = await (await call(`https://${host}/.well-known/ai-catalog.json`)).json();
+        assert.equal(catalog.host.url, `https://${host}`);
+        assert.ok(catalog.entries.some(entry => entry.url === `https://${host}/llms.txt`), host);
+
+        const services = await ask(host, 'tools/call', { name: 'get_page', arguments: { path: '/services' } });
+        assert.match(services.content[0].text, page, host);
+        const pages = await ask(host, 'tools/call', { name: 'list_pages', arguments: {} });
+        assert.match(pages.content[0].text, new RegExp(`- https://${host.replace('.', '\\.')}/services`), host);
+        assert.doesNotMatch(pages.content[0].text, /moyra|onboarding|thank-you|\.txt/, host);
+        const found = await ask(host, 'tools/call', { name: 'search_site', arguments: { query: name, limit: 1 } });
+        assert.match(found.content[0].text, new RegExp(name), host);
+    }
+});
+
+test('get_page no entrega los proyectos retirados ni los prototipos de clientes', async () => {
+    for (const path of ['/case-moyra', '/es/prototype-moyra', '/prototype-selva-y-sal', '/selva-y-sal', '/Demo-arbol/', '/novavet/', '/3vet/']) {
+        const body = await (await rpc('tools/call', { name: 'get_page', arguments: { path } })).json();
+        assert.equal(body.result.isError, true, path);
+    }
 });
 
 test('tools/list declara las tres herramientas con su esquema', async () => {

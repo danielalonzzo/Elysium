@@ -94,6 +94,9 @@
         'is-open', 'is-visible', 'reveal-pending', 'slide-in', 'slide-out'
     ]);
 
+    // El título, la descripción y la sección «Desarrollo de páginas web en …» de la
+    // portada y de `services` no están aquí: ya llegan de la región que se visita,
+    // en la página o en `/__i18n` (scripts/regional/content.mjs).
     const HOME_COPY = {
         ES: {
             en: {
@@ -102,8 +105,7 @@
                 ctaText: 'Digital ecosystem for your business. Built on Spanish values.',
                 ctaButton: 'Schedule a Consultation',
                 footer: 'Elysium λ Development & Research<br>Spain, European Union',
-                serviceNote: 'Serving businesses throughout Europe and the Americas.',
-                description: 'Subscription-based digital infrastructure for small businesses and entrepreneurs in Spain: cloud systems, bespoke CRM, cybersecurity and applied R&D, with no development costs.'
+                serviceNote: 'Serving businesses throughout Europe and the Americas.'
             },
             es: {
                 hero: 'Infraestructura Digital para pequeñas empresas y emprendedores de España:',
@@ -111,8 +113,7 @@
                 ctaText: 'Ecosistema digital para su empresa. Construido sobre valores españoles.',
                 ctaButton: 'Agendar consulta',
                 footer: 'Elysium λ Development & Research<br>España, Unión Europea',
-                serviceNote: 'Prestamos servicio a empresas de toda Europa y las Américas.',
-                description: 'Infraestructura digital por suscripción para pequeñas empresas y emprendedores en España: sistemas cloud, CRM a medida, ciberseguridad e I+D aplicada, sin costes de desarrollo.'
+                serviceNote: 'Prestamos servicio a empresas de toda Europa y las Américas.'
             },
             pt: {
                 hero: 'Infraestrutura Digital para pequenas empresas e empreendedores de Espanha:',
@@ -120,8 +121,7 @@
                 ctaText: 'Ecossistema digital para a sua empresa. Construído sobre valores espanhóis.',
                 ctaButton: 'Agendar consulta',
                 footer: 'Elysium λ Development & Research<br>Espanha, União Europeia',
-                serviceNote: 'Prestamos serviços a empresas em toda a Europa e nas Américas.',
-                description: 'Infraestrutura digital por subscrição para pequenas empresas e empreendedores em Espanha: sistemas cloud, CRM à medida, cibersegurança e I&D aplicada, sem custos de desenvolvimento.'
+                serviceNote: 'Prestamos serviços a empresas em toda a Europa e nas Américas.'
             }
         },
         PT: {
@@ -131,8 +131,7 @@
                 ctaText: 'Digital ecosystem for your business. Built on Portuguese values.',
                 ctaButton: 'Schedule a Consultation',
                 footer: 'Elysium λ Development & Research<br>Portugal, European Union',
-                serviceNote: 'Serving businesses throughout Europe and the Americas.',
-                description: 'Subscription-based digital infrastructure for small businesses and startups in Portugal: cloud systems, bespoke CRM, cybersecurity and applied R&D, with no development costs.'
+                serviceNote: 'Serving businesses throughout Europe and the Americas.'
             },
             es: {
                 hero: 'Infraestructura Digital para pequeñas empresas y startups de Portugal:',
@@ -140,8 +139,7 @@
                 ctaText: 'Ecosistema digital para su empresa. Construido sobre valores portugueses.',
                 ctaButton: 'Agendar consulta',
                 footer: 'Elysium λ Development & Research<br>Portugal, Unión Europea',
-                serviceNote: 'Prestamos servicio a empresas de toda Europa y las Américas.',
-                description: 'Infraestructura digital por suscripción para pequeñas empresas y startups en Portugal: sistemas cloud, CRM a medida, ciberseguridad e I+D aplicada, sin costes de desarrollo.'
+                serviceNote: 'Prestamos servicio a empresas de toda Europa y las Américas.'
             },
             pt: {
                 hero: 'Infraestrutura Digital para pequenas empresas e startups de Portugal:',
@@ -149,8 +147,7 @@
                 ctaText: 'Ecossistema digital para a sua empresa. Construído sobre valores portugueses.',
                 ctaButton: 'Agendar consulta',
                 footer: 'Elysium λ Development & Research<br>Portugal, União Europeia',
-                serviceNote: 'Prestamos serviços a empresas em toda a Europa e nas Américas.',
-                description: 'Infraestrutura digital por subscrição para pequenas empresas e startups em Portugal: sistemas cloud, CRM à medida, cibersegurança e I&D aplicada, sem custos de desenvolvimento.'
+                serviceNote: 'Prestamos serviços a empresas em toda a Europa e nas Américas.'
             }
         },
         CR: {
@@ -160,8 +157,7 @@
                 ctaText: 'Digital ecosystem for your business. Built to empower businesses in Costa Rica.',
                 ctaButton: 'Schedule a Consultation',
                 footer: 'Elysium λ Development & Research<br>Costa Rica',
-                serviceNote: 'Serving businesses throughout Costa Rica, the Americas, and Europe.',
-                description: 'Subscription-based digital infrastructure for small businesses and entrepreneurs in Costa Rica: cloud systems, bespoke CRM, cybersecurity and applied R&D, with no development costs.'
+                serviceNote: 'Serving businesses throughout Costa Rica, the Americas, and Europe.'
             },
             es: {
                 hero: 'Infraestructura Digital para pequeñas empresas y emprendedores de Costa Rica:',
@@ -169,8 +165,7 @@
                 ctaText: 'Ecosistema digital para su empresa. Construido para impulsar empresas de Costa Rica.',
                 ctaButton: 'Agendar Consulta',
                 footer: 'Elysium λ Development & Research<br>Costa Rica',
-                serviceNote: 'Damos servicio a empresas en toda Costa Rica, Iberoamérica y Europa.',
-                description: 'Infraestructura digital por suscripción para pequeñas empresas y emprendedores en Costa Rica: sistemas cloud, CRM a medida, ciberseguridad e I+D aplicada, sin costos de desarrollo.'
+                serviceNote: 'Damos servicio a empresas en toda Costa Rica, Iberoamérica y Europa.'
             },
             pt: {
                 hero: 'Infraestrutura Digital para pequenas empresas e empreendedores da Costa Rica:',
@@ -178,8 +173,7 @@
                 ctaText: 'Ecossistema digital para a sua empresa. Construído para impulsionar empresas na Costa Rica.',
                 ctaButton: 'Agendar consulta',
                 footer: 'Elysium λ Development & Research<br>Costa Rica',
-                serviceNote: 'Prestamos serviços a empresas em toda a Costa Rica, nas Américas e na Europa.',
-                description: 'Infraestrutura digital por subscrição para pequenas empresas e empreendedores na Costa Rica: sistemas cloud, CRM à medida, cibersegurança e I&D aplicada, sem custos de desenvolvimento.'
+                serviceNote: 'Prestamos serviços a empresas em toda a Costa Rica, nas Américas e na Europa.'
             }
         }
     };
@@ -225,8 +219,7 @@
                     consent: 'I authorise the processing of the files and datasets I have uploaded exclusively to develop my system (GDPR Art. 28 and LOPDGDD).'
                 },
                 services: {
-                    compliance: 'GDPR, LOPDGDD, and up-to-date legal notices',
-                    description: 'Digital infrastructure services for Spain, including website development, cloud systems, bespoke CRM, cybersecurity, and compliance with the GDPR and LOPDGDD.'
+                    compliance: 'GDPR, LOPDGDD, and up-to-date legal notices'
                 },
                 legal: {
                     privacyLaw: '<strong>Spain\'s Organic Law 3/2018 (LOPDGDD)</strong>',
@@ -278,8 +271,7 @@
                     consent: 'Autorizo el tratamiento de los archivos y datos que he subido exclusivamente para desarrollar mi sistema (Art. 28 RGPD y LOPDGDD).'
                 },
                 services: {
-                    compliance: 'Cumplimiento del RGPD, la LOPDGDD y avisos legales al día',
-                    description: 'Servicios de infraestructura digital para España: desarrollo web, sistemas cloud, CRM a medida, ciberseguridad y cumplimiento del RGPD y la LOPDGDD.'
+                    compliance: 'Cumplimiento del RGPD, la LOPDGDD y avisos legales al día'
                 },
                 legal: {
                     privacyLaw: '<strong>Ley Orgánica 3/2018 (LOPDGDD) de España</strong>',
@@ -331,8 +323,7 @@
                     consent: 'Autorizo o tratamento dos ficheiros e dados que carreguei exclusivamente para desenvolver o meu sistema (art. 28.º RGPD e LOPDGDD).'
                 },
                 services: {
-                    compliance: 'Conformidade com o RGPD, a LOPDGDD e avisos legais atualizados',
-                    description: 'Serviços de infraestrutura digital para Espanha: desenvolvimento web, sistemas cloud, CRM à medida, cibersegurança e conformidade com o RGPD e a LOPDGDD.'
+                    compliance: 'Conformidade com o RGPD, a LOPDGDD e avisos legais atualizados'
                 },
                 legal: {
                     privacyLaw: '<strong>Lei Orgânica 3/2018 (LOPDGDD) de Espanha</strong>',
@@ -386,8 +377,7 @@
                     consent: 'I authorise the processing of the files and datasets I have uploaded exclusively to develop my system (GDPR Art. 28 and Portugal\'s Law No. 58/2019).'
                 },
                 services: {
-                    compliance: 'GDPR, Law No. 58/2019, and up-to-date legal notices',
-                    description: 'Digital infrastructure services for Portugal, including website development, cloud systems, bespoke CRM, cybersecurity, and compliance with the GDPR and Law No. 58/2019.'
+                    compliance: 'GDPR, Law No. 58/2019, and up-to-date legal notices'
                 },
                 legal: {
                     privacyLaw: '<strong>Portugal\'s Law No. 58/2019</strong>',
@@ -439,8 +429,7 @@
                     consent: 'Autorizo el tratamiento de los archivos y datos que he subido exclusivamente para desarrollar mi sistema (Art. 28 RGPD y Ley n.º 58/2019 de Portugal).'
                 },
                 services: {
-                    compliance: 'Cumplimiento del RGPD, la Ley n.º 58/2019 y avisos legales al día',
-                    description: 'Servicios de infraestructura digital para Portugal: desarrollo web, sistemas cloud, CRM a medida, ciberseguridad y cumplimiento del RGPD y la Ley n.º 58/2019.'
+                    compliance: 'Cumplimiento del RGPD, la Ley n.º 58/2019 y avisos legales al día'
                 },
                 legal: {
                     privacyLaw: '<strong>Ley n.º 58/2019 de Portugal</strong>',
@@ -492,8 +481,7 @@
                     consent: 'Autorizo o tratamento dos ficheiros e dados que carreguei exclusivamente para desenvolver o meu sistema (art. 28.º RGPD e Lei n.º 58/2019).'
                 },
                 services: {
-                    compliance: 'Conformidade com o RGPD, a Lei n.º 58/2019 e avisos legais atualizados',
-                    description: 'Serviços de infraestrutura digital para Portugal: desenvolvimento web, sistemas cloud, CRM à medida, cibersegurança e conformidade com o RGPD e a Lei n.º 58/2019.'
+                    compliance: 'Conformidade com o RGPD, a Lei n.º 58/2019 e avisos legais atualizados'
                 },
                 legal: {
                     privacyLaw: '<strong>Lei n.º 58/2019 de Portugal</strong>',
@@ -548,8 +536,7 @@
                     phonePlaceholder: '+506 8000 0000'
                 },
                 services: {
-                    compliance: 'Compliance with Law No. 8968, GDPR, and up-to-date legal notices',
-                    description: 'Digital infrastructure services for Costa Rica, including website development, cloud systems, bespoke CRM, cybersecurity, and compliance with Law No. 8968 and the GDPR.'
+                    compliance: 'Compliance with Law No. 8968, GDPR, and up-to-date legal notices'
                 },
                 legal: {
                     privacyLaw: '<strong>Costa Rica\'s Law No. 8968 on the Protection of Individuals with Regard to the Processing of Their Personal Data</strong> and its Regulation (Executive Decree No. 37554-JP)',
@@ -603,8 +590,7 @@
                     phonePlaceholder: '+506 8000 0000'
                 },
                 services: {
-                    compliance: 'Cumplimiento de la Ley N.º 8968, el RGPD y avisos legales al día',
-                    description: 'Servicios de infraestructura digital para Costa Rica: desarrollo web, sistemas cloud, CRM a medida, ciberseguridad y cumplimiento de la Ley N.º 8968 y el RGPD.'
+                    compliance: 'Cumplimiento de la Ley N.º 8968, el RGPD y avisos legales al día'
                 },
                 legal: {
                     privacyLaw: 'la <strong>Ley N.º 8968 de Protección de la Persona frente al Tratamiento de sus Datos Personales de Costa Rica</strong> y su Reglamento (Decreto Ejecutivo N.º 37554-JP)',
@@ -658,8 +644,7 @@
                     phonePlaceholder: '+506 8000 0000'
                 },
                 services: {
-                    compliance: 'Conformidade com a Lei n.º 8968, o RGPD e avisos legais atualizados',
-                    description: 'Serviços de infraestrutura digital para a Costa Rica: desenvolvimento web, sistemas cloud, CRM à medida, cibersegurança e conformidade com a Lei n.º 8968 e o RGPD.'
+                    compliance: 'Conformidade com a Lei n.º 8968, o RGPD e avisos legais atualizados'
                 },
                 legal: {
                     privacyLaw: 'a <strong>Lei n.º 8968 de Proteção da Pessoa face ao Tratamento dos seus Dados Pessoais da Costa Rica</strong> e o respetivo Regulamento (Decreto Executivo n.º 37554-JP)',
@@ -1369,7 +1354,6 @@
     function applyRegionalServicesCopy(copy) {
         const compliance = document.querySelector('#matrixLabels > .matrix-label-cell:nth-child(4)');
         if (compliance) compliance.textContent = copy.compliance;
-        setMetadataDescription(copy.description);
     }
 
     function applyRegionalOnboardingCopy(copy) {
@@ -1568,8 +1552,6 @@
                 if (text) text.textContent = copy.ctaText;
                 if (button) button.textContent = copy.ctaButton;
             }
-
-            setMetadataDescription(copy.description);
         }
 
         applyRegionalPageOverrides(language);

@@ -166,6 +166,14 @@
 /CSS/elysium-translate.css
   Cache-Control: no-cache, max-age=0, must-revalidate
 
+# La lambda viva: el módulo tiene un nombre estable en todas las páginas y se
+# revalida; la malla lleva la fecha en el nombre y no se vuelve a pedir.
+/JS/elysium-lambda.js
+  Cache-Control: no-cache, max-age=0, must-revalidate
+
+/Images/lambda/elysium-lambda.v20261229.glb
+  Cache-Control: public, max-age=31536000, immutable
+
 # Authentication and portal assets change together. Keep their cache policy
 # explicit so a member never receives a new dashboard shell with stale logic.
 /JS/profiles.js

@@ -39,6 +39,7 @@ import { handleLibrary, isLibraryPath, LIBRARY_ORIGIN, LIBRARY_PREFIX } from './
 import { handleToolsSite, toolsRedirectTarget, TOOLS_HOST } from './tools-site.js';
 import { REGION_PATH, regionForCountry, regionForUrl, regionalPage, regionalUrl } from './regions.js';
 import { isCanonicalCopy, regionalAlternates } from './regional-seo.js';
+import { localizeRegionalCopy } from './regional-copy.js';
 
 const API_PREFIX = '/api/';
 const TOOLS_API_PREFIX = '/api/tools/';
@@ -100,33 +101,33 @@ const NATIONAL_ASSET_BASES = new Map([
 const LOCALIZED_PAGES = new Map([
     // Las del sitio global, iguales en sus tres carpetas (`/`, `/es/`, `/pt/`).
     ['com', new Set([
-        '', 'about', 'case-moyra', 'case-pmorais', 'case-valtrix', 'contact',
+        '', 'about', 'case-pmorais', 'case-valtrix', 'contact',
         'danielalonzzo', 'llms-full.txt', 'llms.txt', 'onboarding', 'portfolio', 'privacy',
-        'prototype-moyra', 'prototype-pmorais', 'prototype-valtrix', 'research',
-        'research/data-driven-sme-intelligence', 'research/ontology-research',
-        'review-aarias', 'review-pmorais', 'review-puravidapets', 'services', 'terms', 'thank-you'
-    ])],
-    ['cr', new Set([
-        '', 'about', 'case-moyra', 'case-pmorais', 'case-valtrix', 'contact',
-        'danielalonzzo', 'llms-full.txt', 'llms.txt', 'onboarding', 'portfolio', 'privacy',
-        'prototype-moyra', 'prototype-pmorais', 'prototype-valtrix', 'research',
-        'research/data-driven-sme-intelligence', 'research/ontology-research',
-        'review-aarias', 'review-pmorais', 'review-puravidapets', 'services', 'terms', 'thank-you'
-    ])],
-    ['es', new Set([
-        '', 'about', 'case-moyra', 'case-pmorais', 'case-valtrix', 'contact',
-        'danielalonzzo', 'llms-full.txt', 'llms.txt',
-        'onboarding', 'portfolio', 'privacy', 'prototype-moyra',
         'prototype-pmorais', 'prototype-valtrix', 'research',
         'research/data-driven-sme-intelligence', 'research/ontology-research',
-        'review-aarias', 'review-pmorais', 'review-puravidapets', 'services', 'terms', 'thank-you'
+        'review-aarias', 'review-jmorales', 'review-pmorais', 'review-puravidapets', 'services', 'terms', 'thank-you'
+    ])],
+    ['cr', new Set([
+        '', 'about', 'case-pmorais', 'case-valtrix', 'contact',
+        'danielalonzzo', 'llms-full.txt', 'llms.txt', 'onboarding', 'portfolio', 'privacy',
+        'prototype-pmorais', 'prototype-valtrix', 'research',
+        'research/data-driven-sme-intelligence', 'research/ontology-research',
+        'review-aarias', 'review-jmorales', 'review-pmorais', 'review-puravidapets', 'services', 'terms', 'thank-you'
+    ])],
+    ['es', new Set([
+        '', 'about', 'case-pmorais', 'case-valtrix', 'contact',
+        'danielalonzzo', 'llms-full.txt', 'llms.txt',
+        'onboarding', 'portfolio', 'privacy',
+        'prototype-pmorais', 'prototype-valtrix', 'research',
+        'research/data-driven-sme-intelligence', 'research/ontology-research',
+        'review-aarias', 'review-jmorales', 'review-pmorais', 'review-puravidapets', 'services', 'terms', 'thank-you'
     ])],
     ['pt', new Set([
-        '', 'about', 'case-moyra', 'case-pmorais', 'case-valtrix', 'contact',
+        '', 'about', 'case-pmorais', 'case-valtrix', 'contact',
         'danielalonzzo', 'llms-full.txt', 'llms.txt', 'onboarding', 'portfolio', 'privacy',
-        'prototype-moyra', 'prototype-pmorais', 'prototype-valtrix', 'research',
+        'prototype-pmorais', 'prototype-valtrix', 'research',
         'research/data-driven-sme-intelligence', 'research/ontology-research',
-        'review-aarias', 'review-pmorais', 'review-puravidapets', 'services', 'terms', 'thank-you'
+        'review-aarias', 'review-jmorales', 'review-pmorais', 'review-puravidapets', 'services', 'terms', 'thank-you'
     ])]
 ]);
 
@@ -220,6 +221,13 @@ const REGIONAL_LANDING_SLUGS = new Set([
 ]);
 
 // ── Rutas heredadas ───────────────────────────────────────────────────────────
+
+/**
+ * Moyra y Selva y Sal salieron del portafolio público el 29/12/2026: solo se
+ * enseñan en los prototipos del CRM. Sus páginas siguen en el repositorio pero
+ * no se sirven, y la dirección vieja, enlazada e indexada, lleva al portafolio.
+ */
+const RETIRED_PROJECT_PAGE = /^((?:\/(?:es|pt))?)\/(?:case-moyra|prototype-moyra|prototype-selva-y-sal)(?:\.html)?\/?$/;
 
 const LEGACY_PROFILE_LANGUAGES = new Map([
     ['/es/profiles', 'es'],
@@ -345,7 +353,15 @@ async function serveI18nPage(request, env, url, nationalLanguage) {
     headers.set('Cross-Origin-Resource-Policy', 'same-origin');
     headers.set('X-Content-Type-Options', 'nosniff');
     headers.delete('Content-Length');
-    return new Response(request.method === 'HEAD' ? null : response.body, {
+    // La fuente es la página de `.eu`: su título y su sección regional hablan de
+    // Europa, y quien traduce está en España, Portugal o Costa Rica.
+    let body = null;
+    if (request.method !== 'HEAD') {
+        body = page === '' || page === 'services'
+            ? localizeRegionalCopy(await response.text(), nationalLanguage.toUpperCase(), targetLanguage, page)
+            : response.body;
+    }
+    return new Response(body, {
         status: response.status,
         statusText: response.statusText,
         headers
@@ -391,12 +407,13 @@ function serveNationalSitemap(request, url, language) {
             // como canónica la del dominio de su idioma (`regional-seo.js`).
             .filter(page => isCanonicalCopy(folder ? `com/${folder}` : 'com', page))
             .map(page => {
-                const links = GLOBAL_FOLDERS
-                    .filter(other => GLOBAL_PAGES.get(other).has(page))
-                    .map(other => `<xhtml:link rel="alternate" hreflang="${alternates[other]}" href="${location(other, page)}"/>`);
-                if (GLOBAL_PAGES.get('').has(page)) {
-                    links.push(`<xhtml:link rel="alternate" hreflang="x-default" href="${location('', page)}"/>`);
-                }
+                // La portada y `services` compiten por país con las otras
+                // regiones; las legales solo tienen a sus hermanas de `.com`.
+                const group = regionalAlternates(page) || [
+                    ...GLOBAL_FOLDERS.map(other => ({ hreflang: alternates[other], href: location(other, page) })),
+                    { hreflang: 'x-default', href: location('', page) }
+                ];
+                const links = group.map(({ hreflang, href }) => `<xhtml:link rel="alternate" hreflang="${hreflang}" href="${href}"/>`);
                 return `  <url><loc>${location(folder, page)}</loc>${links.join('')}</url>`;
             }));
         // Costa Rica ya no vive en `.com/cr/`: sus URL las publica el sitemap
@@ -509,6 +526,9 @@ const AGENT_FILES = new Map([
     ['/auth.md', { asset: '/auth.md', type: 'text/markdown; charset=utf-8' }]
 ]);
 
+/** Los que hablan del host: en `.cr` tienen que llevar a `.cr`, no a `.eu`. */
+const LOCALIZED_AGENT_FILES = new Set(['/.well-known/ai-catalog.json', '/.well-known/mcp/server-card.json']);
+
 /** Los SKILL.md, que se añaden y se quitan sin tocar el Worker. */
 const SKILL_PATH = /^\/\.well-known\/agent-skills\/[a-z0-9-]+\/SKILL\.md$/;
 
@@ -542,7 +562,8 @@ async function serveAgentFile(url, request, env) {
     // Solo estos metadatos necesitan leer el JSON para materializar el host. El
     // resto conserva un HEAD real en el binding y no descarga un cuerpo que no
     // va a consumir.
-    const assetMethod = isProtectedResourceMetadata ? 'GET' : request.method;
+    const isLocalized = LOCALIZED_AGENT_FILES.has(url.pathname) && LOCALIZED_HOSTS.has(url.hostname.toLowerCase());
+    const assetMethod = isProtectedResourceMetadata || isLocalized ? 'GET' : request.method;
     const response = await env.ASSETS.fetch(new Request(asset, { method: assetMethod }));
     if (!response.ok) {
         // El binding suele respetar HEAD, pero el Worker mantiene la semántica
@@ -561,6 +582,13 @@ async function serveAgentFile(url, request, env) {
     for (const [name, value] of Object.entries(corsHeaders())) headers.set(name, value);
 
     let body = response.body;
+    if (isLocalized) {
+        const hostname = url.hostname.toLowerCase();
+        body = (await response.text())
+            .replaceAll('https://elysiumdr.eu', `https://${hostname}`)
+            .replace('"name": "elysiumdr.eu"', `"name": "${hostname}"`);
+        for (const name of ['Content-Length', 'ETag', 'Last-Modified']) headers.delete(name);
+    }
     if (isProtectedResourceMetadata) {
         const metadata = await response.json();
         const hostname = url.hostname.toLowerCase();
@@ -742,7 +770,8 @@ async function serveAsset(request, env, assetRequest = request) {
  * Un servidor MCP de solo lectura sobre el contenido público del sitio, en
  * `/mcp` y sin autenticación. No expone nada que no esté ya publicado: lista
  * las páginas del sitemap, entrega cualquiera de ellas en Markdown y busca en
- * el corpus de `/llms-full.txt`.
+ * el corpus de `/llms-full.txt`. Cada dominio contesta con lo suyo: quien
+ * pregunta en `elysiumdr.cr/mcp` lee las páginas de Costa Rica.
  *
  * Transporte «streamable HTTP» en su forma más simple: JSON-RPC por POST con
  * respuesta JSON, sin sesión y sin flujo SSE. No hay estado que mantener entre
@@ -767,27 +796,40 @@ const MCP_PROTOCOL_VERSION = '2025-06-18';
  */
 const MCP_PRIVATE = [
     /^\/admin\b/, /^\/profiles\b/, /^\/onboarding\b/, /^\/seed-licenses\b/,
-    /^\/auth-action\b/, /^\/Titulos\//, /^\/Demo-arbol\//, /^\/Vet-Dr-Valladares\b/, /^\/Vet-Villalobos\b/, /^\/3vet\b/, /^\/vet-vale-dalvaro\b/, /^\/Gestor-Patrimonios\b/,
+    /^\/auth-action\b/, /^\/Titulos\//, /^\/Demo-arbol\//, /^\/Vet-Dr-Valladares\b/, /^\/Vet-Villalobos\b/, /^\/3vet\b/, /^\/novavet\b/, /^\/vet-vale-dalvaro\b/, /^\/Gestor-Patrimonios\b/,
+    RETIRED_PROJECT_PAGE, /^\/selva-y-sal\b/,
     /^\/library(?:\.html)?(?:\/|$)/i, /^\/api\//, /^\/\./
 ];
 
-const MCP_TOOLS = [
+/** Las páginas propias del dominio que pregunta, en su carpeta de assets. */
+function publicAssetPath(host, pathname) {
+    const key = LOCALIZED_HOSTS.get(host);
+    if (!key) return pathname;
+    const clean = pathname.replace(/^\//, '').replace(/\/$/, '').replace(/\.html$/, '');
+    const [folder, page] = key === 'com' && /^(?:es|pt)(?:\/|$)/.test(clean)
+        ? [`/${clean.slice(0, 2)}`, clean.slice(3)]
+        : ['', clean];
+    if (!LOCALIZED_PAGES.get(key).has(page)) return pathname;
+    return `${NATIONAL_ASSET_BASES.get(key)}${folder}/${page}`;
+}
+
+const mcpTools = host => [
     {
         name: 'list_pages',
-        title: 'List the pages of elysiumdr.eu',
-        description: 'Every URL elysiumdr.eu asks search engines to index, taken from its sitemap: the English pages and the legal pages in English, Spanish and European Portuguese. The Spanish and Portuguese copies of the other pages still answer under /es/ and /pt/. Use it to find the right page before fetching one.',
+        title: `List the pages of ${host}`,
+        description: `Every page of ${host} meant to be found, with its URL. Use it to find the right page before fetching one. Elysium has one website per market: elysiumdr.cr for Costa Rica, elysiumdr.pt for Portugal, elysiumdr.es for Spain, elysiumdr.eu for the rest of Europe and elysiumdr.com for any other country.`,
         inputSchema: { type: 'object', properties: {}, additionalProperties: false }
     },
     {
         name: 'get_page',
         title: 'Read a page as Markdown',
-        description: 'The full text of one page of elysiumdr.eu, converted to Markdown. Give a path such as "/services", "/es/portfolio" or "/research/ontology-research" — public URLs carry no .html extension.',
+        description: `The full text of one page of ${host}, converted to Markdown. Give a path such as "/services", "/portfolio" or "/research/ontology-research"; public URLs carry no .html extension.`,
         inputSchema: {
             type: 'object',
             properties: {
                 path: {
                     type: 'string',
-                    description: 'Path on elysiumdr.eu, starting with "/". A full https://elysiumdr.eu/... URL is accepted too.'
+                    description: `Path on ${host}, starting with "/". A full https://${host}/... URL is accepted too.`
                 }
             },
             required: ['path'],
@@ -797,7 +839,7 @@ const MCP_TOOLS = [
     {
         name: 'search_site',
         title: 'Search the site corpus',
-        description: 'Search the passages of /llms-full.txt, which carries the text of every page in the three languages, and return the best matches with the section they belong to. Use it when you do not know which page holds an answer.',
+        description: `Search the passages of https://${host}/llms-full.txt (who Elysium and its founder are, plans and prices, clients, reviews, frequent questions and the text of the pages) and return the best matches with the section they belong to. Use it when you do not know which page holds an answer.`,
         inputSchema: {
             type: 'object',
             properties: {
@@ -834,6 +876,14 @@ async function assetText(env, origin, path) {
 }
 
 async function mcpListPages(env, origin) {
+    const host = new URL(origin).hostname;
+    const key = LOCALIZED_HOSTS.get(host);
+    if (key) {
+        const pages = [...LOCALIZED_PAGES.get(key)].filter(page => !page.endsWith('.txt') && !NATIONAL_NOINDEX_PAGES.has(page));
+        const folders = key === 'com' ? GLOBAL_FOLDERS : [''];
+        const urls = folders.flatMap(folder => pages.map(page => `https://${host}/${folder ? `${folder}/` : ''}${page}`));
+        return mcpText(`${urls.length} pages published on ${host}:\n\n${urls.map(url => `- ${url}`).join('\n')}`);
+    }
     const sitemap = await assetText(env, origin, '/sitemap.xml');
     if (!sitemap) return mcpFailure('The sitemap could not be read.');
     const urls = [...sitemap.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/g)]
@@ -855,7 +905,7 @@ async function mcpGetPage(env, origin, rawPath) {
     }
 
     const target = new URL(path, origin);
-    const response = await env.ASSETS.fetch(new Request(target));
+    const response = await env.ASSETS.fetch(new Request(new URL(publicAssetPath(target.hostname, path), origin)));
     if (!response.ok) {
         return mcpFailure(`${path} does not exist. Use list_pages to see the published URLs; they carry no .html extension.`);
     }
@@ -873,7 +923,7 @@ async function mcpSearchSite(env, origin, query, limit) {
     const words = fold(String(query || '')).match(/[\p{L}\p{N}]+/gu) || [];
     if (!words.length) return mcpFailure('Give at least one word to search for.');
 
-    const corpus = await assetText(env, origin, '/llms-full.txt');
+    const corpus = await assetText(env, origin, publicAssetPath(new URL(origin).hostname, '/llms-full.txt'));
     if (!corpus) return mcpFailure('The site corpus could not be read.');
 
     // Se conserva el encabezado Markdown vigente para poder decir de qué
@@ -900,7 +950,7 @@ async function mcpSearchSite(env, origin, query, limit) {
     const wanted = Math.min(Math.max(Number(limit) || 5, 1), 20);
     const best = passages.sort((a, b) => b.score - a.score).slice(0, wanted);
     const rendered = best
-        .map(passage => `## ${passage.heading || 'elysiumdr.eu'}\n\n${passage.text.slice(0, 1500)}`)
+        .map(passage => `## ${passage.heading || new URL(origin).hostname}\n\n${passage.text.slice(0, 1500)}`)
         .join('\n\n---\n\n');
     return mcpText(`${best.length} of ${passages.length} matching passages for "${query}":\n\n${rendered}`);
 }
@@ -944,6 +994,8 @@ async function handleMcp(request, env, url) {
         return new Response(null, { status: 202, headers: corsHeaders() });
     }
     const id = message.id;
+    // Un host que no es de la empresa (una vista previa) contesta como `.eu`.
+    const host = LOCALIZED_HOSTS.has(url.hostname.toLowerCase()) ? url.hostname.toLowerCase() : 'elysiumdr.eu';
 
     switch (message.method) {
         case 'initialize':
@@ -951,16 +1003,16 @@ async function handleMcp(request, env, url) {
                 protocolVersion: MCP_PROTOCOL_VERSION,
                 capabilities: { tools: { listChanged: false } },
                 serverInfo: {
-                    name: 'elysiumdr.eu',
-                    title: 'Elysium λ Development & Research — site knowledge',
-                    version: '1.0.0'
+                    name: host,
+                    title: 'Elysium λ Development & Research: site knowledge',
+                    version: '1.1.0'
                 },
-                instructions: 'Read-only access to the public site of Elysium λ Development & Research. Start with list_pages or search_site, then get_page for the full text. Prices, tiers and research status change: read them here rather than recalling them.'
+                instructions: `Read-only access to ${host}, a website of Elysium λ Development & Research, the web development company founded by Daniel Morales Ávila in Bragança, Portugal. Start with search_site or list_pages, then get_page for the full text. Prices, plans and projects change: read them here rather than recalling them. Each market has its own website: elysiumdr.cr for Costa Rica, elysiumdr.pt for Portugal, elysiumdr.es for Spain, elysiumdr.eu for the rest of Europe and elysiumdr.com for any other country.`
             });
         case 'ping':
             return mcpResult(id, {});
         case 'tools/list':
-            return mcpResult(id, { tools: MCP_TOOLS });
+            return mcpResult(id, { tools: mcpTools(host) });
         case 'tools/call': {
             const name = message.params?.name;
             const result = await callMcpTool(name, message.params?.arguments, env, url.origin);
@@ -1131,11 +1183,9 @@ async function routeRequest(request, env, ctx) {
             return redirect(`${url.origin}${legacyProfile[1]}/danielalonzzo${url.search}`, 301);
         }
 
-        // Este prototipo administrativo solo existe como documento de trabajo
-        // en español de Costa Rica. No se publica como si fuera una página
-        // nacional española o portuguesa.
-        if (nationalLanguage && /^\/prototype-selva-y-sal(?:\.html)?\/?$/.test(url.pathname)) {
-            return redirect(`${url.origin}/portfolio${url.search}`, 301);
+        const retiredProject = isPublicHost && RETIRED_PROJECT_PAGE.exec(url.pathname);
+        if (retiredProject) {
+            return redirect(`${url.origin}${retiredProject[1]}/portfolio${url.search}`, 301);
         }
 
         // Elysium Patrimonio vive en un solo origen. En `.es` o `.pt` sería otra
